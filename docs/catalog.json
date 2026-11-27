@@ -3,6 +3,37 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0005",
+      "slug": "deterministic-affine-factor-bases",
+      "title": "Exact conditional expectations for affine factor-base construction",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional prose proofs; executable conditional-expectation certificates; not Lean-verified",
+      "version": "v0.1",
+      "date": "2026-11-27",
+      "subjects": [
+        "Security",
+        "Mathematics"
+      ],
+      "abstract": "A deterministic, oracle-free construction with closed-form collision moments, verifiable traces and explicit exponential-time limits.",
+      "url": "papers/deterministic-affine-factor-bases/",
+      "latex": "papers/deterministic-affine-factor-bases/paper.tex",
+      "bibtex": "papers/deterministic-affine-factor-bases/citation.bib",
+      "code": "papers/deterministic-affine-factor-bases/audit.js",
+      "results": "papers/deterministic-affine-factor-bases/results.json",
+      "claims": "papers/deterministic-affine-factor-bases/claims.json",
+      "certificate": "papers/deterministic-affine-factor-bases/certificate.json",
+      "related_papers": [
+        "PP-0004"
+      ],
+      "verification": {
+        "instances": 1314,
+        "certificates": 1314,
+        "exact_expectations": 168,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0004",
       "slug": "coefficient-erasure-soundness",
       "title": "Exact soundness loss under polynomial coefficient erasures",
@@ -30,7 +61,8 @@
         "density_moment_inequalities": 42
       },
       "related_papers": [
-        "PP-0003"
+        "PP-0003",
+        "PP-0005"
       ],
       "density_code": "papers/coefficient-erasure-soundness/density-audit.js",
       "density_results": "papers/coefficient-erasure-soundness/density-results.json"

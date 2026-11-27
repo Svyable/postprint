@@ -1,0 +1,32 @@
+{
+  "q": 7,
+  "U": [
+    0,
+    1,
+    2
+  ],
+  "m": 3,
+  "trace": [
+    {
+      "beta": 0,
+      "scaled_before": "19872",
+      "scaled_after": "1728",
+      "remaining": 2
+    },
+    {
+      "beta": 1,
+      "scaled_before": "1728",
+      "scaled_after": "144",
+      "remaining": 1
+    },
+    {
+      "beta": 0,
+      "scaled_before": "144",
+      "scaled_after": "12",
+      "remaining": 0
+    }
+  ],
+  "collision_count": "12",
+  "initial_scaled_expectation": "19872",
+  "denominator": "343"
+}

@@ -1,0 +1,12 @@
+{
+  "instances": 1314,
+  "certificates": 1314,
+  "tampered_counts_rejected": 1314,
+  "exact_expectations": 168,
+  "enumerated_seed_tuples": 6380,
+  "conditional_candidate_checks": 1452,
+  "coverage_checks": 807,
+  "mismatches": 0,
+  "scope": "Every nonempty subset of F2,F3,F4,F5,F7,F8; m=1,2,3. Full independent expectation enumeration for q<=5. Exact BigInt counts.",
+  "execution": "Exact JavaScript functions executed during authoring; same bodies exported in audit.js. No Lean run."
+}

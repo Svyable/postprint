@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "PP-0005",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Scaling invariance",
+      "status": "unconditional prose proof",
+      "anchor": "#scaling"
+    },
+    {
+      "id": "C02",
+      "title": "Exact collision kernel and expectation",
+      "status": "unconditional prose proof",
+      "anchor": "#kernel"
+    },
+    {
+      "id": "C03",
+      "title": "Deterministic conditional-expectation construction",
+      "status": "unconditional prose proof; executable certificates",
+      "anchor": "#construction"
+    },
+    {
+      "id": "C04",
+      "title": "Dense coverage and resource bounds",
+      "status": "unconditional prose proof",
+      "anchor": "#bounds"
+    },
+    {
+      "id": "C05",
+      "title": "Subexponential construction",
+      "status": "open",
+      "anchor": "#limits"
+    }
+  ]
+}

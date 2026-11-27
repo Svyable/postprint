@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact conditional expectations for affine factor-base construction}
+\author{Postprint research reconstruction}
+\date{27 November 2026 --- PP-0005, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the contraction oracle from deterministic construction of dense affine factor bases, at an explicitly exponential cost in field bit length. Multiplicative scaling is redundant for product support and collisions. The translate-averaged ratio histogram has only two values, giving a closed-form conditional expectation and a greedy construction with independently checkable integer certificates. No subexponential DLP result or priority claim is made.
+\end{abstract}
+\section{Setup and scaling}
+Let $K$ be a finite field of order $q$, $G=K^*$ of order $g=q-1$, and $U\subseteq K$ nonempty with $T=|U|$. Write $F_b=(U-b)\setminus\{0\}$. The original affine set for $(a,b)$ is $a^{-1}F_b$. Scaling the factors independently translates the product in $G$ and preserves multiplicities up to permutation. Thus product support and the number of ordered equal-product pairs do not depend on the nonzero multipliers.
+\section{Exact collision kernel}
+For $r\in G$ define $H_b(r)=|\{(x,y)\in F_b^2:x/y=r\}|$. Let $\delta$ be the identity point mass and $J$ the constant-one function on $G$. Use unnormalized multiplicative convolution. Write $A=T(q-T)$, $B=T(T-1)$ and $L=A+gB$.
+\begin{theorem}
+The exact sum over translations is $\sum_b H_b=A\delta+BJ$. Its $\ell$-fold convolution power is $A^\ell\delta+c_\ell J$, where $c_\ell=(L^\ell-A^\ell)/g$, including $\ell=0$ with the zeroth power defined as one.
+\end{theorem}
+\begin{proof}
+At $r=1$, $\sum_bH_b(1)=gT$, as each element of $U$ survives all but one translation. At $r\ne1$, every ordered distinct pair $(u,v)\in U^2$ uniquely determines $b=(u-rv)/(1-r)$; neither translated entry is zero. Hence the sum is $T(T-1)$. The claimed convolution formula follows from $\delta$ being the identity and $J*J=gJ$, or by induction. Its coefficients are integers.
+\end{proof}
+\section{Greedy deterministic construction and certification}
+Let $P=H_{b_1}*\cdots*H_{b_i}$, initially $\delta$. The collision count for a complete tuple is $P(1)$, since equal products are equivalent to a product of ratios equal to one. If $\ell=m-i$ translates remain, the exact conditional expectation of that final collision count is
+\[
+q^{-\ell}\big(A^\ell P(1)+c_\ell\sum_{r\in G}P(r)\big).
+\]
+For each candidate $b$, evaluate the scaled numerator after updating $P$ to $P*H_b$. Choose a minimum, breaking ties by the field enumeration order. The average of these candidate expectations equals the current conditional expectation; therefore a minimum never increases it. After $m$ steps, the integer collision count is at most the original expectation
+\[
+C\le \frac{A^m+(L^m-A^m)/g}{q^m}.
+\]
+A certificate records the selected translations and scaled expectations before and after each choice. Recomputing $P$ and checking that the after numerator times $q$ is no larger than the before numerator verifies nonincrease; no trust in the optimizer or claim of global optimality is required. The implementation checks the final collision count. This is an instance certificate, not a formal kernel proof of the theorem.
+\section{Coverage and cost}
+Every $F_b$ has at least $T-1$ elements. If $C>0$, Cauchy--Schwarz gives $|F_{b_1}\cdots F_{b_m}|\ge (T-1)^{2m}/C$; if $C=0$, the bound is used only in its multiplied form $|S|C\ge(T-1)^{2m}$. By PP-0004's moment bound, the threshold $T=\min(q,\lceil q\max(4096m,(16g)^{1/m})/g\rceil)$ gives density at least $7/8$ for $m\ge2$ (when $T=q$, coverage is immediate). Then $SS=G$ by intersection of $S$ with $xS^{-1}$.
+For explicit $U$ and field representation, precompute inverses of the $g$ nonzero elements. Evaluate $(P*H_b)(1)$ by summing $P(y/x)$ over pairs of translated nonzero entries, in $O(T^2)$ operations, and compute $\sum P$ once per step. Enumerate $q$ candidates; update only the selected full convolution in $O(qT^2)$ operations. Total $O(mq(T^2+1))$ field and integer arithmetic operations after inverse precomputation, with $O(q+mT)$ stored field elements and counters (or $O(q+T+m)$ if sets are represented by translates). Counter bit lengths are $O(m\log q)$; polynomial bit-cost overhead is required. The reference implementation favors simple verification over optimized inversion and repeats the sum of $P$ per candidate; its bound is $O(q^2+mq(q+T^2))$ arithmetic operations. Its explicit ratio-pair list uses $O(T^2)$ additional storage, which the streamed theoretical algorithm avoids. Both are exponential in $\log q$, not the original subexponential goal. The explicit group-sized state is the remaining bottleneck.
+An arbitrary target can be decomposed by enumerating products and retaining tuple representatives, then intersecting $S$ and $xS^{-1}$. This is exponential; no fast decomposition algorithm is asserted. For a threshold subset, each translate has the injective address of $x+b$ in $U$ using $\lceil\log_2T\rceil$ bits (zero bits if $T=1$). This is a mathematical address, not a proved parsimonious tensor gadget.
+\section{Reproducibility and limits}
+Run \texttt{node audit.js}. The finite suite independently enumerates product multiplicities, checks exact expectation sums, candidate-sum identities and selected conditional scores for small fields, verifies certificates, rejects altered final counts and checks double-product coverage where dense. See results.json and certificate.json. No independent peer review or proof-assistant execution. The original manuscript's Lemma ext-fb assumes H1 for fast conditional-expectation bit fixing; the present method removes that assumption only by accepting exponential cost. H1, H2 and H6 and the claimed subexponential runtime remain open in this reconstruction. No practical cryptographic compromise is asserted.
+\section{References and provenance}
+Postprint PP-0004, \href{https://svyable.github.io/postprint/papers/coefficient-erasure-soundness/}{Exact soundness loss under polynomial coefficient erasures}, affine factor-base existence theorem. Submitted manuscript \emph{Unconditional Algebraic and Cryptographic Consequences of Deterministic Subexponential-Time Discrete Logarithms}, Lemma ext-fb, SHA-256 \texttt{e4aa6cb829caa875b966958a066039deea77e33d7ab9c59288974c97abedbdec}. AI-assisted derivation; no literature priority claim.
+\end{document}
