@@ -3,6 +3,33 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0002",
+      "slug": "budgeted-settlement-liquidity",
+      "title": "Exact liquidity buffers under budgeted settlement delays",
+      "type": "technical note",
+      "status": "working note",
+      "formal_status": "prose proof; not proof-assistant verified",
+      "version": "v0.1",
+      "date": "2026-11-27",
+      "subjects": [
+        "Finance",
+        "Security",
+        "Mathematics"
+      ],
+      "abstract": "An exact reserve formula and constructive stress witness for payment systems with bounded incoming delays.",
+      "url": "papers/budgeted-settlement-liquidity/",
+      "latex": "papers/budgeted-settlement-liquidity/paper.tex",
+      "bibtex": "papers/budgeted-settlement-liquidity/citation.bib",
+      "code": "papers/budgeted-settlement-liquidity/settlement.js",
+      "results": "papers/budgeted-settlement-liquidity/results.json",
+      "agenda_id": "A-001",
+      "verification": {
+        "method": "exhaustive synthetic model-budget comparisons and witness checks",
+        "cases": 58952,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0001",
       "slug": "reserve-monotonicity",
       "title": "Reserve monotonicity in a discrete solvency model",
@@ -36,7 +63,10 @@
       "source": {
         "title": "CPMI-IOSCO Principles for financial market infrastructures",
         "url": "https://www.bis.org/cpmi/publ/d101a.htm"
-      }
+      },
+      "related_papers": [
+        "PP-0002"
+      ]
     },
     {
       "id": "A-002",

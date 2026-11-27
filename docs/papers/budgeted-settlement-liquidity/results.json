@@ -1,0 +1,38 @@
+{
+  "models": 15080,
+  "cases": 58952,
+  "mismatches": 0,
+  "example": {
+    "out": [
+      100,
+      20,
+      0
+    ],
+    "incoming": [
+      [
+        60,
+        0,
+        2
+      ],
+      [
+        40,
+        0,
+        2
+      ],
+      [
+        30,
+        0,
+        2
+      ]
+    ],
+    "reserves": [
+      0,
+      50,
+      90,
+      120
+    ]
+  },
+  "method": "Exhaustive enumeration of all integer arrival times in each window, for each allowed delay budget; formula and witness checked.",
+  "scope": "Three slots; 0–3 incoming payments, amounts 1 or 2, all six inclusive windows; outgoing slot amounts 0 or 2. Synthetic; not empirical.",
+  "execution": "JavaScript functions executed during authoring, same function bodies exported in settlement.js."
+}

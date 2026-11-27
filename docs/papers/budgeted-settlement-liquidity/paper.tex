@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\title{Exact liquidity buffers under budgeted settlement delays}
+\author{Postprint research note}
+\date{27 November 2026 --- PP-0002, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the exact minimum opening reserve for a finite settlement model with bounded receipt delays and a global cardinality budget. The result combines nominal deficits and top-$k$ eligible receipt amounts. We give a constructive worst-case schedule and exhaustive finite computational checks. This is a specialization of established robust optimization, not a novelty claim.
+\end{abstract}
+\section{Model}
+Slots are $t=0,\ldots,T-1$, $T\ge1$. Fixed outgoing payments are $o_t\ge0$. Receipt $i$ has amount $a_i\ge0$, nominal slot $e_i$, latest slot $l_i$ and actual slot $\tau_i\in[e_i,l_i]$, all within the horizon. At most $k$ receipts satisfy $\tau_i>e_i$. Credits are usable before debits in the same slot. No other cash flows or defaults occur.
+Let $D_t=\sum_{s\le t}o_s$, $N_t=\sum_{i:e_i\le t}a_i$, and $S_t=\{i:e_i\le t<l_i\}$. Let $H_k(t)$ be the sum of the largest $\min(k,|S_t|)$ eligible amounts (zero if empty).
+\section{Theorem and proof}
+The smallest nonnegative opening reserve guaranteeing nonnegative post-debit balances for every admissible schedule is
+\[
+B^*(k)=\max\{0,\max_t(D_t-N_t+H_k(t))\}.
+\]
+For any slot, only receipts in $S_t$ can be withheld relative to nominal, and at most $k$ of them. Missing value is at most $H_k(t)$, so actual cumulative receipts are at least $N_t-H_k(t)$. The displayed reserve suffices at all slots for all schedules.
+If $B^*>0$, choose a maximizing slot $t^*$. Delay the largest eligible receipts (up to $k$) to their latest slots and leave all others nominal. This schedule is admissible and attains the deficit $B^*$ at $t^*$. Any smaller reserve fails. If $B^*=0$, nonnegativity establishes minimality.
+Sorting eligible amounts at each slot gives an $O(T(n+1)\log(n+2))$ algorithm with $O(n+T)$ auxiliary space, including the deficit curve. $B^*$ is nondecreasing in $k$; $k=0$ gives nominal and $k\ge n$ gives unrestricted all-latest reserves.
+\section{Example}
+Receipts of 60, 40, and 30 are nominally due in slot 0 with latest slot 2. Debits are 100, 20, and 0. The exact reserves for $k=0,1,2,3$ are 0, 50, 90, and 120 units respectively. With $k=1$, delay the 60-unit receipt; the deficit after slot 1 is 50, so 49 fails. The reduction against unrestricted delays is 70 units, contingent on the assumed budget.
+\section{Computational checks}
+An independent oracle enumerates integer arrival schedules and simulates balances directly. The finite suite covers zero to three receipts, sizes one or two, all six windows over three slots, each debit zero or two, and all budgets from zero to receipt count. The solver and returned witness are checked against the oracle. See settlement.js and results.json; run node settlement.js. No proof-assistant verification is claimed.
+\section{Limitations}
+The model excludes default, credit, multi-currency settlement, discretionary debits, endogenous queues, intra-slot ordering risk and empirical calibration. The cardinality budget is an assumption, not a probability. A weighted budget would replace top-$k$ by a knapsack subproblem, not tested here.
+\section{Related work and provenance}
+Bertsimas, D., and Sim, M. (2004). \emph{The Price of Robustness}. Operations Research 52(1), 35--53. \href{https://doi.org/10.1287/opre.1030.0065}{DOI}. Established cardinality-budget robust optimization context.
+CPSS--IOSCO (2012). \href{https://www.bis.org/committees/cpmi/pfmi/overview}{Principles for financial market infrastructures}, Principle 7. Regulatory context, not a compliance claim.
+AI-assisted derivation and implementation; no independent review or empirical data. No novelty or priority claim.
+\end{document}

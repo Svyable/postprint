@@ -24,4 +24,4 @@ Copy the template into docs/papers/<slug>/index.html and adjust relative paths. 
 
 Preview: `python3 -m http.server 8000 --directory docs`. Optional local LaTeX and Lean checks do not participate in deployment.
 
-The initial note is an editorial demonstration, not a novel result. The six agenda records are proposals.
+PP-0001 is an editorial demonstration. PP-0002 gives an exact reserve formula for a bounded-delay settlement model, with a prose proof, executable solver, exhaustive oracle and interactive stress demo. The six agenda records remain research proposals; A-001 links to partial progress. No novelty or formal verification claim is made.
