@@ -1,0 +1,1 @@
+"use strict";document.getElementById("run").addEventListener("click",()=>{const b=document.getElementById("run"),o=document.getElementById("output");b.disabled=true;o.textContent="Running finite audit…";setTimeout(()=>{try{o.textContent=JSON.stringify(run(),null,2)}catch(e){o.textContent="Audit failed: "+e.message}finally{b.disabled=false}},0)});

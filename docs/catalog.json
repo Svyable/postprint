@@ -3,6 +3,35 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0004",
+      "slug": "coefficient-erasure-soundness",
+      "title": "Exact soundness loss under polynomial coefficient erasures",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional prose proof; executable rank certificates; not proof-assistant verified",
+      "version": "v0.1",
+      "date": "2026-11-27",
+      "subjects": [
+        "Security",
+        "Mathematics"
+      ],
+      "abstract": "Unconditional witness-fiber theorem, rank certificates, and deterministic existence of dense affine factor bases.",
+      "url": "papers/coefficient-erasure-soundness/",
+      "latex": "papers/coefficient-erasure-soundness/paper.tex",
+      "bibtex": "papers/coefficient-erasure-soundness/citation.bib",
+      "code": "papers/coefficient-erasure-soundness/audit.js",
+      "results": "papers/coefficient-erasure-soundness/results.json",
+      "claims": "papers/coefficient-erasure-soundness/claims.json",
+      "verification": {
+        "fiber_checks": 45596,
+        "rank_certificates": 740,
+        "mismatches": 0
+      },
+      "related_papers": [
+        "PP-0003"
+      ]
+    },
+    {
       "id": "PP-0003",
       "slug": "conditional-dlp-consequences",
       "title": "Conditional consequences of deterministic subexponential discrete logarithms",
@@ -27,7 +56,10 @@
       "verification": {
         "cases": 18264,
         "unexpected_mismatches": 0
-      }
+      },
+      "related_papers": [
+        "PP-0004"
+      ]
     },
     {
       "id": "PP-0002",

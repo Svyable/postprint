@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact soundness loss under polynomial coefficient erasures}
+\author{Postprint research reconstruction}
+\date{27 November 2026 --- PP-0004, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an unconditional algebraic characterization of incomplete coefficient checking in polynomial multiplication relations. Erasing $s$ constraints creates exactly $p^s$ witnesses, and a computable rank determines output corruption and fiber sizes. We also prove an affine factor-base existence bound without a tensor-contraction assumption. These results do not prove a deterministic subexponential discrete logarithm algorithm. No priority claim is made.
+\end{abstract}
+\section{Witness fibers}
+Let $p$ be prime, $f\in\mathbb F_p[X]$ monic of degree $d\ge1$, and $A,B,Q,R$ have degree less than $d$ (zero allowed). Let $J\subseteq\{0,\ldots,2d-1\}$ be the erased indices, $s=|J|$. The verifier checks all other coefficients of $AB-Qf-R$ for zero.
+\begin{theorem}
+There are exactly $p^s$ accepted pairs $(Q,R)$. Let $M$ have columns the coefficient vectors of $X^j\bmod f$ for $j\in J$ and let $r=\operatorname{rank}_{\mathbb F_p} M$. Exactly $p^r$ distinct output polynomials $R$ are accepted, each with $p^{s-r}$ quotient witnesses. The number of distinct incorrect outputs is $p^r-1$.
+\end{theorem}
+\begin{proof}
+Each accepted residual $E=AB-Qf-R$ belongs to the $s$-dimensional subspace spanned by the monomials indexed by $J$. Conversely, for each such $E$, Euclidean division of $AB-E$ by $f$ gives unique $Q,R$ with $\deg R<d$; $\deg(AB-E)\le 2d-1$ ensures $\deg Q<d$. Thus accepted witnesses biject to residual vectors. Their remainders form the affine space $(AB\bmod f)-\operatorname{im} M$. By rank-nullity the image has $p^r$ elements and each fiber has $p^{s-r}$ elements. The correct output occurs at $E=0$.
+\end{proof}
+\section{Consecutive erasures}
+\begin{theorem}
+If $f(0)\ne0$ and $J=\{a,a+1,\ldots,a+s-1\}$ lies within the checked range, then $r=\min(s,d)$.
+\end{theorem}
+\begin{proof}
+The residue of $X$ is a unit since $f(0)\ne0$ implies $\gcd(X,f)=1$. Multiplying by $X^a$ is an invertible linear map on the quotient. The residues of $1,X,\ldots,X^{d-1}$ are a basis. The first $s$ consecutive powers span a space of dimension $\min(s,d)$, which multiplication by $X^a$ preserves.
+\end{proof}
+In particular, omitting the original highest coefficient $2d-1$ creates $p$ accepted pairs and, if $f(0)\ne0$, $p$ distinct outputs. Checking that coefficient forces the leading coefficient of $Q$ to vanish because $f$ is monic. Erasing at least $d$ consecutive constraints accepts every output. These statements also hold for reducible monic $f$ with nonzero constant term.
+\section{Certificates and arithmetic bounds}
+Compute $M$ by repeated modular polynomial reduction, then apply elementary row operations to obtain echelon form. A certificate records the swaps, nonzero scalings and row additions between distinct rows. A verifier recomputes $M$, replays only invertible operations, and checks strictly increasing leading column indices followed by zero rows. Since each operation preserves rank, the number of nonzero rows is an exact certificate. Direct polynomial reduction and elimination use polynomially many field operations in $d,s$; field arithmetic is polynomial in $\log p$ given a prime. The executable implementation limits $p$ to 65521, checks primality by trial division, and uses exact small integer arithmetic; this is an implementation bound, not a theorem restriction. Run \texttt{node audit.js}. Finite enumeration independently checks every quotient and remainder on the declared small domains.
+\section{Unconditional affine factor-base existence}
+\begin{theorem}
+Let $K$ be a finite field of size $q$, $G=K^*$, $g=q-1$, $m\ge2$. For a fixed subset $U\subset K$ of size $T$, independently choose uniform $(\alpha_i,\beta_i)\in K^*\times K$ and define $F_i=\{a\in G:\alpha_i a+\beta_i\in U\}$. Put $\theta=T/q$, $\mu=g\theta$. If $T\ge1$, some seed satisfies
+\[
+|F_1\cdots F_m|\ \ge\
+\frac{(T-1)^{2m}}{\mu^m+g^{-1}\sum_{h=2}^m {m\choose h}\mu^{m+h}}.
+\]
+\end{theorem}
+\begin{proof}
+Let $C$ count ordered pairs of tuples from the product of the $F_i$ with equal group product. A single input is included with probability $\theta$ and distinct inputs jointly with probability $T(T-1)/(q(q-1))\le\theta^2$, by sharp two-transitivity of affine maps. Pairs differing in one coordinate cannot have equal product. For a specified set of $h\ge2$ differing coordinates, there are at most $g^{m+h-1}$ equal-product pairs: choose the first tuple and all but one differing coordinate of the second, and its last coordinate is determined. Independence across $i$ yields
+\[
+\mathbb E C\le\mu^m+g^{-1}\sum_{h=2}^m {m\choose h}\mu^{m+h}.
+\]
+Some seed has $C$ at most the expectation bound. Every $F_i$ has at least $T-1$ elements because affine maps are bijections on $K$ and only zero is excluded. Cauchy--Schwarz for product multiplicities gives the stated bound; if $T=1$ the lower bound is simply zero.
+\end{proof}
+If $\mu\ge4096m$ and $\mu^m\ge16g$, then
+\[
+\frac{|F_1\cdots F_m|}{g}
+\ge\frac{(1-1/T)^{2m}}{g/\mu^m+(1+1/\mu)^m}
+\ge\frac{2047/2048}{1/16+4096/4095}>\frac78.
+\]
+Here $T\ge\mu$, Bernoulli's inequality bounds the numerator, and $\binom mj\le m^j$ bounds the denominator by a geometric series. Choose $T=\min(q,\lceil q\max(4096m,(16g)^{1/m})/g\rceil)$; if $T=q$ the product set is $G$ directly. Otherwise these inequalities hold. This proves existence with $|F_i|\le T$, and hence total size $O(m^2+m g^{1/m})$. If a set $S\subseteq G$ has $|S|>g/2$, then $S\cap xS^{-1}\ne\varnothing$ for every $x\in G$, so $SS=G$. Exhaustive seed enumeration and checking yields a deterministic algorithm, but no claimed subexponential bound. An efficient conditional-expectation counting algorithm remains open in this reconstruction.
+\section{Scope}
+We prove the algebraic relation and existence bound without H1--H6 from the submitted manuscript. Arithmetic circuit/BTN resource bounds, fast deterministic seed construction, terminal-preserving contraction, factoring and DLP bounds are not established. The original submitted Lemmas \texttt{lem:kronecker} and \texttt{lem:ext-fb} motivate the statements. No implication of real-world cryptographic compromise is claimed.
+\section{Provenance}
+AI-assisted reconstruction and new derivations. No independent peer review, proof-assistant build or novelty search sufficient to establish priority. See PP-0003 for the referee history and source discussion.
+\end{document}

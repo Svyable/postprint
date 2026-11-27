@@ -45,5 +45,11 @@
       "reason": "Restrict permutation inversion to units or square-free moduli with valid exponents; no concrete break follows from asymptotics.",
       "anchor": "#consequences"
     }
+  ],
+  "related_papers": [
+    {
+      "id": "PP-0004",
+      "scope": "unconditional algebraic repairs and factor-base existence; no fast contraction result"
+    }
   ]
 }

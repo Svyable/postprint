@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "PP-0004",
+  "claims": [
+    {
+      "id": "C01",
+      "status": "unconditional prose proof",
+      "title": "Exact witness multiplicity and output fibers",
+      "anchor": "#fiber"
+    },
+    {
+      "id": "C02",
+      "status": "unconditional prose proof",
+      "title": "Consecutive erasures and full output corruption",
+      "anchor": "#consecutive"
+    },
+    {
+      "id": "C03",
+      "status": "unconditional prose proof; executable certificate verifier",
+      "title": "Rank certificate soundness",
+      "anchor": "#certificates"
+    },
+    {
+      "id": "C04",
+      "status": "unconditional prose proof",
+      "title": "Dense affine factor-base existence",
+      "anchor": "#density"
+    },
+    {
+      "id": "C05",
+      "status": "open",
+      "title": "Original subexponential-time contraction and derandomization",
+      "anchor": "#limits"
+    }
+  ]
+}
