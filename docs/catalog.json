@@ -3,6 +3,33 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0003",
+      "slug": "conditional-dlp-consequences",
+      "title": "Conditional consequences of deterministic subexponential discrete logarithms",
+      "type": "editorial research reconstruction",
+      "status": "working note",
+      "formal_status": "prose proofs and finite tests; upstream conditional; not Lean-verified",
+      "version": "v0.2",
+      "date": "2026-11-27",
+      "subjects": [
+        "Security",
+        "Mathematics",
+        "Quantum"
+      ],
+      "abstract": "A referee-audited reconstruction: sound algebraic lemmas, explicit complexity dependencies, and counterexamples to two submitted claims.",
+      "url": "papers/conditional-dlp-consequences/",
+      "latex": "papers/conditional-dlp-consequences/paper.tex",
+      "bibtex": "papers/conditional-dlp-consequences/citation.bib",
+      "code": "papers/conditional-dlp-consequences/audit.js",
+      "results": "papers/conditional-dlp-consequences/results.json",
+      "claims": "papers/conditional-dlp-consequences/claims.json",
+      "referee": "papers/conditional-dlp-consequences/referee.md",
+      "verification": {
+        "cases": 18264,
+        "unexpected_mismatches": 0
+      }
+    },
+    {
       "id": "PP-0002",
       "slug": "budgeted-settlement-liquidity",
       "title": "Exact liquidity buffers under budgeted settlement delays",

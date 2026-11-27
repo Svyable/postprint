@@ -1,0 +1,21 @@
+{
+  "filter_cases": 13080,
+  "quotient_instances": 503,
+  "spurious_witnesses": 2620,
+  "valuation_cases": 4680,
+  "total_checks": 18264,
+  "unexpected_mismatches": 0,
+  "rsa_counterexample": {
+    "N": 4,
+    "e": 3,
+    "c": 2,
+    "cubes": [
+      0,
+      1,
+      0,
+      3
+    ]
+  },
+  "scope": "Synthetic tiny algebra only; no cryptographic-scale implementation or formal verification.",
+  "execution": "Function audit executed during editorial authoring; same function body exported in audit.js."
+}

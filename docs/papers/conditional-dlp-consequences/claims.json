@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "PP-0003",
+  "review": "AI-assisted editorial major revision; not independent peer review",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Three-tuple homomorphism criterion",
+      "status": "proved",
+      "reason": "A surjective tuple representation and every addition relation suffice; cancellation proves well-definedness.",
+      "anchor": "#hom"
+    },
+    {
+      "id": "C02",
+      "title": "Nonnegative divisibility filter",
+      "status": "proved",
+      "reason": "Product of squares vanishes exactly on multiples of M in the bounded domain.",
+      "anchor": "#filter"
+    },
+    {
+      "id": "C03",
+      "title": "Prime-power root counts",
+      "status": "proved",
+      "reason": "Valuation and unique lifts; independent finite checks.",
+      "anchor": "#valuation"
+    },
+    {
+      "id": "C04",
+      "title": "Extension-field multiplication gadget",
+      "status": "repaired",
+      "reason": "Enforce the coefficient of degree 2d−1 or bound the quotient degree; original relation is not parsimonious.",
+      "anchor": "#gadget"
+    },
+    {
+      "id": "C05",
+      "title": "Arbitrary-curve and extension-field complexity",
+      "status": "conditional",
+      "reason": "Depends on H1–H6 as stated and explicit extension of contraction and density estimates; upstream not independently validated.",
+      "anchor": "#dependencies"
+    },
+    {
+      "id": "C06",
+      "title": "RSA and classical hardness claims",
+      "status": "repaired",
+      "reason": "Restrict permutation inversion to units or square-free moduli with valid exponents; no concrete break follows from asymptotics.",
+      "anchor": "#consequences"
+    }
+  ]
+}

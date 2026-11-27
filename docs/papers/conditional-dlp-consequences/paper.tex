@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Conditional consequences of deterministic subexponential discrete logarithms}
+\author{Postprint editorial reconstruction}
+\date{27 November 2026 --- PP-0003, v0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We separate the elementary algebra of a submitted manuscript from its conditional complexity claims, repair a non-parsimonious multiplication relation and a false universal inversion claim, and report finite computational corroboration. The upstream contraction construction is not independently verified. No practical cryptographic break or novel complexity theorem is asserted.
+\end{abstract}
+\section{Homomorphism soundness}
+\begin{theorem}
+Let $G,A$ be abelian groups, $v:T\to G$ surjective, and $\lambda:T\to A$. If $\lambda(X)+\lambda(Y)=\lambda(Z)$ whenever $v(X)+v(Y)=v(Z)$, there is a unique homomorphism $f:G\to A$ with $\lambda=f\circ v$.
+\end{theorem}
+\begin{proof}
+Choose $Y_0$ with $v(Y_0)=0$. For $v(X)=v(X')$ apply the hypothesis to $(X,Y_0,X)$ and $(X',Y_0,X)$; cancellation gives equal labels. Define $f(g)$ by any representation. Choose representations for $g,h,g+h$; the hypothesis gives additivity. Surjectivity gives uniqueness. Dedicated labels agreeing with their fixed representations equal $f$ on those elements.
+\end{proof}
+\section{Divisibility filter}
+\begin{lemma}
+For integers $M\ge2,w\ge1$, define $Q(X)=\prod_{j=-w}^{2w}(X-jM)^2$. For integers $-w(M-1)\le D\le2w(M-1)$, $Q(D)=0$ iff $M\mid D$.
+\end{lemma}
+\begin{proof}
+The factors are squares, with zeros precisely at the indicated multiples. Every multiple within the interval has its multiplier in the index range. A finite sum of these nonnegative values vanishes iff each does.
+\end{proof}
+This does not establish a contraction runtime.
+\section{Prime-power root counts}
+\begin{theorem}
+For prime $p$, $k,e\ge1$, there are $p^{k-\lceil k/e\rceil}$ roots of zero modulo $p^k$. For $c=p^vu\ne0$ with $p\nmid u$, $0\le v<k$, there are no roots unless $e\mid v$. For $v=er$, the count equals $p^{v-r}$ times the number of unit roots of $u$ modulo $p^{k-v}$.
+\end{theorem}
+\begin{proof}
+For zero, count multiples of $p^{\lceil k/e\rceil}$. Otherwise any root has valuation $r=v/e$. Write $x=p^ry$ with $y$ a unit modulo $p^{k-r}$ and cancel $p^v$ in the congruence. Each unit solution modulo $p^{k-v}$ has exactly $p^{v-r}$ lifts modulo $p^{k-r}$. CRT multiplies counts across prime powers.
+\end{proof}
+Factoring and finding local unit roots are separate costs; the exponent bit length must be included. Counting or finding one root is not enumeration.
+\section{Correcting the extension-field relation}
+Let $f$ be monic of degree $d$ and $\deg A,\deg B,\deg R<d$. The submitted relation allows $\deg Q<d$ but only checks coefficients through degree $2d-2$. Over $\mathbb F_3$ with $d=1$, $f=x+1$, $A=B=1$, $Q=1$, $R=0$, the constant check passes but $AB-Qf-R=-x$.
+Enforce $\deg Q\le d-2$ (zero quotient for $d=1$), or check the degree-$2d-1$ coefficient. Monicity then forces the highest quotient coefficient to vanish and Euclidean division gives unique $Q,R$. Carry-free packing with width $2b+\lceil\log_2d\rceil+1$ is valid; unique auxiliary wires and the claimed gadget costs still require H2.
+\section{Conditional complexity boundary}
+Liu, Zhang and Ren state a conditional prime-field and prime-order elliptic-curve DLP result in time $2^{O(b/\sqrt{\log\log b})}$. The submitted H1--H6, their underlying Cauchy--Hermite construction, the extension to six tuple lookup families, field-affine counting and terminal-preserving contraction require independent verification. Handle modulus-one retractions and full-field thresholds separately. No extension theorem with this bound is claimed here. Subexponential is not polynomial, and asymptotics alone do not establish practical costs.
+\section{Corrected cryptographic scope}
+The universal inversion statement for arbitrary $N,c$ is false: $N=4,e=3,c=2$ has $\gcd(e,\varphi(N))=1$, but cubes modulo four are $0,1,0,3$. Exponentiation by $e$ is a permutation on the units when coprime to $\varphi(N)$; for square-free moduli the componentwise permutation includes zero. Repeated-prime nonunits require existence testing. Hypothetical efficient DLP implies standard group-theoretic consequences only in supported groups. No practical break or security guarantee for unrelated schemes is established.
+\section{Reproducibility and review}
+Run \texttt{node audit.js}; see \texttt{results.json}, \texttt{claims.json} and \texttt{referee.md}. The finite checks use tiny synthetic domains and do not verify asymptotic or proof-assistant claims. AI-assisted editorial review, not independent peer review. The original submission was labelled Working Manuscript; no personal authorship is assigned.
+\section{References}
+S. Liu, B. Zhang, K. Ren, \href{https://eprint.iacr.org/2026/3020}{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem}, 2026/3020. Abstract-level verification via \href{https://opencryptology.org/2026/3020}{Open Cryptology}.
+L. Lamport, \href{https://doi.org/10.1007/s11784-012-0071-6}{How to Write a 21st Century Proof}, 2012.
+NIST, \href{https://csrc.nist.gov/projects/post-quantum-cryptography}{Post-Quantum Cryptography}.
+The submitted source cites an October 2026 OpenAI contraction manuscript; its primary reference and proof were not independently verified here.
+\end{document}
