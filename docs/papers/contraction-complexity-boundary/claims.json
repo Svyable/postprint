@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "PP-0006",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Linear-size degree-three bipartite contraction encoding of 3-CNF",
+      "status": "unconditional prose proof",
+      "anchor": "#reduction"
+    },
+    {
+      "id": "C02",
+      "title": "H1 implies a subexponential sparse 3-SAT algorithm",
+      "status": "unconditional implication; H1 is not established",
+      "anchor": "#eth"
+    },
+    {
+      "id": "C03",
+      "title": "Exact variable elimination with checkable width",
+      "status": "unconditional prose proof; executable order certificates",
+      "anchor": "#restricted"
+    },
+    {
+      "id": "C04",
+      "title": "Subexponential DLP-specific structural contraction",
+      "status": "open",
+      "anchor": "#roadmap"
+    }
+  ]
+}

@@ -3,6 +3,37 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0006",
+      "slug": "contraction-complexity-boundary",
+      "title": "The complexity boundary of Boolean tensor contraction",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional reduction and width bound; ETH implication conditional; no Lean verification",
+      "version": "v0.1",
+      "date": "2026-11-27",
+      "subjects": [
+        "Mathematics",
+        "Security"
+      ],
+      "abstract": "A parsimonious bounded-degree reduction from 3-CNF to the manuscript’s H1 contraction class, and an exact width-certified alternative.",
+      "url": "papers/contraction-complexity-boundary/",
+      "latex": "papers/contraction-complexity-boundary/paper.tex",
+      "bibtex": "papers/contraction-complexity-boundary/citation.bib",
+      "code": "papers/contraction-complexity-boundary/audit.js",
+      "results": "papers/contraction-complexity-boundary/results.json",
+      "claims": "papers/contraction-complexity-boundary/claims.json",
+      "certificate": "papers/contraction-complexity-boundary/certificate.json",
+      "related_papers": [
+        "PP-0003",
+        "PP-0005"
+      ],
+      "verification": {
+        "formulas": 1529,
+        "invalid_plan_certificates_rejected": 3053,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0005",
       "slug": "deterministic-affine-factor-bases",
       "title": "Exact conditional expectations for affine factor-base construction",
@@ -24,7 +55,8 @@
       "claims": "papers/deterministic-affine-factor-bases/claims.json",
       "certificate": "papers/deterministic-affine-factor-bases/certificate.json",
       "related_papers": [
-        "PP-0004"
+        "PP-0004",
+        "PP-0006"
       ],
       "verification": {
         "instances": 1314,

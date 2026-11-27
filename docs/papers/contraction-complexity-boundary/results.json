@@ -1,0 +1,11 @@
+{
+  "formulas": 1529,
+  "independent_assignment_counts": 1529,
+  "invalid_plan_certificates_rejected": 3053,
+  "degree_three_instances": 1058,
+  "max_elimination_width": 6,
+  "max_network_edges": 190,
+  "mismatches": 0,
+  "scope": "All ordered 0–2 clause formulas on three variables with clauses choosing at most one sign per variable (including empty clauses); all triples of full signed 3-literal clauses; 256 reproducibly generated small formulas; four special cases.",
+  "execution": "Same function bodies executed in JavaScript during authoring; exact BigInt modular counts; no proof-assistant run."
+}

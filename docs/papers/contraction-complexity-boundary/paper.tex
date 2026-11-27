@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The complexity boundary of Boolean tensor contraction}
+\author{Postprint research reconstruction}
+\date{27 November 2026 --- PP-0006, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit H1 as written in the submitted discrete logarithm manuscript. A linear-size bipartite Boolean tensor network of maximum degree three parsimoniously encodes assignments of a 3-CNF formula on its occurring variables. Over a sufficiently wide power-of-two coefficient ring, its contraction recovers the exact model count. Thus the unrestricted H1 time bound would imply a subexponential sparse 3-SAT algorithm, contrary to ETH if ETH holds. We also give an unconditional width-parameterized contraction algorithm with checkable elimination orders and independently enumerated tests. This is a complexity boundary, not an unconditional subexponential DLP algorithm or an impossibility proof.
+\end{abstract}
+\section{The precise hypothesis}
+The submitted H1 covers bipartite Boolean tensor networks with at most $Cs$ edges, polynomially many vertices, maximum degree at most $\lceil s^{9/10}\rceil$, entries in $(\mathbb Z/2^{P_0}\mathbb Z)[z]/(z^\ell)$ with $1\le P_0,\ell\le Cs$, and the stated local evaluation bounds. Its proposed time is $(s+L)^{O(1)}2^{O(s/\sqrt{\log s})}$, where $L$ is description length. We analyze this stated hypothesis, not an independently authenticated or narrower version of the upstream algorithm.
+\section{A parsimonious reduction}
+\begin{theorem}
+A 3-CNF formula on $n$ variables with $m$ clauses and $a\le3m$ literal occurrences has a bipartite Boolean tensor network with maximum degree three, at most $3a$ edges and at most $m+2a$ vertices, whose contraction is the number of satisfying assignments on the occurring variables. Multiplying by $2^{n-u}$, where $u$ is the number of occurring variables, gives the full model count.
+\end{theorem}
+\begin{proof}
+Create one clause tensor on the right for each clause, taking value one precisely for satisfying local assignments (negations are interpreted inside the tensor). For each literal occurrence create an equality tensor on the left and connect it to its clause by a Boolean edge. For the $k\ge1$ occurrence tensors of a variable, arrange them in a chain and place one degree-two identity tensor on the right between each consecutive pair, joined by two edges. Each occurrence tensor enforces equality among all its incident bits and has degree at most three. Clause tensors have degree at most three, bridge tensors degree two. The number of edges is $a+2(a-u)\le3a$ and the number of vertices is $m+a+(a-u)\le m+2a$. Isolated empty-clause tensors have scalar value zero. An assignment on occurring variables fixes all edge bits uniquely and satisfies the equality tensors; conversely any nonzero tensor product forces consistency along each chain and satisfies each clause. Hence the contraction equals the model count. The empty formula contributes one before accounting for unused variables.
+\end{proof}
+Use $\ell=1$ and $P_0=n+1$, so the residue modulo $2^{n+1}$ uniquely determines any count in $[0,2^n]$. Local tensor entries are 0 or 1 and evaluate in polynomial time. The reduction is polynomial-time with $s=\Theta(n+m+1)$, taking a sufficiently large constant multiple to meet the H1 inequalities. The description length is polynomial in $n+m+1$.
+\section{Implication for H1}
+\begin{theorem}
+If H1 as stated is valid uniformly, sparse 3-SAT with $m=O(n)$ is solvable deterministically in $2^{O(n/\sqrt{\log n})}\operatorname{poly}(n)$ time, and the corresponding sparse counting problem has the same bound.
+\end{theorem}
+\begin{proof}
+Apply the construction above, contract in the specified ring, recover the integer count and test positivity. For sparse instances $s=O(n)$ and the description length is polynomial. No additional counting or decision oracle is used.
+\end{proof}
+The Impagliazzo--Paturi--Zane sparsification lemma converts arbitrary 3-CNF into at most $2^{\epsilon n}$ sparse instances for each fixed $\epsilon>0$ with the corresponding time overhead. Thus H1 conflicts with ETH, if ETH is true (choose the sparsification exponent below the hypothesized positive exponential rate). ETH is an unproved hypothesis. The reduction is not an unconditional lower bound or a refutation of a narrower, structured DLP-specific contraction class. Related ETH-based tensor-contraction lower bounds already exist; no priority claim is made.
+\section{Unconditional restricted contraction}
+Consider any explicit Boolean factor network and an elimination order of its edge bits. At each step collect all current factors containing the eliminated bit, multiply them and sum over that bit, replacing the bucket by the resulting factor on the other bits in the union of scopes. Let $w$ be the maximum bucket-union size, including the eliminated bit. Empty-scope factors are retained. Finite distributivity proves by induction that the final product of scalars equals the original contraction over any commutative coefficient ring.
+For $E$ bits and $V$ initial explicit factors, the order can be verified by replaying only scope unions and deletions. With maximum initial arity at most $w$ (or separately accounting for input table sizes), dense evaluation costs $O((V+E)2^w\operatorname{poly}(E+V))$ ring operations and $O((V+E)2^w)$ ring elements in memory; the polynomial overhead covers indexing, scope computation and arithmetic bit complexity separately. The number of active factors consumed over the run is at most $V+E$. The algorithm is fixed-parameter in the supplied width, not in sparsity alone. Width verification certifies the bound for that order, not optimality. The greedy order heuristic is not a proof of low width.
+The reference program uses exact integers modulo $2^{n+1}$ and verifies the width and order before execution. Direct enumeration of assignments is an independent oracle for small formulas. Run \texttt{node audit.js}; see results.json and certificate.json. No proof-assistant kernel run is claimed.
+\section{Research consequences}
+The route to the target subexponential DLP bound must exploit additional arithmetic, geometric, algebraic, or network structure absent from general 3-CNF tensors. Shoup's established generic-group lower bound also rules out a general square-root improvement in the large-prime-order generic model; non-generic structure is necessary. Neither argument proves that a subexponential algorithm for a particular non-generic group is impossible.
+Next obligations: recover an exact specification of the upstream restricted contraction class; produce actual arithmetic network instances and scope graphs; prove a uniform bound on an explicit elimination order or an alternative structural representation; and account for all decomposition, label-maintenance, and factoring costs. Small examples cannot certify asymptotics. No practical compromise or claimed DLP speedup follows from this paper.
+\section{References and provenance}
+Submitted manuscript, \emph{Unconditional Algebraic and Cryptographic Consequences of Deterministic Subexponential-Time Discrete Logarithms}, H1, H6, SHA-256 \texttt{e4aa6cb829caa875b966958a066039deea77e33d7ab9c59288974c97abedbdec}.
+R. Impagliazzo, R. Paturi, F. Zane, \href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturiZane_1998_focs.pdf}{Which Problems Have Strongly Exponential Complexity?}, FOCS 1998.
+\href{https://academic.oup.com/comjnl/article/69/4/613/8555574}{Exponential time complexity for contracting tensor networks}, Computer Journal, 69(4), 613.
+V. Shoup, \href{https://www.shoup.net/papers/dlbounds1.pdf}{Lower Bounds for Discrete Logarithms and Related Problems}, EUROCRYPT 1997.
+AI-assisted derivation and implementation, no independent peer review, no novelty or priority claim.
+\end{document}
