@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "site": "Postprint",
+  "entries": [
+    {
+      "id": "PP-0001",
+      "slug": "reserve-monotonicity",
+      "title": "Reserve monotonicity in a discrete solvency model",
+      "type": "technical note",
+      "status": "working note",
+      "formal_status": "source provided; not build-verified",
+      "version": "v0.1",
+      "date": "2026-11-27",
+      "subjects": [
+        "Finance",
+        "Mathematics"
+      ],
+      "abstract": "A minimal accounting invariant with explicit assumptions and a companion Lean statement.",
+      "url": "papers/reserve-monotonicity/",
+      "latex": "papers/reserve-monotonicity/paper.tex",
+      "lean": "papers/reserve-monotonicity/Reserve.lean",
+      "bibtex": "papers/reserve-monotonicity/citation.bib"
+    }
+  ],
+  "agenda": [
+    {
+      "id": "A-001",
+      "title": "Capital under uncertain settlement",
+      "subjects": [
+        "Finance",
+        "Security"
+      ],
+      "status": "proposed",
+      "question": "How do settlement latency and counterparty failure jointly constrain collateral efficiency?",
+      "method": "Specify a discrete-time settlement model, compare liquidity buffers under bounded delays, and prove any invariant under stated assumptions.",
+      "source": {
+        "title": "CPMI-IOSCO Principles for financial market infrastructures",
+        "url": "https://www.bis.org/cpmi/publ/d101a.htm"
+      }
+    },
+    {
+      "id": "A-002",
+      "title": "Post-quantum migration as a balance-sheet risk",
+      "subjects": [
+        "Quantum",
+        "Security",
+        "Finance"
+      ],
+      "status": "proposed",
+      "question": "How can inventory, cryptographic agility and migration cost be represented as measurable operational exposure?",
+      "method": "Define asset lifetimes and dependency graphs; compare migration schedules against explicit service continuity constraints.",
+      "source": {
+        "title": "NIST FIPS 203",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      }
+    },
+    {
+      "id": "A-003",
+      "title": "Assurance for autonomous capital allocation",
+      "subjects": [
+        "Machine learning",
+        "Finance",
+        "Mathematics"
+      ],
+      "status": "proposed",
+      "question": "What safety invariants can be verified independently of a learned policy?",
+      "method": "Separate a policy from an admissibility shield; model violations and evaluate out-of-distribution behavior without assuming profitable returns.",
+      "source": {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    },
+    {
+      "id": "A-004",
+      "title": "Orbital infrastructure under intermittent connectivity",
+      "subjects": [
+        "Space systems",
+        "Security",
+        "Mathematics"
+      ],
+      "status": "proposed",
+      "question": "Which resource allocation guarantees survive long communication outages?",
+      "method": "Construct a synthetic contact graph and explicit latency and energy constraints; compare schedules under disclosed failure models.",
+      "source": {
+        "title": "Consultative Committee for Space Data Systems",
+        "url": "https://public.ccsds.org/"
+      }
+    },
+    {
+      "id": "A-005",
+      "title": "Machine-checkable risk bounds",
+      "subjects": [
+        "Mathematics",
+        "Machine learning",
+        "Finance"
+      ],
+      "status": "proposed",
+      "question": "Which assumptions of a statistical risk bound can be separated into executable checks and formal propositions?",
+      "method": "Start with finite models, distinguish empirical calibration from proof, and maintain counterexamples.",
+      "source": {
+        "title": "Lean theorem prover",
+        "url": "https://lean-lang.org/"
+      }
+    },
+    {
+      "id": "A-006",
+      "title": "Quantum-constrained secure networks",
+      "subjects": [
+        "Quantum",
+        "Space systems",
+        "Security"
+      ],
+      "status": "proposed",
+      "question": "When does a proposed quantum communication architecture improve a specified threat model relative to classical alternatives?",
+      "method": "State trust, loss, authentication and deployment assumptions; compare against post-quantum classical baselines.",
+      "source": {
+        "title": "NIST Post-Quantum Cryptography project",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\title{Reserve monotonicity in a discrete solvency model}
+\author{Postprint editorial demonstration}
+\date{27 November 2026 -- PP-0001, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+An elementary one-period accounting invariant: matched increments preserve the ordering of assets and liabilities, and a nonnegative reserve added to assets alone preserves solvency. This is a pedagogical working note, not a novel financial theorem or a real-world solvency guarantee.
+\end{abstract}
+\section{Model}
+Let assets $A$, liabilities $L$, and reserve $r$ be natural numbers in a fixed unit at one instant. Define solvency as $L\le A$. Ignore valuation uncertainty, fees, and simultaneous changes.
+\section{Result}
+If $L\le A$, then $L+r\le A+r$ and $L\le A+r$. Addition of the same natural number preserves order. Since $A\le A+r$, transitivity establishes the second claim.
+\section{Example}
+In illustrative units, assets 110 and liabilities 100 become 130 and 120 after a matched increment of 20, or 130 and 100 after a reserve-only increment of 20. No observed data are used.
+\section{Formal artifact}
+The companion Reserve.lean source encodes both inequalities. It has not been executed; no build verification is claimed.
+\section{Limitations}
+The model excludes liquidity, asset quality, netting, maturity, currency and valuation risk. It does not establish capital adequacy or default prevention.
+\section{References and provenance}
+\href{https://lean-lang.org/}{Lean theorem prover} (formalization environment).
+\href{https://www.bis.org/bcbs/}{Basel Committee on Banking Supervision} (regulatory context, not the source of the elementary derivation).
+Editorial demonstration; no empirical data or claim of originality. Not peer reviewed.
+\end{document}
