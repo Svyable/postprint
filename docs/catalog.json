@@ -25,11 +25,15 @@
       "verification": {
         "fiber_checks": 45596,
         "rank_certificates": 740,
-        "mismatches": 0
+        "mismatches": 0,
+        "density_seed_evaluations": 581232,
+        "density_moment_inequalities": 42
       },
       "related_papers": [
         "PP-0003"
-      ]
+      ],
+      "density_code": "papers/coefficient-erasure-soundness/density-audit.js",
+      "density_results": "papers/coefficient-erasure-soundness/density-results.json"
     },
     {
       "id": "PP-0003",

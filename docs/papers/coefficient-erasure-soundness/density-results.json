@@ -1,0 +1,347 @@
+{
+  "seed_evaluations": 581232,
+  "exact_moment_inequalities": 42,
+  "existence_inequalities": 42,
+  "mismatches": 0,
+  "fields": "prime fields F2,F3,F5,F7 and F4 = F2[x]/(x^2+x+1)",
+  "subset": "first T elements in the chosen representation",
+  "cases": [
+    {
+      "q": 2,
+      "m": 2,
+      "T": 1,
+      "seeds": 4,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 2,
+      "m": 2,
+      "T": 2,
+      "seeds": 4,
+      "best_product_size": 1,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 2,
+      "m": 3,
+      "T": 1,
+      "seeds": 8,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 2,
+      "m": 3,
+      "T": 2,
+      "seeds": 8,
+      "best_product_size": 1,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "T": 1,
+      "seeds": 36,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "T": 2,
+      "seeds": 36,
+      "best_product_size": 2,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "T": 3,
+      "seeds": 36,
+      "best_product_size": 2,
+      "minimum_collision_count": 8
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "T": 1,
+      "seeds": 216,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "T": 2,
+      "seeds": 216,
+      "best_product_size": 2,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "T": 3,
+      "seeds": 216,
+      "best_product_size": 2,
+      "minimum_collision_count": 32
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "T": 1,
+      "seeds": 144,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "T": 2,
+      "seeds": 144,
+      "best_product_size": 3,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "T": 3,
+      "seeds": 144,
+      "best_product_size": 3,
+      "minimum_collision_count": 6
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "T": 4,
+      "seeds": 144,
+      "best_product_size": 3,
+      "minimum_collision_count": 27
+    },
+    {
+      "q": 4,
+      "m": 3,
+      "T": 1,
+      "seeds": 1728,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 4,
+      "m": 3,
+      "T": 2,
+      "seeds": 1728,
+      "best_product_size": 3,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 4,
+      "m": 3,
+      "T": 3,
+      "seeds": 1728,
+      "best_product_size": 3,
+      "minimum_collision_count": 22
+    },
+    {
+      "q": 4,
+      "m": 3,
+      "T": 4,
+      "seeds": 1728,
+      "best_product_size": 3,
+      "minimum_collision_count": 243
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "T": 1,
+      "seeds": 400,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "T": 2,
+      "seeds": 400,
+      "best_product_size": 4,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "T": 3,
+      "seeds": 400,
+      "best_product_size": 4,
+      "minimum_collision_count": 4
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "T": 4,
+      "seeds": 400,
+      "best_product_size": 4,
+      "minimum_collision_count": 21
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "T": 5,
+      "seeds": 400,
+      "best_product_size": 4,
+      "minimum_collision_count": 64
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "T": 1,
+      "seeds": 8000,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "T": 2,
+      "seeds": 8000,
+      "best_product_size": 4,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "T": 3,
+      "seeds": 8000,
+      "best_product_size": 4,
+      "minimum_collision_count": 16
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "T": 4,
+      "seeds": 8000,
+      "best_product_size": 4,
+      "minimum_collision_count": 183
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "T": 5,
+      "seeds": 8000,
+      "best_product_size": 4,
+      "minimum_collision_count": 1024
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 1,
+      "seeds": 1764,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 2,
+      "seeds": 1764,
+      "best_product_size": 4,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 3,
+      "seeds": 1764,
+      "best_product_size": 6,
+      "minimum_collision_count": 4
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 4,
+      "seeds": 1764,
+      "best_product_size": 6,
+      "minimum_collision_count": 15
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 5,
+      "seeds": 1764,
+      "best_product_size": 6,
+      "minimum_collision_count": 44
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 6,
+      "seeds": 1764,
+      "best_product_size": 6,
+      "minimum_collision_count": 105
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "T": 7,
+      "seeds": 1764,
+      "best_product_size": 6,
+      "minimum_collision_count": 216
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 1,
+      "seeds": 74088,
+      "best_product_size": 1,
+      "minimum_collision_count": 0
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 2,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 1
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 3,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 12
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 4,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 123
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 5,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 684
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 6,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 2605
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "T": 7,
+      "seeds": 74088,
+      "best_product_size": 6,
+      "minimum_collision_count": 7776
+    }
+  ],
+  "execution": "Exact BigInt inequalities checked during authoring; exported same function body."
+}
