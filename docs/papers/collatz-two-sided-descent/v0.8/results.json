@@ -1,0 +1,730 @@
+{
+  "N": 100000,
+  "anchors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "bfs_checks": 5400,
+  "index_projection_checks": 4192,
+  "monotonicity_checks": 1100000,
+  "v07_census_checks": 5,
+  "rows": [
+    {
+      "X": 1000,
+      "L": 0,
+      "unverified": 968,
+      "endpoint_count": 32,
+      "writes": 32,
+      "dominance_stops": 0,
+      "queries": 968,
+      "witnesses": 0
+    },
+    {
+      "X": 5000,
+      "L": 0,
+      "unverified": 4968,
+      "endpoint_count": 32,
+      "writes": 32,
+      "dominance_stops": 0,
+      "queries": 4968,
+      "witnesses": 0
+    },
+    {
+      "X": 20000,
+      "L": 0,
+      "unverified": 19968,
+      "endpoint_count": 32,
+      "writes": 32,
+      "dominance_stops": 0,
+      "queries": 19968,
+      "witnesses": 0
+    },
+    {
+      "X": 100000,
+      "L": 0,
+      "unverified": 99968,
+      "endpoint_count": 32,
+      "writes": 32,
+      "dominance_stops": 0,
+      "queries": 99968,
+      "witnesses": 0
+    },
+    {
+      "X": 1000,
+      "L": 4,
+      "unverified": 357,
+      "endpoint_count": 782,
+      "writes": 1079,
+      "dominance_stops": 626,
+      "queries": 3113,
+      "witnesses": 611
+    },
+    {
+      "X": 5000,
+      "L": 4,
+      "unverified": 2594,
+      "endpoint_count": 2989,
+      "writes": 3913,
+      "dominance_stops": 2389,
+      "queries": 18268,
+      "witnesses": 2374
+    },
+    {
+      "X": 20000,
+      "L": 4,
+      "unverified": 12478,
+      "endpoint_count": 9376,
+      "writes": 12076,
+      "dominance_stops": 7505,
+      "queries": 79191,
+      "witnesses": 7490
+    },
+    {
+      "X": 100000,
+      "L": 4,
+      "unverified": 71720,
+      "endpoint_count": 35323,
+      "writes": 45334,
+      "dominance_stops": 28263,
+      "queries": 422106,
+      "witnesses": 28248
+    },
+    {
+      "X": 1000,
+      "L": 8,
+      "unverified": 95,
+      "endpoint_count": 1218,
+      "writes": 2043,
+      "dominance_stops": 892,
+      "queries": 2866,
+      "witnesses": 873
+    },
+    {
+      "X": 5000,
+      "L": 8,
+      "unverified": 752,
+      "endpoint_count": 5725,
+      "writes": 9286,
+      "dominance_stops": 4235,
+      "queries": 16651,
+      "witnesses": 4216
+    },
+    {
+      "X": 20000,
+      "L": 8,
+      "unverified": 3697,
+      "endpoint_count": 22231,
+      "writes": 35676,
+      "dominance_stops": 16290,
+      "queries": 71827,
+      "witnesses": 16271
+    },
+    {
+      "X": 100000,
+      "L": 8,
+      "unverified": 21161,
+      "endpoint_count": 108397,
+      "writes": 173312,
+      "dominance_stops": 78826,
+      "queries": 378290,
+      "witnesses": 78807
+    },
+    {
+      "X": 1000,
+      "L": 12,
+      "unverified": 57,
+      "endpoint_count": 1300,
+      "writes": 2293,
+      "dominance_stops": 931,
+      "queries": 2873,
+      "witnesses": 911
+    },
+    {
+      "X": 5000,
+      "L": 12,
+      "unverified": 512,
+      "endpoint_count": 6204,
+      "writes": 10526,
+      "dominance_stops": 4476,
+      "queries": 17259,
+      "witnesses": 4456
+    },
+    {
+      "X": 20000,
+      "L": 12,
+      "unverified": 2498,
+      "endpoint_count": 24526,
+      "writes": 41041,
+      "dominance_stops": 17490,
+      "queries": 74500,
+      "witnesses": 17470
+    },
+    {
+      "X": 100000,
+      "L": 12,
+      "unverified": 13068,
+      "endpoint_count": 122988,
+      "writes": 205141,
+      "dominance_stops": 86920,
+      "queries": 380297,
+      "witnesses": 86900
+    },
+    {
+      "X": 1000,
+      "L": 16,
+      "unverified": 25,
+      "endpoint_count": 1381,
+      "writes": 2558,
+      "dominance_stops": 965,
+      "queries": 2669,
+      "witnesses": 943
+    },
+    {
+      "X": 5000,
+      "L": 16,
+      "unverified": 280,
+      "endpoint_count": 6715,
+      "writes": 12000,
+      "dominance_stops": 4710,
+      "queries": 16104,
+      "witnesses": 4688
+    },
+    {
+      "X": 20000,
+      "L": 16,
+      "unverified": 1543,
+      "endpoint_count": 26524,
+      "writes": 46614,
+      "dominance_stops": 18447,
+      "queries": 71200,
+      "witnesses": 18425
+    },
+    {
+      "X": 100000,
+      "L": 16,
+      "unverified": 7991,
+      "endpoint_count": 133612,
+      "writes": 233778,
+      "dominance_stops": 91999,
+      "queries": 361943,
+      "witnesses": 91977
+    },
+    {
+      "X": 1000,
+      "L": 20,
+      "unverified": 20,
+      "endpoint_count": 1387,
+      "writes": 2632,
+      "dominance_stops": 972,
+      "queries": 2678,
+      "witnesses": 948
+    },
+    {
+      "X": 5000,
+      "L": 20,
+      "unverified": 192,
+      "endpoint_count": 6940,
+      "writes": 12703,
+      "dominance_stops": 4800,
+      "queries": 15683,
+      "witnesses": 4776
+    },
+    {
+      "X": 20000,
+      "L": 20,
+      "unverified": 1050,
+      "endpoint_count": 27762,
+      "writes": 49822,
+      "dominance_stops": 18942,
+      "queries": 68681,
+      "witnesses": 18918
+    },
+    {
+      "X": 100000,
+      "L": 20,
+      "unverified": 5841,
+      "endpoint_count": 138295,
+      "writes": 247094,
+      "dominance_stops": 94151,
+      "queries": 355183,
+      "witnesses": 94127
+    },
+    {
+      "X": 1000,
+      "L": 24,
+      "unverified": 5,
+      "endpoint_count": 1508,
+      "writes": 2881,
+      "dominance_stops": 988,
+      "queries": 2505,
+      "witnesses": 963
+    },
+    {
+      "X": 5000,
+      "L": 24,
+      "unverified": 153,
+      "endpoint_count": 7131,
+      "writes": 13253,
+      "dominance_stops": 4840,
+      "queries": 15680,
+      "witnesses": 4815
+    },
+    {
+      "X": 20000,
+      "L": 24,
+      "unverified": 765,
+      "endpoint_count": 28687,
+      "writes": 52532,
+      "dominance_stops": 19228,
+      "queries": 66945,
+      "witnesses": 19203
+    },
+    {
+      "X": 100000,
+      "L": 24,
+      "unverified": 3745,
+      "endpoint_count": 143813,
+      "writes": 262909,
+      "dominance_stops": 96248,
+      "queries": 333683,
+      "witnesses": 96223
+    },
+    {
+      "X": 1000,
+      "L": 28,
+      "unverified": 4,
+      "endpoint_count": 1508,
+      "writes": 2935,
+      "dominance_stops": 989,
+      "queries": 2497,
+      "witnesses": 964
+    },
+    {
+      "X": 5000,
+      "L": 28,
+      "unverified": 124,
+      "endpoint_count": 7187,
+      "writes": 13560,
+      "dominance_stops": 4869,
+      "queries": 15536,
+      "witnesses": 4844
+    },
+    {
+      "X": 20000,
+      "L": 28,
+      "unverified": 600,
+      "endpoint_count": 29237,
+      "writes": 54272,
+      "dominance_stops": 19393,
+      "queries": 65915,
+      "witnesses": 19368
+    },
+    {
+      "X": 100000,
+      "L": 28,
+      "unverified": 2840,
+      "endpoint_count": 146679,
+      "writes": 271362,
+      "dominance_stops": 97153,
+      "queries": 326125,
+      "witnesses": 97128
+    },
+    {
+      "X": 1000,
+      "L": 32,
+      "unverified": 4,
+      "endpoint_count": 1508,
+      "writes": 2960,
+      "dominance_stops": 990,
+      "queries": 2513,
+      "witnesses": 964
+    },
+    {
+      "X": 5000,
+      "L": 32,
+      "unverified": 111,
+      "endpoint_count": 7300,
+      "writes": 13802,
+      "dominance_stops": 4883,
+      "queries": 15730,
+      "witnesses": 4857
+    },
+    {
+      "X": 20000,
+      "L": 32,
+      "unverified": 449,
+      "endpoint_count": 29806,
+      "writes": 55758,
+      "dominance_stops": 19545,
+      "queries": 64058,
+      "witnesses": 19519
+    },
+    {
+      "X": 100000,
+      "L": 32,
+      "unverified": 2103,
+      "endpoint_count": 149254,
+      "writes": 279496,
+      "dominance_stops": 97891,
+      "queries": 316467,
+      "witnesses": 97865
+    },
+    {
+      "X": 1000,
+      "L": 40,
+      "unverified": 2,
+      "endpoint_count": 1543,
+      "writes": 3081,
+      "dominance_stops": 992,
+      "queries": 2501,
+      "witnesses": 966
+    },
+    {
+      "X": 5000,
+      "L": 40,
+      "unverified": 65,
+      "endpoint_count": 7629,
+      "writes": 14529,
+      "dominance_stops": 4929,
+      "queries": 15107,
+      "witnesses": 4903
+    },
+    {
+      "X": 20000,
+      "L": 40,
+      "unverified": 316,
+      "endpoint_count": 30273,
+      "writes": 57508,
+      "dominance_stops": 19678,
+      "queries": 62791,
+      "witnesses": 19652
+    },
+    {
+      "X": 100000,
+      "L": 40,
+      "unverified": 1103,
+      "endpoint_count": 153015,
+      "writes": 289982,
+      "dominance_stops": 98891,
+      "queries": 297040,
+      "witnesses": 98865
+    },
+    {
+      "X": 1000,
+      "L": 48,
+      "unverified": 2,
+      "endpoint_count": 1543,
+      "writes": 3116,
+      "dominance_stops": 994,
+      "queries": 2516,
+      "witnesses": 966
+    },
+    {
+      "X": 5000,
+      "L": 48,
+      "unverified": 53,
+      "endpoint_count": 7744,
+      "writes": 14852,
+      "dominance_stops": 4943,
+      "queries": 15165,
+      "witnesses": 4915
+    },
+    {
+      "X": 20000,
+      "L": 48,
+      "unverified": 107,
+      "endpoint_count": 30996,
+      "writes": 59510,
+      "dominance_stops": 19889,
+      "queries": 56009,
+      "witnesses": 19861
+    },
+    {
+      "X": 100000,
+      "L": 48,
+      "unverified": 513,
+      "endpoint_count": 154858,
+      "writes": 297073,
+      "dominance_stops": 99483,
+      "queries": 279374,
+      "witnesses": 99455
+    },
+    {
+      "X": 1000,
+      "L": 60,
+      "unverified": 2,
+      "endpoint_count": 1543,
+      "writes": 3140,
+      "dominance_stops": 998,
+      "queries": 2536,
+      "witnesses": 966
+    },
+    {
+      "X": 5000,
+      "L": 60,
+      "unverified": 17,
+      "endpoint_count": 7830,
+      "writes": 15201,
+      "dominance_stops": 4983,
+      "queries": 13727,
+      "witnesses": 4951
+    },
+    {
+      "X": 20000,
+      "L": 60,
+      "unverified": 38,
+      "endpoint_count": 31424,
+      "writes": 60748,
+      "dominance_stops": 19962,
+      "queries": 53581,
+      "witnesses": 19930
+    },
+    {
+      "X": 100000,
+      "L": 60,
+      "unverified": 208,
+      "endpoint_count": 156593,
+      "writes": 302897,
+      "dominance_stops": 99792,
+      "queries": 268960,
+      "witnesses": 99760
+    }
+  ],
+  "pair_edges_checked": 11507,
+  "pair_rays_checked": 17295,
+  "pair_rows": [
+    {
+      "L": 0,
+      "edges": 0,
+      "rays": 1
+    },
+    {
+      "L": 1,
+      "edges": 212,
+      "rays": 5
+    },
+    {
+      "L": 2,
+      "edges": 472,
+      "rays": 17
+    },
+    {
+      "L": 4,
+      "edges": 1111,
+      "rays": 119
+    },
+    {
+      "L": 6,
+      "edges": 1997,
+      "rays": 639
+    },
+    {
+      "L": 8,
+      "edges": 3152,
+      "rays": 3035
+    },
+    {
+      "L": 10,
+      "edges": 4563,
+      "rays": 13479
+    }
+  ],
+  "unit_budget_checks": 40000,
+  "million_rows": [
+    {
+      "X": 100000,
+      "L": 60,
+      "unverified": 208,
+      "endpoint_count": 156593,
+      "writes": 302897,
+      "dominance_stops": 99792,
+      "queries": 268960,
+      "witnesses": 99760,
+      "first_unverified": 703
+    },
+    {
+      "X": 250000,
+      "L": 60,
+      "unverified": 693,
+      "endpoint_count": 391378,
+      "writes": 755311,
+      "dominance_stops": 249307,
+      "queries": 682868,
+      "witnesses": 249275,
+      "first_unverified": 703
+    },
+    {
+      "X": 1000000,
+      "L": 60,
+      "unverified": 3230,
+      "endpoint_count": 1565080,
+      "writes": 3020301,
+      "dominance_stops": 996770,
+      "queries": 2758958,
+      "witnesses": 996738,
+      "first_unverified": 703
+    },
+    {
+      "X": 100000,
+      "L": 80,
+      "unverified": 47,
+      "endpoint_count": 158018,
+      "writes": 307961,
+      "dominance_stops": 99953,
+      "queries": 261655,
+      "witnesses": 99921,
+      "first_unverified": 703
+    },
+    {
+      "X": 250000,
+      "L": 80,
+      "unverified": 226,
+      "endpoint_count": 394840,
+      "writes": 767860,
+      "dominance_stops": 249774,
+      "queries": 662801,
+      "witnesses": 249742,
+      "first_unverified": 703
+    },
+    {
+      "X": 1000000,
+      "L": 80,
+      "unverified": 1032,
+      "endpoint_count": 1579173,
+      "writes": 3067726,
+      "dominance_stops": 998968,
+      "queries": 2661632,
+      "witnesses": 998936,
+      "first_unverified": 703
+    },
+    {
+      "X": 100000,
+      "L": 81,
+      "unverified": 44,
+      "endpoint_count": 158021,
+      "writes": 308120,
+      "dominance_stops": 99956,
+      "queries": 261459,
+      "witnesses": 99924,
+      "first_unverified": 35655
+    },
+    {
+      "X": 250000,
+      "L": 81,
+      "unverified": 209,
+      "endpoint_count": 394965,
+      "writes": 768370,
+      "dominance_stops": 249791,
+      "queries": 661771,
+      "witnesses": 249759,
+      "first_unverified": 35655
+    },
+    {
+      "X": 1000000,
+      "L": 81,
+      "unverified": 926,
+      "endpoint_count": 1579934,
+      "writes": 3070100,
+      "dominance_stops": 999074,
+      "queries": 2654838,
+      "witnesses": 999042,
+      "first_unverified": 35655
+    },
+    {
+      "X": 100000,
+      "L": 96,
+      "unverified": 34,
+      "endpoint_count": 158609,
+      "writes": 308847,
+      "dominance_stops": 99966,
+      "queries": 261751,
+      "witnesses": 99934,
+      "first_unverified": 35655
+    },
+    {
+      "X": 250000,
+      "L": 96,
+      "unverified": 103,
+      "endpoint_count": 396413,
+      "writes": 772138,
+      "dominance_stops": 249897,
+      "queries": 656179,
+      "witnesses": 249865,
+      "first_unverified": 35655
+    },
+    {
+      "X": 1000000,
+      "L": 96,
+      "unverified": 363,
+      "endpoint_count": 1583653,
+      "writes": 3083901,
+      "dominance_stops": 999637,
+      "queries": 2618384,
+      "witnesses": 999605,
+      "first_unverified": 35655
+    },
+    {
+      "X": 100000,
+      "L": 128,
+      "unverified": 3,
+      "endpoint_count": 159036,
+      "writes": 310017,
+      "dominance_stops": 99997,
+      "queries": 259293,
+      "witnesses": 99965,
+      "first_unverified": 35655
+    },
+    {
+      "X": 250000,
+      "L": 128,
+      "unverified": 3,
+      "endpoint_count": 397410,
+      "writes": 775160,
+      "dominance_stops": 249997,
+      "queries": 647667,
+      "witnesses": 249965,
+      "first_unverified": 35655
+    },
+    {
+      "X": 1000000,
+      "L": 128,
+      "unverified": 62,
+      "endpoint_count": 1587108,
+      "writes": 3096423,
+      "dominance_stops": 999938,
+      "queries": 2594917,
+      "witnesses": 999906,
+      "first_unverified": 35655
+    }
+  ]
+}

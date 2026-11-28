@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact endpoint compression and arithmetic rays for anchored Collatz descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.8}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete forward-endpoint index for the optimal bounded anchored predicate of v0.7, eliminating reverse-tree enumeration. A second exact representation expresses all smaller meeting partners as directed arithmetic rays. At budget one the anchored set is an explicit finite union of doubling rays, proving that fixed-budget anchored status need not be eventually periodic. A finite census through one million starts leaves 62 unverified at budget 128 with anchors 1--32. Neither an asymptotic residual estimate nor universal convergence is established.
+\end{abstract}
+\section{Endpoint index}
+Use the shortcut map $T$ from v0.1 and the optimal decreasing-chain predicate $A_{L,H}$ from v0.7, with fixed finite verified anchors $H$. An empty minimum is infinity.
+\begin{theorem}
+Before processing $n$ in increasing order, put
+\[
+ I_n(y)=\min\{b:0\le b\le L,\ T^b(k)=y,\ k<n,\ k\in A_{L,H}\}.
+\]
+Then $n\in A_{L,H}$ exactly when $n\in H$ or
+\[
+ \min_{0\le a\le L}(a+I_n(T^a(n)))\le L .
+\]
+After certification of $n$, insert its forward prefixes, retaining only the least clock for each endpoint and one witnessing start. At prefix clock $b$, if an existing entry has clock at most $b$, insertion can stop. This maintains the exact index.
+\end{theorem}
+\begin{proof}
+By the forward-then-backward characterization of shortest graph paths in v0.1, the condition on the minimum is equivalent to a legal meeting with some smaller already-certified start within total budget $L$. The decreasing-chain recurrence proves the claim by induction in $n$. For insertion pruning, an existing witness $k$ at clock $c\le b$ for $T^b(n)$ also reaches $T^{b+j}(n)$ at clock $c+j\le b+j\le L$ by determinism. Every remaining prefix is already represented at an equal or smaller clock. This also applies when a repeated endpoint of the currently inserted orbit is encountered. The inductively exact index therefore loses no candidate.
+\end{proof}
+The query must precede insertion, to exclude self-witnesses. There are $O(X(L+1))$ dictionary operations and map evaluations in the core algorithm, and at most that many stored endpoints; this is a dictionary-operation count, not a bit-complexity or worst-case hash-table guarantee. Explicit replay of each witness in the audit adds at most $O(X(L+1))$ further map steps because each certified witness uses total clock at most $L$. The least-clock entry is sufficient because all indexed origins precede the current query. Keeping only the smallest graph partner, as in the earlier greedy strategy, is not sufficient.
+
+\section{Complete mixed-radix meeting representation}
+\begin{theorem}
+Fix nonnegative clocks $a,b$. For positive residue representatives $1\le r\le2^a$ and $1\le z\le2^b$, let $s,t$ be the odd counts of their respective forward prefixes and $A=T^a(r)$, $B=T^b(z)$. All positive pairs in these classes that meet at these clocks satisfy
+\[
+ n=r+2^a h,\quad k=z+2^b j,\quad
+ 3^s h-3^t j=B-A,\qquad h,j\ge0.
+\]
+Such pairs exist iff $3^{\min(s,t)}$ divides $B-A$. When this holds they form a single arithmetic ray
+\[
+ (n,k)=(n_0,k_0)+u(2^a3^{(t-s)_+},2^b3^{(s-t)_+}),
+ \quad u=0,1,\ldots,
+\]
+with the least simultaneous nonnegative parameter choice for $(h,j)$. Retaining $k<n$ clips this ray by one affine inequality. The union over $a+b\le L$ and all residue representatives gives exactly every ordered smaller partner at graph distance at most $L$.
+\end{theorem}
+\begin{proof}
+A prefix of length $a$ depends only on the start mod $2^a$, by induction through the shortcut affine updates. Translation of the input by $2^a h$ translates its endpoint by $3^s h$. The same holds for the second prefix. Equality yields the displayed linear Diophantine equation. Divide by $g=3^{\min(s,t)}$; the resulting coefficients $P,Q$ are coprime powers of 3 (one equals 1). Choose the unique $0\le h_0<Q$ with $P h_0\equiv (B-A)/g\bmod Q$, using $h_0=0$ if $Q=1$. Then $j_0=(Ph_0-(B-A)/g)/Q$. All solutions have $(h,j)=(h_0,j_0)+u(Q,P)$, with $u\in\mathbb Z$. Nonnegativity of both variables is equivalent to $u\ge\max(0,\lceil-j_0/P\rceil)$. Shift to that lower endpoint. Finally the strict decrease condition is linear in the remaining nonnegative parameter. The graph-distance characterization yields completeness after taking the union.
+\end{proof}
+The description encodes the partner itself, not merely existence of a local descent. This distinction is necessary for anchoring. It has at most $\sum_{a+b\le L}2^{a+b}$ candidate residue pairs, so explicit enumeration is exponential in $L$ and is not the scalable census algorithm. It instead supplies an arithmetic specification for future block compression. The exact directed edges were compared against unpruned BFS through $n=256$ at budgets 0,1,2,4,6,8,10: 11507 distinct edge occurrences across these budgets and 17295 compatible unclipped ray occurrences, with no mismatch.
+
+\section{A barrier to residue-only anchored classification}
+\begin{theorem}
+At budget one, for any fixed finite anchor set $H$, let $E$ consist of each anchor and its successive forward iterates while the input is odd, including the first even endpoint. Then
+\[
+ A_{1,H}=\bigcup_{e\in E}\{2^j e:j\ge0\}.
+\]
+In particular $|A_{1,H}\cap[1,X]|=O_H(\log X)$. For $H=\{1\}$ the set is exactly the powers of two, and it is not eventually periodic.
+\end{theorem}
+\begin{proof}
+Reverse an anchored strictly decreasing chain into an increasing chain starting at an anchor. The only increasing edges of length one from a positive integer $x$ are doubling, and $T(x)=(3x+1)/2$ if $x$ is odd. If a chain uses doubling, its vertex is even and thereafter only doubling is possible. Before doubling, it can only follow the consecutive odd forward prefix. This prefix is finite because for odd $x$, $T(x)+1=(3/2)(x+1)$ reduces $v_2(x+1)$ by one; it ends at an even vertex. Hence the seeds are finite. Conversely every displayed vertex is reached by such a strictly increasing path from an anchor. The finite union has the stated logarithmic count. For anchor 1, the seeds are 1 and 2. An infinite eventually periodic subset of the positive integers has positive natural density, whereas powers of two have density zero.
+\end{proof}
+Thus eventual periodicity of local descent availability does not imply eventual periodicity of its anchored transitive closure. This example does not rule out symbolic descriptions more expressive than residue tables, or eventual periodicity at other budgets. The audit checks the unit-budget formula for four verified anchor sets through 10000 starts each.
+
+\section{Finite census and frontier}
+The exact index was tested against unpruned BFS at 5400 start/budget/anchor combinations, and the full least-clock dictionary against a direct forward-prefix rebuild at 4192 endpoint occurrences. The 100000-start budget grid includes 1100000 monotonicity checks and reproduces all five v0.7 totals at $X=20000$. The larger experiment uses $H=[1,32]$, each verified by explicit forward iteration. At $X=10^6$:
+\[
+\begin{array}{r|r|r}
+ L&U_{L,H}(10^6)&\text{first unverified}\\\hline
+60&3230&703\\
+80&1032&703\\
+81&926&35655\\
+96&363&35655\\
+128&62&35655
+\end{array}
+\]
+For interval anchors $H=[1,h]$, the first unverified integer above $h$, when it exists, equals the least $n>h$ with $d(n)>L$. Indeed before the first failure every smaller vertex is certified, so failure is equivalent to no smaller partner; conversely any such local minimum outside $H$ fails. The same statement holds inside a finite prefix, with an empty minimum interpreted as infinity for that prefix. The census therefore proves $d(35655)>128$ and, for these anchors, verifies no earlier failure at budget 128; it does not assert an upper bound for that distance. This sharpens the earlier lower bound for that particular integer, consistent with v0.3's explicit upper bound 135. These are finite checks, not a density theorem.
+
+\section{Next obligation}
+Let $R_{L,H}=\mathbb N\setminus A_{L,H}$. Every smaller endpoint of a vertex in $R_{L,H}$ at graph distance at most $L$ must also be in $R_{L,H}$. The arithmetic-ray specification turns this into exact directed implications on a sparse set. The next bounded task is to group compatible rays into block certificates and measure their effect on residual mass, including within-block propagation; a periodic local-existence mask alone is inadequate. For $L\ge1$, an unresolved even vertex also has unresolved half, an additional necessary closure constraint. The target remains $U_{L(X),H}(X)=o(X^{17/20})$ along an unbounded sequence by v0.6, or $o(X)$ conditional on accepting the external linear-growth theorem cited there. No such asymptotic estimate, independent review, priority claim, Lean check, or LaTeX compilation is reported here.
+\end{document}

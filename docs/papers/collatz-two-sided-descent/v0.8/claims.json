@@ -1,0 +1,32 @@
+{
+  "id": "PP-0008",
+  "version": "v0.8",
+  "date": "2026-11-28",
+  "status": "working note; restricted prose proofs and exact finite replay; independent review pending",
+  "claims": [
+    {
+      "claim": "Least-clock endpoint index gives exact anchored reachability with deterministic insertion pruning",
+      "status": "prose proof; 5400 BFS and 4192 index comparisons"
+    },
+    {
+      "claim": "Complete directed mixed-radix meeting rays",
+      "status": "prose proof; 11507 edge occurrences compared to BFS, 17295 compatible ray occurrences"
+    },
+    {
+      "claim": "Unit-budget anchored set is a finite union of doubling rays; not necessarily eventually periodic",
+      "status": "prose proof; 40000 finite checks"
+    },
+    {
+      "claim": "62 unresolved through one million at budget 128 with H=[1,32]; first 35655",
+      "status": "finite exact census; not counterexamples"
+    },
+    {
+      "claim": "d(35655)>128",
+      "status": "finite exact census via first-failure identity"
+    },
+    {
+      "claim": "Asymptotic residual bound and universal Collatz",
+      "status": "open"
+    }
+  ]
+}
