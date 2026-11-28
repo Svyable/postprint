@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Compressed reverse descent and the exact finite obstruction frontier}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.3 supplement}
+\begin{document}\maketitle
+\begin{abstract}
+An exhaustive block-compressed inverse search with a monotone pruning inequality yields exact two-sided descent distances for 27 and 703 and the least uncovered integer at every budget through 81. A counterexample rejects greedy choice of the minimum legal doubling run. These are restricted mathematical and computational results, not a resolution of Collatz.
+\end{abstract}
+Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ otherwise, and $d(n)$ as defined in PP-0008 v0.1. A shortest meeting path goes forward then backward. Define $m_L=\min\{n>1:d(n)>L\}$; its existence follows from the v0.1 CRT obstruction.
+
+\begin{theorem}[Complete block search]
+For each positive start $n>1$ and nonnegative budget $L$, the following finite procedure decides $d(n)\le L$: enumerate all forward prefixes of length $a\le L$; at each peak $y=T^a(n)$, search inverse suffixes with remaining budget $h=L-a$. Stop upon reaching $y<n$. Otherwise discard the branch if $h=0$, $3\mid y$, or $2^h(y+1)\ge3^h(n+1)$. Enumerate inverse blocks
+\[
+ B_s(y)=(2^{s+1}y-1)/3,\qquad s+1\le h,
+\]
+with $s\ge0$ even for $y\equiv2\bmod3$ and odd for $y\equiv1\bmod3$. Discard a block if its first edge immediately undoes the last forward edge. For increasing legal $s$, stop enumeration when
+\[
+ 2^{h-s-1}(B_s(y)+1)\ge3^{h-s-1}(n+1).
+\]
+Otherwise recur at $B_s(y)$ with budget $h-s-1$.
+\end{theorem}
+\begin{proof}
+Both inverse edges obey $R_i(y)+1\ge(2/3)(y+1)$: this is equality for the odd inverse $R_1(y)=(2y-1)/3$ and an inequality for doubling $R_0(y)=2y$. Iteration gives $z+1\ge(2/3)^h(y+1)$ for any inverse suffix of length at most $h$. This proves the cutoff. For $3\mid y$ every inverse descendant is a doubling, so none is smaller than $n$ when $y\ge n$. In a shortest path to a smaller integer the final inverse step, if any, cannot double; hence its inverse suffix has a unique decomposition into runs of zero or more doublings followed by an odd inverse. Legality is $2^s y\equiv2\bmod3$, giving precisely the asserted parity of $s$. An immediate reversal of the last forward edge is excluded by shortestness. As $s$ increases through legal values, $B_s(y)+1$ strictly increases and the factor $(2/3)^{h-s-1}$ also increases. Thus once the displayed cutoff applies, all longer blocks fail the same necessary bound. All remaining legal paths are recursively enumerated in a strictly decreasing finite budget; every returned witness is a legal path. Therefore the decision is sound and complete.
+\end{proof}
+
+\paragraph{Exact frontier (finite computation).}
+The included Python 3 audit uses integer arithmetic, checks 4995 start/budget pairs against unpruned undirected BFS, and checks the record boundaries and alternate witnesses with a separate individual-inverse-edge search sharing the elementary potential inequality but not block compression. The record values are
+\[
+d(2)=1,\quad d(3)=4,\quad d(7)=7,\quad d(27)=59,\quad d(703)=81.
+\]
+At budget 81, all starts $2\le n<35655$ have descent certificates: 35650 via forward descent and three via two-sided paths. No path from 35655 descends within that budget. Its forward stopping time is 135, so $82\le d(35655)\le135$. Monotonicity of $m_L$ and the tested record boundaries yield
+\[
+m_L=\begin{cases}
+2&L=0,\\3&1\le L\le3,\\7&4\le L\le6,\\27&7\le L\le58,\\
+703&59\le L\le80,\\35655&L=81.
+\end{cases}
+\]
+The three alternate witnesses at budget 81 are shown in results.json. A witness records a forward count followed by a list of doubling-run lengths, so total length is $a+\sum(s_i+1)$. Witnesses need not be shortest except at the explicitly checked record boundaries. At $n=703,L=80$ the block search visits 553155 recursive states, versus 8712231 for the stepwise oracle (counts of calls, not a wall-time comparison).
+
+\paragraph{Greedy falsifier.}
+For $n=111$, forward count 1 reaches 167. The inverse blocks $(2,1,0,0,0,1,0,0)$ reach 103 with total length 13. Exhaustive search excludes all paths of length at most 12. Testing all forward prefixes through 13 with only the least legal doubling run at each inverse block never descends below 111. Thus this particular greedy policy is not complete at a fixed budget. This does not refute the existence of an unbounded greedy method or any other Collatz conjecture.
+
+\paragraph{Reproduction and limitations.}
+Run \texttt{python3 audit.py > replay.json} and compare against \texttt{results.json}. The final local replay completed in 14.00 seconds wall time with 96400 KiB peak RSS. An earlier unrestricted record-distance census through 100000 was killed by the resource limit; no claim is made for it. The finished replay is limited to the stated frontier and witness checks. The two search algorithms and BFS are author-side cross-checks, not independent mathematical review. No Lean or LaTeX build was run.
+Inverse trees and pruning methods are classical; see Applegate and Lagarias \cite{al}, and Lagarias \cite{lagarias}. The forward-clock first-meeting problem \cite{meeting} has a different objective. Historical originality of the block algorithm, exact frontier and counterexample has not been established.
+
+\paragraph{Unrestricted gap and next attack.}
+Finite computation cannot establish $m_L\to\infty$; the long plateaus at 27 and 703 make strict per-step growth false. Seek a uniform block refinement bound, or prove that some forward peak of each ordinary positive integer admits a contracting legal inverse-block word. Track the actual 3-adic constraints, not an average contraction rate or the disproved minimum-doubling policy. In parallel isolate the two remaining failure modes (a nontrivial cycle or an orbit tending to infinity). A nonconvergent orbit that revisits a bounded interval infinitely often must repeat a vertex and is eventually periodic; hence the dichotomy is exact. Neither branch is eliminated here.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

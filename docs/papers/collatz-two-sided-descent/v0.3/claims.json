@@ -1,0 +1,54 @@
+{
+  "record": "PP-0008",
+  "version": "v0.3 supplement",
+  "review": "author-side only; historical novelty unassessed",
+  "formal_status": "not Lean-verified",
+  "claims": [
+    {
+      "id": "C10",
+      "statement": "Block search is complete and sound at each finite total budget; monotone potential cutoff discards all longer blocks.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "v0.1 shortest path equivalence",
+        "inverse affine operations"
+      ]
+    },
+    {
+      "id": "C11",
+      "statement": "d(27)=59, d(703)=81; exact least-uncovered frontier through 81, m_81=35655 and 82<=d(35655)<=135.",
+      "status": "exact finite computation",
+      "proof": "audit.py",
+      "results": "results.json",
+      "dependencies": [
+        "C10",
+        "stepwise and BFS author-side checks"
+      ]
+    },
+    {
+      "id": "C12",
+      "statement": "Minimum-doubling greedy inverse block search over all forward prefixes fails at n=111, L=13 despite a legal length-13 certificate.",
+      "status": "exact finite counterexample",
+      "proof": "audit.py",
+      "results": "results.json"
+    },
+    {
+      "id": "C13",
+      "statement": "Any nonconvergent positive orbit is eventually periodic or tends to infinity.",
+      "status": "elementary prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "determinism",
+        "finite pigeonhole principle"
+      ]
+    }
+  ],
+  "unresolved": [
+    "universal descent",
+    "all nontrivial cycles",
+    "all escaping orbits",
+    "logarithmic upper bound",
+    "independent review",
+    "historical novelty"
+  ]
+}

@@ -9,12 +9,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems and exact finite replay; no independent review or Lean verification; Collatz open",
-      "version": "v0.2",
+      "version": "v0.3",
       "date": "2026-11-28",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction.",
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier.",
       "url": "papers/collatz-two-sided-descent/",
       "latex": "papers/collatz-two-sided-descent/paper.tex",
       "bibtex": "papers/collatz-two-sided-descent/citation.bib",
@@ -29,20 +29,38 @@
         "unresolved": 46
       },
       "supplement": {
-        "url": "papers/collatz-two-sided-descent/v0.2/",
-        "latex": "papers/collatz-two-sided-descent/v0.2/paper.tex",
-        "bibtex": "papers/collatz-two-sided-descent/v0.2/citation.bib",
-        "claims": "papers/collatz-two-sided-descent/v0.2/claims.json",
-        "code": "papers/collatz-two-sided-descent/v0.2/audit.py",
-        "results": "papers/collatz-two-sided-descent/v0.2/results.json",
+        "url": "papers/collatz-two-sided-descent/v0.3/",
+        "latex": "papers/collatz-two-sided-descent/v0.3/paper.tex",
+        "bibtex": "papers/collatz-two-sided-descent/v0.3/citation.bib",
+        "claims": "papers/collatz-two-sided-descent/v0.3/claims.json",
+        "code": "papers/collatz-two-sided-descent/v0.3/audit.py",
+        "results": "papers/collatz-two-sided-descent/v0.3/results.json",
         "verification": {
-          "depth": 16,
-          "marked_classes": 116287,
-          "states": 272441,
-          "covered_density": "1310179/1327104",
-          "small_exceptions": 0
+          "frontier_depth": 81,
+          "least_uncovered": 35655,
+          "bfs_crosscheck_pairs": 4995,
+          "d27": 59,
+          "d703": 81,
+          "greedy_falsifier": 111
         }
-      }
+      },
+      "supplements": [
+        {
+          "url": "papers/collatz-two-sided-descent/v0.2/",
+          "latex": "papers/collatz-two-sided-descent/v0.2/paper.tex",
+          "bibtex": "papers/collatz-two-sided-descent/v0.2/citation.bib",
+          "claims": "papers/collatz-two-sided-descent/v0.2/claims.json",
+          "code": "papers/collatz-two-sided-descent/v0.2/audit.py",
+          "results": "papers/collatz-two-sided-descent/v0.2/results.json",
+          "verification": {
+            "depth": 16,
+            "marked_classes": 116287,
+            "states": 272441,
+            "covered_density": "1310179/1327104",
+            "small_exceptions": 0
+          }
+        }
+      ]
     },
     {
       "id": "PP-0007",
