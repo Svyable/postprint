@@ -9,12 +9,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "unconditional restricted prose identities and bound; anchored estimate unresolved; no independent review or Lean verification",
-      "version": "v0.1",
+      "version": "v0.2",
       "date": "2026-11-28",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "Exact centered sieve decomposition, elementary low-modulus bound and full-period translated-window covariance. Anchored high-modulus estimate remains open.",
+      "abstract": "Exact centered sieve decomposition, elementary low-modulus bound and full-period translated-window covariance. Anchored high-modulus estimate remains open. v0.2 adds an exact large-prime occupancy law and a translation barrier.",
       "url": "papers/centered-twin-prime-sieve/",
       "latex": "papers/centered-twin-prime-sieve/paper.tex",
       "bibtex": "papers/centered-twin-prime-sieve/citation.bib",
@@ -26,6 +26,18 @@
         "pair_checks": 2558,
         "window_checks": 25,
         "mismatches": 0
+      },
+      "supplement": {
+        "url": "papers/centered-twin-prime-sieve/v0.2/",
+        "latex": "papers/centered-twin-prime-sieve/v0.2/paper.tex",
+        "bibtex": "papers/centered-twin-prime-sieve/v0.2/citation.bib",
+        "claims": "papers/centered-twin-prime-sieve/v0.2/claims.json",
+        "code": "papers/centered-twin-prime-sieve/v0.2/audit.js",
+        "results": "papers/centered-twin-prime-sieve/v0.2/results.json",
+        "verification": {
+          "translations_checked": 175608,
+          "mismatches": 0
+        }
       }
     },
     {
