@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact parity-word replacement and the obstruction of synchronized charge classes}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.4 supplement}
+\begin{document}\maketitle
+\begin{abstract}
+Equal-length, equal-odd-count parity-word replacement gives an exact, cutoff-free descent criterion on dyadic residue classes, a compressed maximal-constant recurrence, and exponentially vanishing residual density. An exact invariant on the known basin of 1 proves that the synchronized method cannot cover even all convergent odd starts. No unrestricted resolution or novelty claim is made.
+\end{abstract}
+
+Let $T(n)=n/2$ for even integers and $(3n+1)/2$ for odd integers, now extended to all integers. For a word $w=(w_0,\ldots,w_{L-1})\in\{0,1\}^L$ with $s=\sum w_j$, set
+\[
+ C_w=\sum_{i=1}^s 2^{j_i}3^{s-i},
+ \qquad j_1<\cdots<j_s,\quad w_{j_i}=1.
+\]
+The classical affine parity formula is $T^L(n)=(3^sn+C_w)/2^L$ on its cylinder \cite{lagarias,terras}. Conversely, if the displayed numerator is divisible by $2^L$ for an integer $n$, then $n$ realizes $w$. Indeed $L=0$ is trivial; reduction modulo 2 forces the first parity bit, and removing the first affine operation leaves the identical integrality condition for the remaining $L-1$ bits. Hence the realization class is exactly $n\equiv-3^{-s}C_w\bmod 2^L$. For a fixed length and count the constants are distinct: equal constants give equal dyadic cylinders and thus the same word.
+
+\begin{theorem}[Cutoff-free synchronized replacement]
+For a positive integer $n$ realizing $w$, a smaller positive integer $k<n$ with $T^L(k)=T^L(n)$ and the same number of odd steps exists if and only if $C_w$ is not maximal among words of length $L$ and count $s$ having residue $C_w\bmod 3^s$.
+\end{theorem}
+\begin{proof}
+If $v$ in the same group has $C_v>C_w$, set $\delta=(C_v-C_w)/3^s$ and $k=n-\delta$. The numerator for $v$ at $k$ equals the numerator for $w$ at $n$, hence is divisible by $2^L$. The converse parity formula implies that $k$ actually realizes $v$ on the integer domain and reaches the same positive endpoint. Nonpositive integers stay nonpositive under $T$, so $k>0$. Thus the certificate works for every positive representative of the cylinder, with no threshold. Conversely any such $k$ has word $v$ and equality of the affine expressions forces $C_v-C_w=3^s(n-k)>0$. Finally $0<\delta<2^{L-s}$: the largest possible constant is obtained from the last $s$ positions, giving $C_{\max}=2^{L-s}(3^s-2^s)$, and all constants are nonnegative.
+\end{proof}
+\paragraph{Example.} At $L=6$, the starts 15 and 14 both reach 20 with four odd inputs. Their constants are 65 and 146, respectively, so $\delta=1$. No forward iterate of 15 within these six steps is less than 15. The same synchronized meeting works for every $n\equiv15\bmod64$ and partner $n-1$.
+
+\begin{theorem}[Maximal-state recurrence and density bound]
+Let $M_L(s,r)$ be the maximum constant of a word of length $L$, count $s$, and residue $r\bmod 3^s$, defined only on nonempty groups. The entire next table can be computed from this table by appending an even bit, which retains $(s,r,C)$, or an odd bit, which sends it to $(s+1,(3r+2^L)\bmod3^{s+1},3C+2^L)$, retaining the maximum at each resulting key. If $G_L$ is the number of keys, exactly $G_L$ of the $2^L$ dyadic cylinders are not certified by the synchronized criterion. In particular,
+\[
+ G_L\le 3^{\lfloor3L/5\rfloor}+2^{H(3/5)L},
+ \quad H(p)=-p\log_2 p-(1-p)\log_2(1-p).
+\]
+\end{theorem}
+\begin{proof}
+Appending a fixed bit preserves the group relation and strictly preserves the order of constants, so a dominated constant cannot become maximal in its image group. This gives the recurrence by induction from $M_0(0,0)=0$. Exactly one word in each nonempty group is maximal. Since each word realizes one dyadic class, the exact residual density is $G_L/2^L$. For $s>0$, $C_w\not\equiv0\bmod3$ because its last summand is a power of 2. There are at most $2\cdot3^{s-1}$ nonempty residues. The number of groups for $s\le\lfloor3L/5\rfloor$, including $s=0$, is therefore at most $3^{\lfloor3L/5\rfloor}$. For larger $s$ bound groups by the number of words; the binomial tail is at most $2^{H(3/5)L}$ by weighting each word by $(3/2)^s$ and applying the binomial theorem. Both exponential bases are strictly below 2. The residual language is prefix-closed: a smaller synchronized partner at any prefix meets the same future and has the same subsequent count increments, so all extensions remain certified.
+\end{proof}
+
+\begin{theorem}[Permanent synchronized obstruction]
+For $n$ in the basin of 1, let $\tau(n)$ be its first arrival time at 1, $o(n)$ its odd-step count up to that arrival, and $J(n)=2o(n)-\tau(n)$. Two such starts have a same-clock, same-count meeting at some finite length if and only if their $J$ values agree. Consequently the least positive representative of each realized charge class has no synchronized descent at any depth. For every integer $j\le0$, this least representative is exactly $2^{-j}$.
+\end{theorem}
+\begin{proof}
+After first arrival the orbit alternates 1 and 2. For $t\ge\tau(n)$, its odd count is $o(n)+\lceil(t-\tau(n))/2\rceil$. Equality of $J$ implies equality of arrival-time parity and hence equality of both endpoint and odd count for every sufficiently large common clock. Conversely a synchronized meeting persists with equal count increments and implies equality of $J$ by this formula and the common endpoint parity. Any start meeting a convergent one necessarily converges, so the minimum in a realized charge class has no smaller synchronized partner, even among integers not assumed to converge. For $n$ before its first arrival, each even step multiplies by $1/2$ and each odd step multiplies by $(3+1/x)/2<2$ since $x>1$. Thus $1\le n2^{J(n)}$, strictly if any odd step occurs. For $j\le0$, $n\ge2^{-j}$ and the power of 2 realizes equality and charge $j$.
+\end{proof}
+\paragraph{Finite audit.} Reproduction: \texttt{python3 audit.py > replay.json}; compare \texttt{results.json}. Explicit word enumeration at nine selected depths through 18 agrees with the compressed recurrence on group counts by odd count. 253836 nonmaximal words were checked by tracing both least positive representatives directly; none required a cutoff. At $L=22$, the recurrence has 889180 keys and certifies 3305124 of 4194304 cylinders (78.8003 percent). At depth 18, 1391 certified least representatives have no forward descent within 18 steps. A separate exact forward census of starts 1 through 100000 found 37 realized positive charges, including the minima $J=12$ at 27, $J=16$ at 703, and $J=34$ at 35655; each minimum is global for its charge because every smaller integer was included and reached 1. Thus these three odd starts cannot have synchronized descent at any length, despite converging. The charge census is a finite computation, not new verification territory. The local v0.4 audit took 5.40 seconds and 218888 KiB peak RSS; v0.3 replay matched its stored JSON exactly (13.80 seconds, 96412 KiB). Both are author-side, not independent review.
+
+\paragraph{Implications and next target.} The synchronized residual has measure tending to zero, but contains actual positive integers forever. A least counterexample would have maximal prefixes at every depth, yet this property alone is demonstrably insufficient. The next analytical target is to allow unequal clock or count using a two-parameter affine frontier, while proving how its new certificates join rather than merely shift the charge classes. In parallel retain separate cycle and escape obligations. Classical parity vectors, orbit sparsity (Garcia--Tal \cite{garcia}) and Tao's almost-bounded theorem \cite{tao} are prior art; no novelty claimed for density estimates or the synchronized criterion. Related synchronized coalescence research is indexed by the Collatz Conjecture Challenge \cite{ccc}; exact overlap has not been audited. No Lean or LaTeX build was run. Collatz remains open.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

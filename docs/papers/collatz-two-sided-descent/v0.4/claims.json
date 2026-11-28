@@ -1,0 +1,59 @@
+{
+  "record": "PP-0008",
+  "version": "v0.4 supplement",
+  "review": "author-side only; historical novelty unassessed",
+  "formal_status": "not Lean-verified",
+  "claims": [
+    {
+      "id": "C14",
+      "statement": "Same-clock and same-odd-count descent iff parity word is nonmaximal in its length/count/ternary residue group; no finite cutoff.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "classical affine parity vector integrality",
+        "positive/nonpositive invariance"
+      ]
+    },
+    {
+      "id": "C15",
+      "statement": "Exact maximal-state recurrence; G_L residual cylinders; G_L <= 3^floor(3L/5)+2^(H(3/5)L).",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "C14",
+        "binomial counting"
+      ]
+    },
+    {
+      "id": "C16",
+      "statement": "At depth 22, 889180 residual keys and 3305124 certified dyadic cylinders; 253836 direct least-representative checks through depth 18.",
+      "status": "exact finite computation",
+      "proof": "audit.py",
+      "results": "results.json"
+    },
+    {
+      "id": "C17",
+      "statement": "On basin of 1, equal synchronized charge J=2o-tau iff eventual same-clock same-count meeting; charge minima are permanently uncertified; minima for nonpositive charge are powers of two.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "terminal cycle",
+        "affine growth bound"
+      ]
+    },
+    {
+      "id": "C18",
+      "statement": "Global charge minima J=12,16,34 are respectively 27,703,35655, established by census of all smaller starts; synchronized descent is insufficient even on convergent odd starts.",
+      "status": "exact finite computation plus C17",
+      "proof": "audit.py",
+      "results": "results.json"
+    }
+  ],
+  "unresolved": [
+    "unequal-clock/count descent",
+    "universal descent",
+    "cycle and escape exclusion",
+    "independent review",
+    "historical novelty"
+  ]
+}

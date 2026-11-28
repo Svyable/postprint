@@ -1,0 +1,514 @@
+{
+  "rows": [
+    {
+      "depth": 3,
+      "groups": 7,
+      "certificates": 1,
+      "groups_by_count": [
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "depth": 4,
+      "groups": 12,
+      "certificates": 4,
+      "groups_by_count": [
+        1,
+        2,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "depth": 6,
+      "groups": 38,
+      "certificates": 26,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        11,
+        11,
+        6,
+        1
+      ]
+    },
+    {
+      "depth": 8,
+      "groups": 127,
+      "certificates": 129,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        17,
+        34,
+        36,
+        22,
+        8,
+        1
+      ]
+    },
+    {
+      "depth": 10,
+      "groups": 438,
+      "certificates": 586,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        51,
+        104,
+        123,
+        85,
+        37,
+        10,
+        1
+      ]
+    },
+    {
+      "depth": 12,
+      "groups": 1535,
+      "certificates": 2561,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        153,
+        324,
+        417,
+        325,
+        166,
+        56,
+        12,
+        1
+      ]
+    },
+    {
+      "depth": 14,
+      "groups": 5425,
+      "certificates": 10959,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        462,
+        1011,
+        1405,
+        1215,
+        708,
+        287,
+        79,
+        14,
+        1
+      ]
+    },
+    {
+      "depth": 16,
+      "groups": 19275,
+      "certificates": 46261,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1392,
+        3157,
+        4704,
+        4458,
+        2900,
+        1356,
+        456,
+        106,
+        16,
+        1
+      ]
+    },
+    {
+      "depth": 18,
+      "groups": 68835,
+      "certificates": 193309,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1458,
+        4205,
+        9856,
+        15677,
+        16132,
+        11522,
+        6050,
+        2369,
+        681,
+        137,
+        18,
+        1
+      ]
+    },
+    {
+      "depth": 20,
+      "groups": 246912,
+      "certificates": 801664,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1458,
+        4374,
+        12707,
+        30732,
+        52001,
+        57741,
+        44802,
+        25891,
+        11451,
+        3863,
+        970,
+        172,
+        20,
+        1
+      ]
+    },
+    {
+      "depth": 22,
+      "groups": 889180,
+      "certificates": 3305124,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1458,
+        4374,
+        13122,
+        38398,
+        95625,
+        171624,
+        204765,
+        171305,
+        107568,
+        52548,
+        20129,
+        5970,
+        1331,
+        211,
+        22,
+        1
+      ]
+    }
+  ],
+  "explicit_checks": [
+    {
+      "depth": 3,
+      "groups_by_count": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "groups": 7,
+      "certificates": 1,
+      "least_representative_checks": 1,
+      "nonforward_least_representatives": 0,
+      "example": null
+    },
+    {
+      "depth": 4,
+      "groups_by_count": [
+        1,
+        2,
+        4,
+        4,
+        1
+      ],
+      "groups": 12,
+      "certificates": 4,
+      "least_representative_checks": 4,
+      "nonforward_least_representatives": 0,
+      "example": null
+    },
+    {
+      "depth": 6,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        11,
+        11,
+        6,
+        1
+      ],
+      "groups": 38,
+      "certificates": 26,
+      "least_representative_checks": 26,
+      "nonforward_least_representatives": 1,
+      "example": [
+        15,
+        14,
+        6,
+        4,
+        15,
+        46,
+        20
+      ]
+    },
+    {
+      "depth": 8,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        17,
+        34,
+        36,
+        22,
+        8,
+        1
+      ],
+      "groups": 127,
+      "certificates": 129,
+      "least_representative_checks": 129,
+      "nonforward_least_representatives": 3,
+      "example": [
+        63,
+        62,
+        8,
+        6,
+        63,
+        190,
+        182
+      ]
+    },
+    {
+      "depth": 10,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        51,
+        104,
+        123,
+        85,
+        37,
+        10,
+        1
+      ],
+      "groups": 438,
+      "certificates": 586,
+      "least_representative_checks": 586,
+      "nonforward_least_representatives": 12,
+      "example": [
+        63,
+        62,
+        10,
+        7,
+        575,
+        702,
+        137
+      ]
+    },
+    {
+      "depth": 12,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        153,
+        324,
+        417,
+        325,
+        166,
+        56,
+        12,
+        1
+      ],
+      "groups": 1535,
+      "certificates": 2561,
+      "least_representative_checks": 2561,
+      "nonforward_least_representatives": 44,
+      "example": [
+        63,
+        62,
+        12,
+        8,
+        1599,
+        1726,
+        103
+      ]
+    },
+    {
+      "depth": 14,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        462,
+        1011,
+        1405,
+        1215,
+        708,
+        287,
+        79,
+        14,
+        1
+      ],
+      "groups": 5425,
+      "certificates": 10959,
+      "least_representative_checks": 10959,
+      "nonforward_least_representatives": 141,
+      "example": [
+        63,
+        62,
+        14,
+        10,
+        13887,
+        14014,
+        233
+      ]
+    },
+    {
+      "depth": 16,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1392,
+        3157,
+        4704,
+        4458,
+        2900,
+        1356,
+        456,
+        106,
+        16,
+        1
+      ],
+      "groups": 19275,
+      "certificates": 46261,
+      "least_representative_checks": 46261,
+      "nonforward_least_representatives": 394,
+      "example": [
+        63,
+        62,
+        16,
+        11,
+        30271,
+        30398,
+        175
+      ]
+    },
+    {
+      "depth": 18,
+      "groups_by_count": [
+        1,
+        2,
+        6,
+        18,
+        54,
+        162,
+        486,
+        1458,
+        4205,
+        9856,
+        15677,
+        16132,
+        11522,
+        6050,
+        2369,
+        681,
+        137,
+        18,
+        1
+      ],
+      "groups": 68835,
+      "certificates": 193309,
+      "least_representative_checks": 193309,
+      "nonforward_least_representatives": 1391,
+      "example": [
+        63,
+        62,
+        18,
+        13,
+        226879,
+        227006,
+        395
+      ]
+    }
+  ],
+  "least_representative_checks": 253836,
+  "charge_starts_checked": 100000,
+  "positive_charge_minima": {
+    "1": 251,
+    "2": 167,
+    "3": 111,
+    "4": 175,
+    "5": 155,
+    "6": 103,
+    "7": 91,
+    "8": 107,
+    "9": 71,
+    "10": 47,
+    "11": 31,
+    "12": 27,
+    "13": 327,
+    "14": 1215,
+    "15": 1055,
+    "16": 703,
+    "17": 871,
+    "18": 3175,
+    "19": 3695,
+    "20": 2463,
+    "21": 2919,
+    "22": 8351,
+    "23": 5567,
+    "24": 3711,
+    "25": 7963,
+    "26": 6943,
+    "27": 6171,
+    "28": 13255,
+    "29": 48927,
+    "30": 56255,
+    "31": 37503,
+    "32": 26623,
+    "33": 53483,
+    "34": 35655,
+    "35": 60975,
+    "36": 52527,
+    "37": 77031
+  }
+}
