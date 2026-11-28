@@ -1,0 +1,30 @@
+{
+  "version": "v0.2",
+  "formal_status": "not Lean verified; author-side only",
+  "claims": [
+    {
+      "id": "C8",
+      "status": "proved in prose",
+      "statement": "Exact empty-window occupancy law for sieve {2,3} plus primes >N+2, N=6m.",
+      "evidence": "note.md"
+    },
+    {
+      "id": "C9",
+      "status": "proved in prose",
+      "statement": "Conditional occupancy kernel for pairwise separated smaller-sieve survivors.",
+      "evidence": "note.md"
+    },
+    {
+      "id": "C10",
+      "status": "empirical finite",
+      "statement": "175608 exhaustive translations, zero mismatches.",
+      "evidence": "results.json"
+    },
+    {
+      "id": "C11",
+      "status": "unresolved",
+      "statement": "Anchored high-modulus estimate in square-root cutoff regime.",
+      "evidence": "note.md"
+    }
+  ]
+}
