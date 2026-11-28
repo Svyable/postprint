@@ -1,0 +1,85 @@
+{
+  "paper": "PP-0010",
+  "version": "v0.1",
+  "review": "not independently reviewed",
+  "novelty": "unverified; see section 8",
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "SIC frame projector and fixed first and second moments.",
+      "evidence": "established identities; derived in prose",
+      "dependencies": [
+        "SIC existence in d"
+      ],
+      "proof": "index.html#moments",
+      "formal_status": "not Lean verified"
+    },
+    {
+      "id": "C02",
+      "statement": "Exact maximum phase acceptance b_d; radial upper bound.",
+      "evidence": "proved in prose under SIC hypothesis",
+      "dependencies": [
+        "C01"
+      ],
+      "proof": "index.html#dual",
+      "formal_status": "scalar proof source unbuilt; matrix proof pending"
+    },
+    {
+      "id": "C03",
+      "statement": "C_v in phase hull iff v <= v_d; unique boundary ensemble of N phase projectors.",
+      "evidence": "proved in prose under SIC hypothesis",
+      "dependencies": [
+        "C01",
+        "C02"
+      ],
+      "proof": "index.html#primal",
+      "formal_status": "matrix proof pending"
+    },
+    {
+      "id": "C04",
+      "statement": "Exact trace distance 1-b_d to the phase-state set.",
+      "evidence": "proved in prose under SIC hypothesis",
+      "dependencies": [
+        "C02",
+        "C03"
+      ],
+      "proof": "index.html#distance",
+      "formal_status": "not Lean verified"
+    },
+    {
+      "id": "C05",
+      "statement": "Exact half diamond distance 1-b_d to all mixed-unitary channels.",
+      "evidence": "proved in prose under SIC hypothesis",
+      "dependencies": [
+        "C02",
+        "C03",
+        "standard channel norm facts"
+      ],
+      "proof": "index.html#distance",
+      "formal_status": "not Lean verified"
+    },
+    {
+      "id": "C06",
+      "statement": "Specified two-pulse qubit realization, reversal control and pairwise visibility match.",
+      "evidence": "proved in ideal model; no experiment",
+      "dependencies": [
+        "C01",
+        "C02",
+        "C03",
+        "user-supplied pulse construction"
+      ],
+      "proof": "index.html#clock",
+      "formal_status": "not Lean verified"
+    },
+    {
+      "id": "C07",
+      "statement": "Executed exact finite checks: 3 polynomial, 19 matrix, 4 negative controls, 12 pulse congruences; zero mismatches.",
+      "evidence": "author-side computational replay",
+      "dependencies": [
+        "audit.js"
+      ],
+      "proof": "results.json",
+      "formal_status": "not a proof-assistant build"
+    }
+  ]
+}
