@@ -8,20 +8,28 @@
       "title": "Uniform scale-comparison barriers for Erdős Problem 1218",
       "type": "research note",
       "status": "working note",
-      "formal_status": "written restricted theorem candidates; original conjecture open; not Lean-verified",
-      "version": "v0.1",
+      "formal_status": "written restricted theorem candidates; small-domain result conditional on local cardinal arithmetic; original conjecture open; not Lean-verified",
+      "version": "v0.2",
       "date": "2026-11-27",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "An exact cofinality threshold for uniform triple-color templates on PCF scales, a universal equality-gated lift, and a hostile-scale construction. The corrected countable-color conjecture remains open.",
+      "abstract": "Exact uniform comparison and two-ended matrix criteria, hereditary link-density conditions, and conditional small-domain elimination. Full-sized rows and corrected Erdős 1218 remain open.",
       "url": "papers/erdos-1218-scale-comparison/",
       "latex": "papers/erdos-1218-scale-comparison/paper.tex",
       "bibtex": "papers/erdos-1218-scale-comparison/citation.bib",
       "claims": "papers/erdos-1218-scale-comparison/claims.json",
       "code": "papers/erdos-1218-scale-comparison/check_pcf_equality_gate.py",
       "packet_code": "papers/erdos-1218-scale-comparison/check_universal_gamma_packets.py",
-      "source_commit": "c8bdca7edf5a60795109b6ba4875637460322b13"
+      "source_commit": "c8bdca7edf5a60795109b6ba4875637460322b13",
+      "supplement": {
+        "url": "papers/erdos-1218-scale-comparison/v0.2/",
+        "latex": "papers/erdos-1218-scale-comparison/v0.2/paper.tex",
+        "bibtex": "papers/erdos-1218-scale-comparison/v0.2/citation.bib",
+        "claims": "papers/erdos-1218-scale-comparison/v0.2/claims.json",
+        "results": "papers/erdos-1218-scale-comparison/v0.2/results.json",
+        "source_commit": "fa5a3375340e098ee05c22d4b21d1ba055d82265"
+      }
     },
     {
       "id": "PP-0006",
