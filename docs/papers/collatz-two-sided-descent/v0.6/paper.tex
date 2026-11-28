@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Critical inverse weights, exact component growth, and anchored descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.6}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the supplied Stage IV weight certificate at exponent $17/20$, give its complete stopping-frontier proof, strengthen the one-branch integrability obstruction to $L^2$ by a branch-overlap argument, and derive a uniform finite-cylinder upper bound. A deterministic anchored-descent mass ledger connects these results to earlier two-sided descent certificates. External linear-growth and Syracuse-law results are explicitly attributed and not independently rebuilt here. No universal Collatz proof, historical novelty, or independent review is claimed.
+\end{abstract}
+\section{Exact component growth}
+Let $S(y)=(3y+1)/2^{v_2(3y+1)}$ on positive odd integers, and $C$ a trajectory-equivalence class for ordinary Collatz (equivalently the shortcut graph of v0.1). Write $B$ for the union of classes not containing 1.
+\begin{theorem}
+For every $C$ there is $c_C>0$ such that $|C\cap(X/2,X]|\ge c_C X^{17/20}$ for every sufficiently large $X$. In particular, the conjecture is equivalent to $|B\cap[1,X]|=o(X^{17/20})$, and to $\sum_{n\in B}n^{-17/20}<\infty$.
+\end{theorem}
+\begin{proof}
+Set $p=17/20$, $M=3^{11}$, $J=36$, and $D=10^{12}$. The supplied certificate contains strictly positive integer weights $w$ on units mod $M$. It verifies for all units $x$ mod $3M$ that
+\[
+ \sum_{1\le j\le J,\ 2^jx\equiv1\bmod3,\ 2^jx\not\equiv1\bmod9}
+ c_j w((2^jx-1)/3\bmod M)\ge D w(x\bmod M),
+\]
+where $c_j=\lfloor D(3/2^j)^p\rfloor$ is certified by integer power comparisons. The quotient is evaluated mod $M$ using the residue mod $3M$. There are 118098 positive weights, 354294 rows, zero failures, and minimum margin 1109468908711909. We ran the supplied unmodified Python verifier. The earlier $7/9$ certificate also passed 1458 rows, minimum margin 567916048.
+
+Choose a positive odd unit $r\in C$ off every cycle: any start reaches an odd unit after an odd accelerated step, and such a unit has infinitely many odd unit predecessors (choose the appropriate residue of $j\bmod6$ and increase $j$). At most one of those predecessors lies on a cycle, so choose a nonperiodic one. A reverse tree rooted there cannot revisit any vertex or have duplicate vertices because $S$ is deterministic and the root is not periodic. Retain only $j\le J$ and odd unit children $y=(2^jx-1)/3$. Then $y<(2^j/3)x$, and hence the mass $h(x)=w(x\bmod M)/x^p$ obeys
+\[
+ \sum_{y\ {\rm retained\ child\ of}\ x}h(y)\ge h(x).
+\]
+The finite inequalities ensure at least one retained child at every vertex. Stop each branch the first time it exceeds $R=X/(2^J/3)$. For $R\ge r$, the interior vertices are distinct positive integers at most $R$, so the stopped tree is finite. All leaves lie in $(R,X]$ and have mass at most $\max w/R^p$. Repeated application of the inequality shows that their number is at least $h(r)R^p/\max w$. Map each odd leaf $z$ to $2^{\lfloor\log_2(X/z)\rfloor}z$; this stays in $C\cap(X/2,X]$ and is injective by uniqueness of the odd part. Summing over disjoint dyadic intervals gives the series divergence for every nonempty class. The two equivalences follow.
+\end{proof}
+
+\section{Critical operator and an elementary quadratic obstruction}
+On $\mathcal U=\mathbb Z_3^\times$ use normalized Haar restriction $\lambda$. Write $F_j(y)=(3y+1)/2^j$, and let
+\[
+ \mathcal L_p w(x)=\sum_{j:x\in F_j(\mathcal U)}(3/2^j)^p w(F_j^{-1}x).
+\]
+For $p>0$ each branch scales $\lambda$ by $1/3$, so Tonelli gives
+$\int\mathcal L_p w=3^{p-1}(2^p-1)^{-1}\int w$.
+At $p=1$, any nonnegative $L^1$ super-solution is a fixed point. The unique probability invariant under $\sum_{j\ge1}2^{-j}(F_j)_*$ is the law of
+$\sum_{k\ge1}3^{k-1}2^{-(J_1+\cdots+J_k)}$, with independent $\Pr(J_i=j)=2^{-j}$: contractive coupling gives agreement modulo $3^k$ after $k$ steps. This is Tao's Syracuse law \cite{tao}, not a newly discovered invariant measure. The auxiliary randomness is not a hypothesis about integer trajectories.
+
+\begin{theorem}
+There is no nonzero nonnegative $w\in L^2(\lambda)$ with $\mathcal L_1w\ge w$ a.e. Consequently there is no such $L^q$ solution for $q\ge2$, and for any normalized nonnegative subcritical supersolutions $\mathcal L_p w_p\ge w_p$, $\|w_p\|_2\to\infty$ as $p\uparrow1$ (allowing infinite norms).
+\end{theorem}
+\begin{proof}
+Put $b_j=(3/2^j)w\circ F_j^{-1}$ on $F_j(\mathcal U)$ and zero elsewhere. Conservation forces $w=\sum b_j$ a.e. Now $\sum_j\|b_j\|_2^2=\sum_j3/4^j\|w\|_2^2=\|w\|_2^2$. Expanding the square, with monotone convergence, forces every cross term $\int b_i b_j$ for $i\ne j$ to vanish. But let $E=\{w>0\}$, $A=F_1(E)$ of positive measure. For $d=2\cdot3^k$, $F_{1+d}(E)=2^{-d}A$, and $2^{-d}\to1$ in $\mathbb Z_3^\times$. Approximation of measurable sets by finite cylinder unions shows $\lambda(A\triangle2^{-d}A)\to0$; multiplication preserves Haar restriction and fixes each fixed-resolution cylinder for all large $k$. Thus $\lambda(A\cap F_{1+d}(E))>0$ for sufficiently large $k$, making the corresponding cross term strictly positive: contradiction. Null sets are harmless because affine branches scale measure exactly.
+
+If a sequence $p_i\uparrow1$ had normalized supersolutions bounded in $L^2$, extract a weakly convergent subsequence by Hilbert-space weak compactness. Its limit is nonnegative and has integral one. The branch operator has $L^2$ norm at most $3^{-1/2}(3/2^j)^p$. Summability uniformly for $p$ near 1 and termwise convergence of scalar coefficients give $\|\mathcal L_p-\mathcal L_1\|_{2\to2}\to0$. Testing against nonnegative $L^2$ functions passes the inequalities to the weak limit, contradicting the critical obstruction.
+\end{proof}
+The supplied one-branch estimate gives failure for $q\ge\log3/\log(3/2)$; the overlap proof improves that elementary threshold to 2. Recent external manuscripts report the exact threshold and much stronger tail estimates \cite{tail}; no originality is claimed, and their proofs have not been audited here. We do not independently establish absolute continuity.
+
+\section{Exact cylinder law and a maximum-mass bound}
+Let $\mu_k(r)$ be the stationary mass modulo $3^k$, with $\mu_0(0)=1$. Put $m=3^{k-1}$ and $L=2m$, the multiplicative order of 2 modulo $3^k$ (or simply a period by Euler's theorem). Then
+\[
+ \mu_k(r)=\sum_{y\bmod m}\sum_{j=1}^{L}
+ \frac{2^{L-j}}{2^L-1}\mu_{k-1}(y)
+ \mathbf1_{r\equiv(3y+1)2^{-j}\bmod3^k}.
+\]
+The infinite tail is folded exactly, with no truncation. For $k=1$, the maximum mass is $2/3$. For $k\ge2$, fixing a unit $r$ allows one parity of $j$ and excludes the single class mod 6 with $2^jr=1\bmod9$ (its predecessor is not a unit). The three odd class masses are $32/63,8/63,2/63$; even masses are half those. Thus the maximum total allowed branch probability is $40/63$. Every allowed branch selects one parent residue. Consequently
+\[
+ \max_r\mu_k(r)\le(2/3)(40/63)^{k-1}.
+\]
+In particular the law is nonatomic. This upper bound is not a pointwise statement at positive integers and is not asserted optimal. Exact rational recurrence checks through depth 6: 364 projection identities, six mass and maximum-bound checks, five strict energy increments. The audit displays decimal approximations only after the exact assertions. The unit-normalized collision energy is $2\cdot3^{k-1}\sum_r\mu_k(r)^2$.
+
+\section{The integer bridge: an anchored mass ledger}
+For $X$ choose any partial selector $s(n)<n$ for $1<n\le X$ with an explicit legal two-sided meeting between $n$ and $s(n)$, e.g. v0.5 inverse minima. Follow it until an unassigned root $r(n)$; strict decrease ensures termination. Every vertex is in the same component as its root. Set $L_X(r)=|\{n\le X:r(n)=r\}|$. For any finite set $H$ of roots with verified convergence to 1,
+\[
+ |B\cap[1,X]|\le\sum_{r\notin H} L_X(r).
+\]
+Indeed, all fibres of verified roots are convergent. The weight certificate implies that showing this unverified load is $o(X^{17/20})$ even along an unbounded subsequence suffices. Counting only unassigned roots is not sufficient: in a toy graph consisting of a singleton 1 and a chain rooted at 2, assigning $s(n)=n-1$ for all $n\ge3$ gives only two roots but an unverified load $X-1$. This is a logical negative control, not a claim about the Collatz graph. Nor does density-one coverage by unanchored descent or a.s. ternary identities give this load bound.
+
+\section{External linear-growth benchmark and revised gate}
+Krasikov--Lagarias proved the fixed-unit-target $0.84$ lower bound \cite{kl}. Mazur's July 2026 formalization reports exponent $0.901$ \cite{mazur90}; more importantly the September 2026 ProofAtlas release reports positive lower natural density for every fixed positive target not divisible by 3, without assuming its convergence \cite{mazurlinear}. Its public theorem and verification record were inspected; the Lean source was not independently rebuilt or reviewed here. If that stronger external theorem is accepted, each $C$ has positive lower natural density. This also implies dyadic local linear growth: if $|C\cap[1,X]|\ge cX$, discard integers below $cX/2$, then dyadically lift the remaining integers into $(X/2,X]$; each image has at most $1+\lfloor\log_2(2/c)\rfloor$ preimages. In particular, an unverified-root load $o(X)$ on an unbounded subsequence would settle Collatz under the external theorem. The internal $17/20$ result remains independently replayable, but is not a record claim. Tao's logarithmic-density almost-bounded result does not establish this natural-density anchored load gate. The practical next step is to instrument v0.5 selectors with exact root-load accounting and then seek a uniform analytical estimate, separating finite tests, cycle and escape cases. No claimed certificate at any finite cutoff establishes the asymptotic estimate.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

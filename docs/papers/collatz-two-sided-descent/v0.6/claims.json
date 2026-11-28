@@ -1,0 +1,59 @@
+{
+  "id": "PP-0008",
+  "version": "v0.6",
+  "date": "2026-11-28",
+  "status": "working note; no independent review, novelty claim, or Lean verification",
+  "claims": [
+    {
+      "claim": "Every component has local Omega(X^(17/20)) growth",
+      "status": "author-checked prose proof plus exact replay",
+      "certificate": {
+        "exponent": "17/20",
+        "modulus": 177147,
+        "max_branch": 36,
+        "scale": 1000000000000,
+        "weights": 118098,
+        "inequalities": 354294,
+        "failed": 0,
+        "minimum_margin": "1109468908711909",
+        "min_weight": 1000000,
+        "max_weight": 181292294,
+        "sha256": "5b19dab28b72b95175df1279af358456bb35b4fe13d2652ef0945d5898f8519d",
+        "previous": {
+          "exponent": "7/9",
+          "inequalities": 1458,
+          "minimum_margin": "567916048",
+          "sha256": "930d926127396cb454ea5866b368143645509302fc57bc122eb933e4f4a047"
+        },
+        "same_weights_failed_at_851_over_1000": 21768,
+        "status": "exact supplied verifier executed; proof bridge in paper; independent mathematical review pending"
+      }
+    },
+    {
+      "claim": "Critical nonnegative L2 supersolutions vanish; normalized subcritical L2 norms diverge",
+      "status": "author-checked prose proof; related prior art documented"
+    },
+    {
+      "claim": "Maximum stationary cylinder mass <= (2/3)(40/63)^(k-1); nonatomic",
+      "status": "author-checked prose proof; exact finite recurrence checked at depths 1–6"
+    },
+    {
+      "claim": "Anchored selector load upper bounds full exceptional population",
+      "status": "elementary deterministic inequality; asymptotic bound open"
+    },
+    {
+      "claim": "External fixed-target linear growth",
+      "status": "external ProofAtlas theorem and verification record inspected; no independent build",
+      "source": "https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/"
+    },
+    {
+      "claim": "Absolute continuity and sharp tail",
+      "status": "external working manuscript reports stronger results; not independently audited",
+      "source": "https://rstation.ai/problems/collatz/papers/146/v1"
+    },
+    {
+      "claim": "Universal Collatz",
+      "status": "open"
+    }
+  ]
+}

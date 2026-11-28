@@ -1,0 +1,45 @@
+{
+  "depth": 6,
+  "exact_normalization_checks": 6,
+  "exact_projection_checks": 364,
+  "max_bound_checks": 6,
+  "strict_energy_checks": 5,
+  "rows": [
+    {
+      "depth": 1,
+      "units": 2,
+      "max_mass_approx": 0.6666666667,
+      "energy_approx": 1.1111111111
+    },
+    {
+      "depth": 2,
+      "units": 6,
+      "max_mass_approx": 0.3492063492,
+      "energy_approx": 1.4285714286
+    },
+    {
+      "depth": 3,
+      "units": 18,
+      "max_mass_approx": 0.1776511293,
+      "energy_approx": 1.7362878821
+    },
+    {
+      "depth": 4,
+      "units": 54,
+      "max_mass_approx": 0.0897350455,
+      "energy_approx": 2.0457641544
+    },
+    {
+      "depth": 5,
+      "units": 162,
+      "max_mass_approx": 0.0451760388,
+      "energy_approx": 2.3561074342
+    },
+    {
+      "depth": 6,
+      "units": 486,
+      "max_mass_approx": 0.0226707585,
+      "energy_approx": 2.6668866082
+    }
+  ]
+}
