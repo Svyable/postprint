@@ -44,14 +44,14 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems; exact finite certificate checks; no independent review, proof-assistant verification or established novelty",
-      "version": "v0.1",
+      "version": "v0.2",
       "date": "2026-11-28",
       "subjects": [
         "Quantum",
         "Mathematics",
         "Space systems"
       ],
-      "abstract": "Exact hypergeometric converse, single-erasure phase construction, explicit two-erasure designs, exact many-loss attainment under a positive sparse design criterion and phase-blind fidelity counterexample.",
+      "abstract": "Exact hypergeometric converse, single-erasure phase construction, explicit two-erasure designs, exact many-loss attainment under a positive sparse design criterion and phase-blind fidelity counterexample. v0.2 adds an exact 33-mode triple-erasure witness and rational-weight certificate verifier.",
       "url": "papers/energy-conserving-erasure/",
       "latex": "papers/energy-conserving-erasure/paper.tex",
       "bibtex": "papers/energy-conserving-erasure/citation.bib",
@@ -63,6 +63,55 @@
         "affine_erasure_sets": 269,
         "hypergeometric_moment_checks": 2548,
         "mismatches": 0
+      },
+      "supplement": {
+        "url": "papers/energy-conserving-erasure/v0.2/",
+        "latex": "papers/energy-conserving-erasure/v0.2/paper.tex",
+        "bibtex": "papers/energy-conserving-erasure/v0.2/citation.bib",
+        "claims": "papers/energy-conserving-erasure/v0.2/claims.json",
+        "code": "papers/energy-conserving-erasure/v0.2/verify.js",
+        "results": "papers/energy-conserving-erasure/v0.2/results.json",
+        "verification": {
+          "weighted_certificate": {
+            "checks": 168,
+            "distances": 91
+          },
+          "invalid_certificates_rejected": 3,
+          "projective": {
+            "n": 33,
+            "t": 3,
+            "seed": "3545474318",
+            "orbit_size": 32736,
+            "ordered_triples": 32736,
+            "generator_edges": 229152,
+            "min_within": 4,
+            "min_cross": 5,
+            "representative_pattern_counts": [
+              [
+                "4080",
+                "4352",
+                "4352",
+                "4080",
+                "4352",
+                "4080",
+                "4080",
+                "3360"
+              ],
+              [
+                "3360",
+                "4080",
+                "4080",
+                "4352",
+                "4080",
+                "4352",
+                "4352",
+                "4080"
+              ]
+            ],
+            "fidelity": 0.9992655581302228
+          },
+          "mismatches": 0
+        }
       }
     },
     {

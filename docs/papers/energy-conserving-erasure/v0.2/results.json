@@ -1,0 +1,41 @@
+{
+  "weighted_certificate": {
+    "checks": 168,
+    "distances": 91
+  },
+  "invalid_certificates_rejected": 3,
+  "projective": {
+    "n": 33,
+    "t": 3,
+    "seed": "3545474318",
+    "orbit_size": 32736,
+    "ordered_triples": 32736,
+    "generator_edges": 229152,
+    "min_within": 4,
+    "min_cross": 5,
+    "representative_pattern_counts": [
+      [
+        "4080",
+        "4352",
+        "4352",
+        "4080",
+        "4352",
+        "4080",
+        "4080",
+        "3360"
+      ],
+      [
+        "3360",
+        "4080",
+        "4080",
+        "4352",
+        "4080",
+        "4352",
+        "4352",
+        "4080"
+      ]
+    ],
+    "fidelity": 0.9992655581302228
+  },
+  "mismatches": 0
+}
