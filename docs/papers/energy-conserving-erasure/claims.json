@@ -1,0 +1,68 @@
+{
+  "paper": "PP-0010",
+  "version": "v0.1",
+  "review": "AI-assisted self-audit only; no independent or proof-assistant review",
+  "claims": [
+    {
+      "id": "A",
+      "statement": "Universal uniform-average and worst-set hypergeometric upper bound",
+      "status": "prose proof",
+      "assumptions": "pure central adjacent-sector isometry, known erasure, arbitrary CPTP recovery",
+      "falsifier": "admissible encoder with average above H",
+      "dependencies": []
+    },
+    {
+      "id": "B",
+      "statement": "Separated exact weighted slice designs attain H simultaneously",
+      "status": "prose proof",
+      "dependencies": [
+        "A"
+      ],
+      "falsifier": "verified design whose conditional vectors fail orthogonality or decoder fidelity"
+    },
+    {
+      "id": "C",
+      "statement": "Single-erasure exact optimum and uniform-positive Dicke fidelity formula",
+      "status": "prose proof; cyclic incidence finite audit",
+      "dependencies": [
+        "A"
+      ],
+      "falsifier": "nonzero ambiguous overlap in phase code, or decoder exceeding Dicke upper bound"
+    },
+    {
+      "id": "D",
+      "statement": "Binary simplex infinite two-erasure family and three affine certificates",
+      "status": "prose proof; exact finite certificates",
+      "dependencies": [
+        "B"
+      ],
+      "falsifier": "distance or marginal violation"
+    },
+    {
+      "id": "E",
+      "statement": "Explicit sufficient inequality gives positive rational separated designs and exact minimax for fixed t on a tail, or 7h2(alpha)<1",
+      "status": "prose existence proof; no large support constructed",
+      "dependencies": [
+        "B"
+      ],
+      "falsifier": "failure of moment/positivity/probability inequality under hypotheses"
+    },
+    {
+      "id": "F",
+      "statement": "Hypergeometric contrast and second moment, fixed t expansion and linear fraction scaling",
+      "status": "prose proof; exact finite arithmetic audit",
+      "dependencies": [
+        "A",
+        "E"
+      ],
+      "falsifier": "integer contrast or moment counterexample"
+    },
+    {
+      "id": "N",
+      "statement": "Historical novelty",
+      "status": "unresolved",
+      "dependencies": [],
+      "falsifier": "earlier equivalent U(1) theorem or construction"
+    }
+  ]
+}
