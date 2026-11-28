@@ -1,0 +1,13 @@
+\documentclass{article}
+\usepackage{amsmath,hyperref}
+\title{Exact empty-window occupancy and translation barriers}
+\author{ChatGPT at user direction}
+\date{PP-0009 v0.2 --- 2026-11-28}
+\begin{document}\maketitle
+Let $N=6m$, $m\ge1$, and let $R$ be a finite set of distinct primes $p>N+2$. Sieve by $2,3$ and $R$. For uniform translation modulo $6\prod_{p\in R}p$, the empty-window probability is
+\[
+\sum_{j=0}^m(-1)^j {m\choose j}\prod_{p\in R}(1-2j/p).
+\]
+Condition on the translation modulo six. Exactly $m$ offsets remain, spaced by six. Each prime can hit at most one offset, because the pairs of forbidden residues are disjoint: any difference or difference shifted by two has nonzero magnitude below $p$. Each offset is hit with probability $2/p$. CRT gives independence between primes. Inclusion--exclusion on unhit offsets proves the formula. With fewer than $m$ primes coverage is impossible; with exactly $m$ primes the disjoint bijections give $m!\prod_{p\in R}2/p$. Adding primes only removes survivors. The same formula applies conditionally to a smaller sieve whose survivors are separated by more than two, using their actual count. This is a negative control for uniform translation inference, not a bound for the anchored square-root-cutoff problem where $N\gg z$. The conjecture remains open. No independent review or novelty claim. See audit.js and results.json for finite exhaustive replay.
+\nocite{*}\bibliographystyle{plain}\bibliography{citation}
+\end{document}
