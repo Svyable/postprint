@@ -1,0 +1,67 @@
+{
+  "record": "PP-0008",
+  "version": "v0.5 supplement",
+  "review": "author-side only; historical novelty unassessed",
+  "formal_status": "not Lean-verified; first pdflatex draft pass completed, BibTeX unavailable",
+  "claims": [
+    {
+      "id": "C19",
+      "statement": "Exact per-count minimum positive predecessor and minimum across counts for arbitrary finite clock; exact two-word descent inequality.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "C14",
+        "C15",
+        "v0.1 graph-distance equivalence"
+      ]
+    },
+    {
+      "id": "C20",
+      "statement": "For convergent starts, equal-clock meeting iff charge parities agree; odd-count gap equals half absolute charge difference.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "C17",
+        "terminal cycle"
+      ]
+    },
+    {
+      "id": "C21",
+      "statement": "Exact count-gap census through 100000: 99946 zero, 40 one, 10 two, 2 six; 27 and 31 refute universal gap five.",
+      "status": "exact finite computation",
+      "proof": "audit.py",
+      "results": "results.json"
+    },
+    {
+      "id": "C22",
+      "statement": "Every inverse clock/count pair at a forward point of a least counterexample obeys 2^(a-b)3^(t-s_a)<=Q_a; equal-clock count surplus forbidden for s_a<=3n, sublinear along escape and bounded under reciprocal summability.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "multiplicative forward identity",
+        "least counterexample",
+        "Cesaro averaging"
+      ]
+    },
+    {
+      "id": "C23",
+      "statement": "Selecting only maximal inverse odd count can lose the minimum predecessor; y=1, b=70, starts 1 and 27.",
+      "status": "exact finite counterexample",
+      "proof": "audit.py",
+      "results": "results.json"
+    },
+    {
+      "id": "C24",
+      "statement": "Universal equal-clock gap at most six for n>2 would imply Collatz; bound unproved.",
+      "status": "conjecture with proved implication",
+      "proof": "paper.tex"
+    }
+  ],
+  "unresolved": [
+    "universal gap six",
+    "inverse count rigidity contradiction",
+    "cycle and escape exclusion",
+    "independent review",
+    "historical novelty"
+  ]
+}

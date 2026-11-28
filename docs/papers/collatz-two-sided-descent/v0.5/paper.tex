@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Unequal-clock affine minima and inverse count rigidity for Collatz descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.5 supplement}
+\begin{document}\maketitle
+\begin{abstract}
+A compressed parity-word table gives exact minimum positive predecessors across arbitrary finite clocks and odd counts. Charge classes on the known basin of 1 admit an exact equal-clock count-mismatch metric. A drift inequality gives necessary inverse-count constraints for hypothetical least counterexamples, including sublinear surplus along escaping orbits. Restricted results only; Collatz remains open.
+\end{abstract}
+Use the shortcut map $T(x)=x/2$ for even integers and $(3x+1)/2$ for odd integers. A length-$b$ parity word with $t$ odd inputs has affine constant $C$ and endpoint $(3^t k+C)/2^b$. The integrality converse and maximal table $M_b(t,r)$ were proved in v0.4, based on classical parity vectors \cite{lagarias,terras}. All word constants are nonnegative, strictly positive when $t>0$.
+
+\begin{theorem}[Exact inverse minima]
+For every positive integer $y$ and $b\ge0$, an inverse trajectory with odd count $t$ exists iff the table entry $M_b(t,2^b y\bmod3^t)$ exists. In that case the least such positive start is
+\[
+ K_b(y,t)=\frac{2^b y-M_b(t,2^b y\bmod3^t)}{3^t}.
+\]
+The minimum over defined counts is the least positive depth-$b$ predecessor $P_b(y)$. Thus $d(n)\le L$ iff some $a,b\ge0$ with $a+b\le L$ satisfies $P_b(T^a(n))<n$.
+\end{theorem}
+\begin{proof}
+Any inverse word with constant $C$ must have $C\equiv2^b y\bmod3^t$. Conversely any word in that group defines an integer $k=(2^b y-C)/3^t$. Its numerator in the forward formula equals $2^b y$, so the integrality converse forces realization of the word on the integers. Since nonpositive starts stay nonpositive, $k>0$. For fixed $b,t,y$ the formula is strictly decreasing in $C$, hence the maximum constant attains the minimum. Taking the minimum over counts is exact; the last assertion follows from the shortest meeting path characterization of v0.1.
+\end{proof}
+An arbitrary pair of forward words of lengths $a,b$, counts $s,t$, and constants $C,D$ meets at positive starts $n,k$ iff the first word is realized at $n$ and $k=(2^b T^a(n)-D)/3^t$ is integral. In that case $k>0$ and descent is equivalent to
+\[
+ (2^b3^s-2^a3^t)n<2^aD-2^bC.
+\]
+This exact criterion includes both expanding and contracting slopes and requires no untested threshold assumption.
+
+\begin{theorem}[Equal-clock charge gap]
+For starts in the basin of 1, let $J(n)=2o(n)-\tau(n)$, using first arrival time and its odd count. Two such starts admit an equal-clock meeting iff their charges agree modulo 2. At any equal-clock meeting the absolute difference in cumulative odd counts is exactly $|J(n)-J(k)|/2$. For $n>2$ in this basin, the least achievable mismatch with any smaller positive start is therefore
+\[
+ g(n)=\min_{\substack{1\le k<n,\ k\text{ in basin of }1\\J(k)\equiv J(n)\pmod2}}\frac{|J(n)-J(k)|}{2}.
+\]
+\end{theorem}
+\begin{proof}
+At any clock $L\ge\tau(n)$ the endpoint is 1 or 2 according to the parity of $L-\tau(n)$, and the odd count is $o(n)+\lceil(L-\tau(n))/2\rceil$. Hence for two starts, eventual equal-clock meeting is exactly equality of arrival-time parity, equivalently charge parity. Their odd-count difference then equals half the charge difference. An earlier equal-clock meeting persists, with identical subsequent count increments, giving the same necessity and count difference. Any start that meets a convergent orbit converges. For $n>2$ at least one of 1 and 2 is a smaller same-parity partner, so the minimum exists.
+\end{proof}
+The finite census through 100000 finds $g(n)=0$ for 99946 of the 99998 starts $n\ge3$, gap 1 for 40, gap 2 for 10, and gap 6 for 27 and 31 only. In particular $g(27)=g(31)=6$, $g(703)=2$, and $g(35655)=1$. These minima are exact since all smaller starts were included and reached 1. A sufficient universal conjecture is that every $n>2$ has a smaller equal-clock partner with odd-count mismatch at most six; five is already false. The six bound is not proved, not necessary for Collatz, and not extrapolated from the census. Strong induction (with 1 and 2 as base cases) explains sufficiency.
+
+\begin{theorem}[Inverse count rigidity]
+Let $x_i=T^i(n)$, let $s_a$ count odd inputs before clock $a$, and define
+\[
+ Q_a=\prod_{\substack{0\le i<a\\x_i\ \mathrm{odd}}}\left(1+\frac{1}{3x_i}\right).
+\]
+For any legal inverse word of length $b$, count $t$, and endpoint $x_a$, its start $k$ obeys
+\[
+ k\le n\,2^{b-a}3^{s_a-t} Q_a.
+\]
+If $n$ is a least counterexample, every such start is at least $n$, and consequently
+\[
+ 2^{a-b}3^{t-s_a}\le Q_a.
+\]
+In particular, at equal clocks $b=a$, no legal count $t>s_a$ exists while $s_a\le3n$. If this hypothetical orbit escapes to infinity and $t_a$ is the maximum legal inverse count at depth $a$ from $x_a$, then $t_a-s_a=o(a)$. If its odd-input reciprocal sum is finite, that surplus is bounded independently of $a$.
+\end{theorem}
+\begin{proof}
+The product identity $x_a=n3^{s_a}2^{-a}Q_a$ is obtained by multiplying the exact forward factors. Nonnegative inverse constants imply $k\le2^b x_a/3^t$. A least counterexample cannot share its forward orbit with any smaller integer, and every $x_i\ge n$, by minimality. This gives the necessary inequality and $Q_a\le(1+1/(3n))^{s_a}\le(1+1/(3n))^{3n}<e<3$ whenever $s_a\le3n$. Thus $3^{t-s_a}\ge3$ is impossible at equal clocks. The actual forward word is admissible, so $t_a\ge s_a$. For an escaping orbit, $1/x_i\to0$ and
+\[
+ 0\le(t_a-s_a)\log3\le\log Q_a\le\frac13\sum_{i<a}\frac1{x_i}=o(a)
+\]
+by Cesaro averaging. A finite odd-input reciprocal sum gives a uniform bound via the same logarithm estimate restricted to odd inputs. No claim is made that all escaping orbits have finite reciprocal sum, or that sublinear surplus is impossible.
+\end{proof}
+The short-prefix count test also holds for any positive start $n$ whose first $a$ iterates, including the endpoint, stay at least $n$: if $s_a\le3n$, a legal inverse word with the same clock and more odd inputs yields $k<n$. Count alone cannot globally replace the minimum table. At clock 12, starts 8 and 9 both reach 2, with respective counts 5 and 6. More decisively at clock 70 the unique least predecessor of 1 is 1 itself, with 35 odd inputs, whereas 27 reaches 1 with 41. A policy retaining only the maximum odd count discards the true minimum in that case.
+
+\paragraph{Exact finite replay.}
+Run \texttt{python3 audit.py > replay.json} and compare with \texttt{results.json}. For depths 0--14 and endpoints 1--200, 3000 full per-count inverse minima tables agreed with explicit inverse enumeration. The full meeting decision agreed with unpruned graph BFS on 4995 start/budget pairs. The short-prefix check exercised 9230 feasible count queries, including 27 extra-count certificates. The gap census used exact first-arrival trajectories through 100000 and verified same-clock charge differences. The final local run took 2.41 seconds and 96652 KiB peak RSS; v0.4 was separately replayed byte-for-byte in 5.23 seconds. These are author-side cross-checks, not independent review.
+
+\paragraph{Next falsifiable obligation.}
+Find a proof that a nonconvergent orbit must violate the inverse-count inequality at some admissible pair of clocks and counts, or a structural reason why this route cannot succeed. A slope-only sufficient certificate is $2^b T^a(n)<3^t n$ for any admissible inverse count $t$; existence for every $n>1$ implies Collatz by strong induction, and Collatz would imply it using $b=t=0$ and a forward arrival at 1. Its universal existence is not established. Examine near-maximal inverse count growth along putative escaping trajectories; separately retain cycle exclusion, since the escape estimate assumes $x_i\to\infty$. Classical inverse-tree work \cite{applegate}, parity-vector methods \cite{lagarias,terras}, and Tao's almost-bounded theorem \cite{tao} are prior art. Related recent inverse-dynamics manuscripts \cite{barriers} require a scope audit. Historical novelty is unassessed; no Lean verification or independent review; no universal resolution.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

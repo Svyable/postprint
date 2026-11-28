@@ -1,0 +1,120 @@
+{
+  "table_depth": 14,
+  "endpoint_count_map_checks": 3000,
+  "count_maximization_failures": 0,
+  "first_count_maximization_failure_in_grid": null,
+  "bfs_pairs": 4995,
+  "charge_starts": 100000,
+  "gap_histogram": {
+    "0": 99946,
+    "1": 40,
+    "6": 2,
+    "2": 10
+  },
+  "gap_records": [
+    {
+      "n": 3,
+      "charge": -1,
+      "gap": 0,
+      "partner": 2,
+      "partner_charge": -1
+    },
+    {
+      "n": 4,
+      "charge": -2,
+      "gap": 1,
+      "partner": 1,
+      "partner_charge": 0
+    },
+    {
+      "n": 27,
+      "charge": 12,
+      "gap": 6,
+      "partner": 1,
+      "partner_charge": 0
+    }
+  ],
+  "selected_charge_minima": {
+    "27": {
+      "charge": 12,
+      "gap": 6,
+      "partner": 1,
+      "partner_charge": 0,
+      "meeting_clock": 70
+    },
+    "31": {
+      "charge": 11,
+      "gap": 6,
+      "partner": 2,
+      "partner_charge": -1,
+      "meeting_clock": 67
+    },
+    "703": {
+      "charge": 16,
+      "gap": 2,
+      "partner": 27,
+      "partner_charge": 12,
+      "meeting_clock": 108
+    },
+    "35655": {
+      "charge": 34,
+      "gap": 1,
+      "partner": 26623,
+      "partner_charge": 32,
+      "meeting_clock": 204
+    }
+  },
+  "count_order_counterexample": {
+    "clock": 12,
+    "smaller": 8,
+    "larger": 9,
+    "smaller_trace": [
+      2,
+      5,
+      [
+        8,
+        4,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    ],
+    "larger_trace": [
+      2,
+      6,
+      [
+        9,
+        14,
+        7,
+        11,
+        17,
+        26,
+        13,
+        20,
+        10,
+        5,
+        8,
+        4,
+        2
+      ]
+    ]
+  },
+  "max_count_minimum_falsifier": {
+    "clock": 70,
+    "endpoint": 1,
+    "minimum_start": 1,
+    "minimum_start_count": 35,
+    "larger_start": 27,
+    "larger_start_count": 41
+  },
+  "drift_checks": 9230,
+  "drift_certificates": 27
+}
