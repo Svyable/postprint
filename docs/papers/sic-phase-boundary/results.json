@@ -1,0 +1,13 @@
+{
+  "method": "exact BigInt polynomial and scaled Gram matrix arithmetic; Bloch angle congruences",
+  "dimensions": [
+    2,
+    3
+  ],
+  "polynomial_identities": 3,
+  "matrix_checks": 19,
+  "negative_controls": 4,
+  "pulse_checks": 12,
+  "mismatches": 0,
+  "scope": "Finite instances and algebraic identities only; not a Lean build or independent review."
+}

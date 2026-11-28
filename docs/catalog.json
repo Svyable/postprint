@@ -3,6 +3,41 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0011",
+      "slug": "sic-phase-boundary",
+      "title": "Exact classical phase-mixture boundaries for SIC dephasing and a two-pulse quantum clock witness",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "conditional on SIC existence; prose proof and exact author-side replay; Lean scalar scripts and matrix propositions unbuilt; independent review and novelty unverified",
+      "version": "v0.1",
+      "date": "2026-11-28",
+      "subjects": [
+        "Mathematics",
+        "Quantum"
+      ],
+      "abstract": "Exact radial boundary of the phase-correlation hull for SIC Gram matrices, a matching finite classical phase ensemble, uniqueness and exact state/channel distances, plus a two-pulse qubit-clock realization.",
+      "url": "papers/sic-phase-boundary/",
+      "latex": "papers/sic-phase-boundary/paper.tex",
+      "bibtex": "papers/sic-phase-boundary/citation.bib",
+      "claims": "papers/sic-phase-boundary/claims.json",
+      "code": "papers/sic-phase-boundary/audit.js",
+      "results": "papers/sic-phase-boundary/results.json",
+      "lean": "papers/sic-phase-boundary/SICPhase.lean",
+      "formalization": "papers/sic-phase-boundary/formalization.md",
+      "verification": {
+        "polynomial_identities": 3,
+        "matrix_checks": 19,
+        "negative_controls": 4,
+        "pulse_checks": 12,
+        "mismatches": 0,
+        "dimensions": [
+          2,
+          3
+        ]
+      },
+      "source_research": "https://github.com/Svyable/100/issues/435"
+    },
+    {
       "id": "PP-0010",
       "slug": "energy-conserving-erasure",
       "title": "Exact erasure limits for energy-conserving quantum radiation",
