@@ -1,0 +1,39 @@
+{
+  "id": "PP-0007",
+  "version": "v0.1",
+  "source_commit": "c8bdca7edf5a60795109b6ba4875637460322b13",
+  "review": "not independently reviewed",
+  "formal_status": "not Lean-verified",
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "Necessary cofinality pair relation",
+      "status": "written proof candidate",
+      "evidence": "NECESSARY_PAIR_RELATION.md"
+    },
+    {
+      "id": "C02",
+      "statement": "Universal equality gate",
+      "status": "written proof candidate",
+      "evidence": "PCF_EQUALITY_GATE.md"
+    },
+    {
+      "id": "C03",
+      "statement": "Exact uniform Gamma threshold for products admitting the specified scale",
+      "status": "written proof candidate",
+      "evidence": "UNIVERSAL_GAMMA_THRESHOLD.md"
+    },
+    {
+      "id": "C04",
+      "statement": "Full weak-domination failure-set extension",
+      "status": "written corollary",
+      "evidence": "GAMMA_FAILURE_SET_EXTENSION.md"
+    },
+    {
+      "id": "C05",
+      "statement": "Corrected and strengthened Erdős 1218",
+      "status": "open",
+      "evidence": "https://www.erdosproblems.com/1218"
+    }
+  ]
+}
