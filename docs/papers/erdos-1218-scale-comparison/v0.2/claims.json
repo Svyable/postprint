@@ -1,0 +1,61 @@
+{
+  "id": "PP-0007",
+  "version": "v0.2",
+  "source_commit": "fa5a3375340e098ee05c22d4b21d1ba055d82265",
+  "review": "not independently reviewed",
+  "formal_status": "not Lean-verified",
+  "claims": [
+    {
+      "id": "C06",
+      "statement": "Full trichotomy hostile scale; tree-like and conditional goodness refinements",
+      "status": "written proof candidates",
+      "evidence": "TRICHOTOMY_AND_GOOD_SCALES.md",
+      "dependencies": [
+        "specified scale product"
+      ]
+    },
+    {
+      "id": "C07",
+      "statement": "Hereditary terminal-link density for arbitrary witnesses",
+      "status": "written proof candidate",
+      "evidence": "LINK_DENSITY.md",
+      "dependencies": [
+        "singular strong limit; uncountable cofinality"
+      ]
+    },
+    {
+      "id": "C08",
+      "statement": "Universal two-ended lift and conditional ordinal transfer",
+      "status": "written proof candidate; ordinal premise unproved",
+      "evidence": "TWO_ENDED_ORDINAL_TRANSFER.md",
+      "dependencies": [
+        "negative ordinal pair relation for transfer"
+      ]
+    },
+    {
+      "id": "C09",
+      "statement": "Exact uniform matrix criterion and hostile auxiliary witness",
+      "status": "written proof candidates",
+      "evidence": "EXACT_TWO_ENDED_MATRIX_CRITERION.md",
+      "dependencies": [
+        "auxiliary negative pair witness; locally small rank labels"
+      ]
+    },
+    {
+      "id": "C10",
+      "statement": "Small-domain elimination",
+      "status": "conditional written proof candidate",
+      "evidence": "SMALL_DOMAIN_STICK_TRANSFER.md",
+      "dependencies": [
+        "2^mu=mu^+; cf(mu)=omega; published free transversal lemma"
+      ]
+    },
+    {
+      "id": "C11",
+      "statement": "Full-sized row elimination and corrected 1218",
+      "status": "open",
+      "evidence": "SMALL_DOMAIN_STICK_TRANSFER.md",
+      "dependencies": []
+    }
+  ]
+}
