@@ -1,0 +1,11 @@
+{
+  "python": "3.13.5",
+  "method": "Local execution of equivalent finite checker source; not infinite proof verification",
+  "quadruple_assignments": 18225,
+  "block_matrices": 18225,
+  "zero_matrices": 2553,
+  "hostile_grid_labels": 12,
+  "hostile_grid_triangles": 220,
+  "hostile_grid_max_zero_size": 3,
+  "unexpected_mismatches": 0
+}
