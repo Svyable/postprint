@@ -1,0 +1,48 @@
+{
+  "record": "PP-0008",
+  "version": "v0.2 supplement",
+  "review": "author-side only; novelty unassessed",
+  "formal_status": "not Lean-verified",
+  "claims": [
+    {
+      "id": "C6",
+      "statement": "For each finite L bounded two-sided descent is eventually a finite union of CRT classes with modulus 2^a 3^e and a+e<=L.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "v0.1 graph-distance characterization",
+        "affine path refinements"
+      ]
+    },
+    {
+      "id": "C7",
+      "statement": "Depth 16 exact density 1310179/1327104; no finite exceptions for L=1..16; 116287 marked classes at L=16.",
+      "status": "exact finite computation plus C6",
+      "proof": "audit.py",
+      "results": "results.json",
+      "dependencies": [
+        "C6",
+        "author-side BFS"
+      ]
+    },
+    {
+      "id": "C8",
+      "statement": "Nested profinite eventual residual intersection contains (-1,0), not a positive diagonal integer.",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "C6",
+        "v0.1 CRT obstruction"
+      ]
+    },
+    {
+      "id": "C9",
+      "statement": "m_L tends to infinity iff Collatz; exponential lower growth implies logarithmic distance upper bound.",
+      "status": "prose equivalence; growth conjectural",
+      "proof": "paper.tex",
+      "dependencies": [
+        "v0.1 C1"
+      ]
+    }
+  ]
+}

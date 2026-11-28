@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact mixed-radix classification of bounded Collatz descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.2 supplement}
+\begin{document}\maketitle
+\begin{abstract}
+An exact affine enumeration gives eventual periodicity of bounded two-sided descent for every depth and, after finite exception checks, exact periodic classification on integers greater than one through depth sixteen. The residual set at depth sixteen has density $16925/1327104$. A profinite obstruction explains why compactness or density cannot finish this argument. No resolution, historical novelty, independent review or proof-assistant verification is claimed.
+\end{abstract}
+Use the shortcut map $T$ and shortest meeting distance $d$ of PP-0008 v0.1 (whose Python audit was replayed exactly). Define $S_L=\{n>1:d(n)\le L\}$. The forward then reverse shortest-path characterization holds by the functional-graph argument in v0.1.
+
+\begin{theorem}
+For every finite $L\ge1$, there is an effectively computable cutoff $N_L$ and a finite union $U_L$ of residue classes modulo numbers $2^a3^e$, where $a+e\le L$, such that $S_L$ and $U_L$ agree for all $n\ge N_L$. In particular a period divides $6^L$.
+\end{theorem}
+\begin{proof}
+Represent a path state by $(r,m,A,B)$ with start $n=r+mq$, $0\le r<m$, and endpoint $y=Aq+B$, $A>0$, for integers $q$ with $n>1$. Start at $(0,1,1,0)$. Refinement $q=p u+c$, $0\le c<p$, replaces the state with $(r+mc,mp,pA,B+Ac)$. On a forward step split into both residues modulo 2; the new endpoint coefficients have even slope, so apply $(A/2,B/2)$ if $B$ even and $(3A/2,(3B+1)/2)$ otherwise. On a reverse step the doubling branch is always legal, giving $(2A,2B)$. The odd inverse requires $Aq+B\equiv2\bmod3$. If $3\mid A$, this is either always true or impossible; otherwise refine by its unique residue modulo 3. Then update $(2A/3,(2B-1)/3)$. All coefficients are integers and positive starts give positive legal endpoints. Each refinement costs at most one step, so $a+e\le L$.
+
+Enumerate all forward prefixes and reverse suffixes of total length at most $L$. The endpoint difference is $(A-m)q+B-r$. If $A<m$, eventual strict descent holds for $q\ge\lfloor(B-r)/(m-A)\rfloor+1$; if $A=m$, it holds exactly when $B<r$. If $A>m$, the inequality cannot hold for $q\ge\lceil(r-B)/(A-m)\rceil$. These thresholds may be clipped to $q\ge0$ and the positive-start requirement as appropriate. Choose $N_L\ge2$ at least the maximum of the finitely many start thresholds $r+mq$. Mark every eventually descending state as a certificate. Reverse suffix extensions of such a state need not be searched: their starts are already covered past the global cutoff. All unpruned paths are enumerated. Thus membership in the union of marked classes agrees with $d(n)\le L$ for every $n\ge N_L$.
+\end{proof}
+\paragraph{Exact counting.} For each dyadic residue modulo $2^L$, collect all ternary classes from certificates whose dyadic conditions match it. Ternary classes are nested or disjoint. Delete any class contained in an already retained coarser class. If $E$ is the largest ternary exponent, each retained class of exponent $e$ accounts for $3^{E-e}$ residues modulo $3^E$. Sum across dyadic residues and divide by $2^L3^E$. The forward-only comparison restricts to forward prefixes, a classical parity-vector calculation.
+
+\paragraph{Replay.} Run \texttt{python3 audit.py} and compare with \texttt{results.json}. Depth sixteen yields 116287 distinct marked residue classes (not necessarily disjoint), 272441 visited inverse-phase states, $N_{16}=65538$, and period $2^{16}3^9=1289945088$. Exact density is $1310179/1327104$ versus forward-only $31711/32768$. Integer BFS checks all starts $2\le n<N_L$ for every $L=1,\ldots,16$, finding no exceptions, so the computed periodic description holds on all $n>1$ for these depths. Additionally 300 starts per depth beyond the cutoff and an entire period at each of depths 1--6 were checked with BFS. Both implementations are author-side; no independent review. The least uncovered start is 3 at depths 1--3, 7 at depths 4--6, and 27 at depths 7--16. These are finite-budget obstructions, not counterexamples.
+
+\begin{theorem}
+In $\mathbb Z_2\times\mathbb Z_3$, the nested clopen eventual residual sets $R_L=U_L^c$ have nonempty intersection, containing $(-1,0)$. No positive diagonal integer is equal to this point.
+\end{theorem}
+\begin{proof}
+Define $U_L$ by its finite CRT cylinders. Its eventual description is unique: distinct clopen cylinder unions differ on a full residue class with arbitrarily large positive representatives. Since $S_L\subseteq S_{L+1}$, the $U_L$ are nested increasing. By the rectangular obstruction of v0.1, every positive integer satisfying $n\equiv-1\bmod2^L$, $n\equiv0\bmod3^L$ has $d(n)>L$. All such integers beyond the cutoff are in $R_L$. Since its cylinder period divides $6^L$, the entire CRT cylinder containing $(-1,0)$ is in $R_L$. This point cannot equal $(n,n)$ for a positive integer $n$, since the second coordinate would require $3^j\mid n$ for every $j$. 
+\end{proof}
+\paragraph{Unresolved gap.} Finite-cutoff exceptions have been ruled out only through depth sixteen; eventual classification alone is not a proof for any fixed start at all depths. Define $m_L=\min\{n>1:d(n)>L\}$, which exists by v0.1. Collatz holds iff $m_L\to\infty$; a lower bound $m_L\ge c\lambda^L$ for $c>0,\lambda>1$ would imply a logarithmic uniform upper bound after adjusting constants. This is a research target, not a result. The observed plateau at 27 rules out strict growth at every step. A future proof must control actual positive integers, not merely shrink the Haar measure of $R_L$ or invoke compactness. Investigate a block refinement invariant for least positive representatives; explicitly track transient exceptions. If it fails, document the counterexample and switch to a separate cycle and escape analysis.
+\paragraph{Prior art and limits.} Classical forward affine parity-vector theory is due to Terras and Everett; see Lagarias \cite{lagarias}. Tao's almost-bounded theorem \cite{tao} is not universal. The related first-meeting manuscript \cite{meeting} uses a different forward-clock objective and ternary certificates. This supplement does not establish originality of the mixed-radix enumeration, exact counts or profinite argument. No Lean or LaTeX build was run.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
