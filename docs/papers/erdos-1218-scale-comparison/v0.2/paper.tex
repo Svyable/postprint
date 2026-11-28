@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Two-ended matrix criterion and small-domain elimination for Erd\H{o}s Problem 1218}
+\author{Postprint research record (AI-assisted; individual authorship not assigned)}
+\date{November 27, 2026 --- PP-0007, v0.2 supplement}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record written proof candidates for an exact matrix criterion for uniform two-ended triple lifts and a small-domain elimination theorem conditional on local cardinal arithmetic. Corrected Erd\H{o}s 1218 and its stronger ZFC formulation remain open. No independent review or proof-assistant verification is claimed.
+\end{abstract}
+\section{Uniform two-ended criterion}
+Let $\kappa$ be singular strong limit, $\theta=\operatorname{cf}(\kappa)$ and $\lambda=\kappa^+$. Fix increasing infinite cardinals $\kappa_i$ cofinal in $\kappa$, with $\kappa_0\ge\theta$ and $\kappa_i>\sup_{j<i}\kappa_j$ for nonzero $i$. A labeling $d:[\lambda]^2\to\theta$ is locally small if $|\{x<z:d(x,z)\le i\}|\le\kappa_i$. Let $g:[\theta]^2\to\omega$ have no nonzero monochromatic triangle and no zero homogeneous set of size $\theta$; extend by $g(a,a)=0$. Color $x<y<z$ by the first applicable nonzero tagged value
+\[
+ (L,g(d(x,y),d(x,z))),\qquad (R,g(d(x,z),d(y,z))),
+\]
+or zero if neither applies. A nonzero monochromatic quadruple would give a nonzero monochromatic triangle in the three labels incident with its minimum or maximum, respectively.
+
+\begin{theorem}
+Uniform success over all locally small labels is equivalent to the nonexistence of separated nonempty bounded zero domains $S_i\subseteq\theta$ for $i<\theta$ having zero transversals of every proper initial segment. It is also equivalent to uniform success over labels obtained from local injections.
+\end{theorem}
+Here separation means $\sup S_i<\min S_j$ for $i<j$. For a zero set of size $\kappa$, use the block canonization proved in the companion notes to obtain successive blocks $B_i$ of cofinally increasing sizes $m_i$, with constant internal labels and cross labels $u_{ij}$. The sets $S'_i=\{u_{ij}:j>i\}$ are zero, bounded because $g$ has no $\theta$-sized zero set. Local smallness gives $m_i\le\kappa_{u_{ij}}$, hence the minima of these domains eventually exceed every bound. Thin to $\theta$ separated row domains; a late column supplies a zero transversal for each proper initial segment.
+
+Conversely choose a zero transversal $(a_{ij}:i\le j)$ for each initial segment of length $j+1$. Partition $\kappa$ into blocks $B_i$ of size $\kappa_{\min S_i}$ and assign cross labels $a_{ij}$ and internal labels $a_{ii}$. Rows are zero by inclusion in $S_i$, columns by the transversal choices. The lift is identically zero on this set. The labels are realized by local injections into $\kappa$: each block fits into its designated rank shell, of cardinality $\kappa_{a_{ij}}$, and shells for distinct rows are disjoint. Extend arbitrarily by local injections beyond $\kappa$. This proves the equivalence.
+
+For $\theta=\mu^+$, a negative pair witness $h$ alone need not guarantee uniform success. Identify the labels with $\theta$ successive rows of $\mu$ elements. Define $g((i,a),(j,b))=h(i,j)$ if $i\ne j$ and $a=b$, and zero otherwise. Every nonzero triangle would give an $h$-triangle. A zero set of size $\theta$ would have $\theta$ elements with one common second coordinate, contradicting $h$. Yet each proper initial segment of rows has a zero transversal by choosing distinct second coordinates. Thin rows to strict separation. This gives a hostile auxiliary witness.
+
+\section{Small-domain elimination under local cardinal arithmetic}
+Assume $\operatorname{cf}(\mu)=\omega<\mu$ and $2^\mu=\mu^+=\theta$. Choose infinite $\mu_n$ increasing cofinally to $\mu$, with $\mu_n^{++}<\mu$.
+
+\begin{theorem}
+There is a pair coloring $g:[\theta]^2\to\omega$ excluding nonzero monochromatic triangles such that for every family $\mathcal D$ of $\mu$ pairwise disjoint nonempty zero sets of sizes uniformly bounded below $\mu$, every sufficiently late vertex has nonzero edges to all members of some $A\in\mathcal D$.
+\end{theorem}
+
+The proof adapts Garti--Hayut--Shelah, Lemma 3.2 and Theorem 3.3. Enumerate all such candidate domain families before testing their internal colors: there are at most $\theta^\mu=\theta$. Construct incoming sets $f_n(z)\subseteq z$ of size at most $\mu_n$, each free for the earlier set mapping $f_n$. Give a pair $x<z$ color the least $n+1$ with $x\in f_n(z)$, or zero. The free requirement excludes nonzero monochromatic triangles.
+
+At stage $z$, take all enumerated families with index below $z$, union contained in $z$, and internally zero domains. There are at most $\mu$ eligible demands. Assign them to countably many classes, with at most $\mu_n$ demands in class $n$, each domain size at most $\mu_n$ (enumerate eligible demands and use the first adequate budget). For each demand of class $n$ select $\mu_n^{++}$ candidate domains, all disjoint across the class. This is possible by recursion: fewer than $\mu_n^{++}$ previous domains have union of size at most $\mu_n^+<\mu$, and each demand has $\mu$ disjoint candidates.
+
+On the candidate domains define a mapping $F(A)$ consisting of other domains meeting the union of $f_n(x)$ over $x\in A$. Its size is at most $\mu_n$ because domains are disjoint. Apply the published free transversal lemma with regular cardinal $\mu_n^+$ and candidate families of size $\mu_n^{++}$. If needed split the candidate families into exactly $\mu_n^+$ such families, without reducing their sizes. Choose one domain per demand from the resulting free family. Put their union into $f_n(z)$, of size at most $\mu_n$. It is free internally (each chosen domain was zero) and between domains (by freeness of the candidate family). This completes the recursion.
+
+For any prescribed family of final zero domains, its enumeration index and union are bounded in $\theta$. It is therefore eligible at all sufficiently late stages, which proves the desired property. Singleton domains show that $g$ has no zero set of size $\theta$.
+
+If a separated row system has $\theta$ domains of size less than $\mu$, regularity of $\theta$ gives $\theta$ with a common size bound below $\mu$. Select $\mu$ such rows and a later row entirely beyond the resulting demand threshold. Every possible choice in that later row has positive edges to all members of at least one earlier selected row, contradicting existence of a zero transversal of the corresponding initial segment. Thus any bad system must eventually have domains of size exactly $\mu$.
+
+\section{Limitations and provenance}
+The small-domain result assumes local cardinal arithmetic and imports the published free transversal lemma. Elimination of domains of size $\mu$ is not established. Neither the ordinal negative premise in the companion transfer theorem nor corrected 1218 has been resolved. The full proofs, trichotomy and link-density notes, and reproducible finite scripts accompany this supplement. Local equivalent checker execution used Python 3.13.5: 18,225 quadruple tests, 18,225 matrix tests (2,553 zero), and 220 hostile-grid triangle tests passed. These are finite checks, not infinite proof verification. No LaTeX compilation is claimed.
+
+\section*{References}
+Garti, Hayut and Shelah, \emph{On a problem of Erd\H{o}s and Hajnal}, arXiv:2502.16625v2, 25 June 2026, \href{https://arxiv.org/html/2502.16625v2}{Lemma 3.2 and Theorem 3.3}.
+
+Erd\H{o}s Problems \href{https://www.erdosproblems.com/1218}{1218}, \href{https://www.erdosproblems.com/1168}{1168}.
+
+Source research snapshot: \href{https://github.com/Svyable/formal-conjectures/tree/fa5a3375340e098ee05c22d4b21d1ba055d82265/research/erdos-1218}{commit fa5a337}. Base Postprint v0.1: \href{https://github.com/Svyable/postprint/tree/75edfd5ca985b055a8446a2026d9ce89e5cf468a/docs/papers/erdos-1218-scale-comparison}{pinned archive}.
+\end{document}
