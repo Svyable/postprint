@@ -1,0 +1,56 @@
+{
+  "paper": "PP-0009",
+  "version": "v0.1",
+  "formal_status": "not Lean verified",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Exact square-root twin-prime detector and centered expansion for integer X>=4.",
+      "status": "proved in prose",
+      "dependency": "elementary divisibility and CRT",
+      "evidence": "paper.tex"
+    },
+    {
+      "id": "C2",
+      "statement": "Absolute low-modulus sum at most D(1+log D)^3.",
+      "status": "proved in prose",
+      "dependency": "C1; divisor counting",
+      "evidence": "paper.tex"
+    },
+    {
+      "id": "C3",
+      "statement": "Exact full-period overlap, window mean and variance formulas.",
+      "status": "proved in prose",
+      "dependency": "CRT",
+      "evidence": "paper.tex"
+    },
+    {
+      "id": "C4",
+      "statement": "A fixed positive fractional margin in the anchored high-modulus sum along arbitrarily large X implies twin-prime infinitude.",
+      "status": "conditional implication",
+      "dependency": "C1,C2; Mertens theorem",
+      "evidence": "paper.tex"
+    },
+    {
+      "id": "C5",
+      "statement": "Author-side replay: 1111000 detector comparisons, 2558 lag checks, 25 window checks, zero mismatches.",
+      "status": "empirical finite",
+      "dependency": "audit.js",
+      "evidence": "results.json"
+    },
+    {
+      "id": "C6",
+      "statement": "Existence of an anchored margin as in C4.",
+      "status": "unresolved",
+      "dependency": "new parity-sensitive estimate needed",
+      "evidence": "paper.tex"
+    },
+    {
+      "id": "C7",
+      "statement": "Full-period orthogonality and exact local Fourier coefficients.",
+      "status": "proved in prose",
+      "dependency": "CRT; finite Fourier analysis",
+      "evidence": "paper.tex"
+    }
+  ]
+}
