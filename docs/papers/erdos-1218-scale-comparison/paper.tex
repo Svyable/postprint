@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Uniform scale-comparison barriers for Erd\H{o}s Problem 1218}
+\author{Postprint research record (AI-assisted; authorship not assigned)}
+\date{November 27, 2026 --- PP-0007, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record a written proof candidate for a cofinality threshold for uniform triple-color templates on PCF scales. Neither corrected Erd\H{o}s 1218 nor its strengthened ZFC formulation is resolved. No independent review, novelty assessment or proof-assistant verification is claimed.
+\end{abstract}
+\section{Statement}
+Let $\kappa$ be singular strong limit, $\theta=\operatorname{cf}(\kappa)$ and $\lambda=\kappa^+$. Fix a product of strictly increasing regular $\kappa_i>\theta$ cofinal in $\kappa$, admitting a scale $\langle f_x:x<\lambda\rangle$ under eventual strict domination. For $x<y$ set $\Gamma(x,y)=\sup\{i<\theta:f_y(i)\le f_x(i)\}$. A uniform template is
+\[
+ C(x,y,z)=\Phi(\Gamma(x,y),\Gamma(y,z),\Gamma(x,z))\quad(x<y<z).
+\]
+A witness avoids zero homogeneous sets of size $\kappa$ and nonzero monochromatic quadruples.
+\begin{theorem}
+For infinite $\rho<\kappa$, if $\theta\le2^\rho$, one template with at most $\rho$ colors works on every scale in the product. If $\theta>2^\rho$, a single scale defeats every such template on every tail. The hostile scale can be chosen independently of $\rho$.
+\end{theorem}
+\section{Positive direction}
+For an arbitrary pair labeling $d$, put $(a,b,e)=(d(x,y),d(y,z),d(x,z))$. Given a pair coloring $g$ of the labels with no nonzero monochromatic triangle and $g(a,a)=0$, assign $(L,g(a,b))$ if $a=e$ and $g(a,b)>0$; assign $(R,g(a,b))$ if $b=e$ and $g(a,b)>0$; assign $M$ if $a=b\ne e$; assign zero otherwise. The tags are disjoint. In a monochromatic $L$ or $R$ quadruple the three consecutive pair labels form a forbidden nonzero $g$-triangle. For $M$, consecutive labels agree, and the triples $wxy$ and $wyz$ require both inequality and equality for the pair $wy$.
+If $\theta\le2^\rho$, inject the labels into \({}^\rho2\) and use first difference as $g$ with zero reserved for equality. No nonzero triangle exists.
+
+Any set of size $\kappa$ contains ordered blocks $B_i$ with sizes $\mu_i$ increasing cofinally to $\kappa$ on which $\Gamma$ is internally constant $v_i$ and cross-constant $u_{ij}$. Indeed thin to order type $\kappa$, choose $\mu_i\ge\max(\theta,\sum_{j<i}(2^{\mu_j})^+)$, and first use blocks of size $(2^{\mu_i})^+$. Thin to constant types toward earlier original blocks, then to constant profiles toward already thinned later blocks. Both thinnings have at most $2^{\mu_i}$ types. The Erd\H{o}s--Rado relation $(2^{\mu_i})^+\to(\mu_i^+)^2_{\mu_i}$ gives the internal homogeneous subsets. A zero union forces $g(v_i,u_{ij})=g(v_j,u_{ij})=0$, so all $v_i$ agree. Evaluation at $v_i+1$ injects $B_i$ into $\kappa_{v_i+1}$, contradicting cofinal block sizes.
+\section{Hostile scale}
+For every ordered list of three labels $r_0,r_1,r_2<\theta$, prescribe four-function groups with $\Gamma(x_a,x_b)=r_a$ and separately $r_{b-1}$ for $a<b$. At coordinate $i$ assign ranks: in the left projection insert $a=2,1,0$ around vertex 3, at the end if $i\le r_a$, at the beginning otherwise. For the right projection start at 0 and insert $b=1,2,3$ at the beginning if $i\le r_{b-1}$ and at the end otherwise. These functions have the required comparisons and are eventually strictly increasing.
+
+Constant groups force $\Phi(a,a,a)=0$. For $a<b$ put
+\[
+ q(a,b)=(\Phi(a,b,a),\Phi(b,a,b),\Phi(a,b,b),\Phi(b,a,a)).
+\]
+The two projection groups in ascending and descending orders imply that $q$ cannot have a monochromatic triangle with a nonzero component if $C$ avoids forbidden quadruples. When $\theta>2^\rho$, some $s$ has $\theta$ later zero-vector neighbors: otherwise regularity permits recursively avoiding all previous zero neighborhoods, and Erd\H{o}s--Rado yields a nonzero monochromatic triangle.
+
+For each $s$ and each cofinal set $J=\{r_j:j<\theta\}$ of later labels, prescribe a group with successive blocks of size $m_j=\kappa_{r_j}$. At $i\le s$ all values are zero. At $i>s$, let $\ell_{j,i}=m_j$ if $i>r_j$ and $1$ otherwise, and $b_{j,i}=\sum_{l<j}\ell_{l,i}$ (ordinal sum). Give member $a<m_j$ of block $j$ value $b_{j,i}+a$ when $i>r_j$ and $b_{j,i}$ otherwise. Regularity of $\kappa_i>\theta$ bounds the full coordinate range below $\kappa_i$. Internal comparison cutoffs are $r_j$ and cross-block cutoffs are $s$. If $J$ consists of zero-vector neighbors, every triple in the group is zero by the definition of $q$ and the diagonal condition.
+
+There are at most $2^\theta<\kappa$ prescribed groups. At sufficiently large coordinates place groups in successively disjoint ordinal intervals, translating each by the sum of previous bounds. Earlier coordinates can remain unchanged. Regularity bounds all sums, and translation preserves comparisons within each group. The resulting packet has cardinality $\kappa$ and is eventually strictly increasing.
+
+At each stage $\alpha<\lambda$, choose an anchor in an existing cofinal scale eventually strictly dominating all earlier inserted functions and the original $\alpha$th scale function. Regularity of $\lambda$ permits this. Translate the entire packet by adding the anchor on the left coordinatewise. Ordinal addition is strictly increasing in the right operand and the values stay below $\kappa_i$. The resulting concatenation is eventually strictly increasing, cofinal, and has ordinal length $\lambda$. Every tail contains a full packet. Either a finite projection group produces a forbidden quadruple or a separated group produces a zero set of size $\kappa$.
+\section{Extension and limitations}
+The complete weak-domination failure set is $D(x,y)=\{i:f_y(i)\le f_x(i)\}$. On the prescribed groups it equals $[0,\Gamma(x,y)]$. Therefore the same obstruction applies to templates on three full failure sets. It does not rule out trichotomy-sensitive labels, actual scale values, special sparse subscales, or arbitrary triple colorings. Under GCH the cofinality in 1218 is $\aleph_{\omega+1}>2^{\aleph_0}$, so this restricted obstruction applies.
+
+The accompanying Markdown files preserve the detailed proofs and provenance verbatim. The scripts are copied from the research branch; no new finite execution or LaTeX compilation is claimed for this import.
+\section*{References}
+Erd\H{o}s Problems \href{https://www.erdosproblems.com/1218}{1218}, \href{https://www.erdosproblems.com/1167}{1167}, \href{https://www.erdosproblems.com/1168}{1168}.
+
+P. Erd\H{o}s, A. Hajnal, R. Rado, Partition relations for cardinal numbers, Acta Math. Acad. Sci. Hungar. 16 (1965), 93--196.
+
+Garti, Hayut and Shelah, \href{https://arxiv.org/abs/2502.16625}{On a problem of Erd\H{o}s and Hajnal}.
+
+\href{https://github.com/Svyable/formal-conjectures/tree/c8bdca7edf5a60795109b6ba4875637460322b13/research/erdos-1218}{Source research commit}; \href{https://github.com/google-deepmind/formal-conjectures/pull/8492}{upstream PR 8492}.
+\end{document}
