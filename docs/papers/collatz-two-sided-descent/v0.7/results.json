@@ -1,0 +1,497 @@
+{
+  "N": 20000,
+  "budgets": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "cutoffs": [
+    1000,
+    5000,
+    20000
+  ],
+  "anchor_sets": [
+    1,
+    32
+  ],
+  "meeting_checks": 100000,
+  "bfs_minimum_checks": 1500,
+  "root_walk_checks": 100000,
+  "crt_checks": 15,
+  "optimal_searches": 32275,
+  "first_rescue": {
+    "4": {
+      "n": 86,
+      "greedy_partner": 43,
+      "greedy_root": 43,
+      "alternative_partner": 65
+    },
+    "8": {
+      "n": 95,
+      "greedy_partner": 63,
+      "greedy_root": 63,
+      "alternative_partner": 91
+    },
+    "12": {
+      "n": 95,
+      "greedy_partner": 63,
+      "greedy_root": 63,
+      "alternative_partner": 91
+    },
+    "16": {
+      "n": 359,
+      "greedy_partner": 159,
+      "greedy_root": 159,
+      "alternative_partner": 319
+    }
+  },
+  "optimal_oracle_checks": 1500,
+  "strengthened_crt_checks": 160,
+  "strengthened_crt": [
+    {
+      "L": 1,
+      "K": 1,
+      "period": 6,
+      "least_root": 3
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "period": 36,
+      "least_root": 27
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "period": 36,
+      "least_root": 27
+    },
+    {
+      "L": 4,
+      "K": 3,
+      "period": 216,
+      "least_root": 135
+    },
+    {
+      "L": 5,
+      "K": 4,
+      "period": 1296,
+      "least_root": 1215
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "period": 1296,
+      "least_root": 1215
+    },
+    {
+      "L": 7,
+      "K": 5,
+      "period": 7776,
+      "least_root": 1215
+    },
+    {
+      "L": 8,
+      "K": 6,
+      "period": 46656,
+      "least_root": 16767
+    },
+    {
+      "L": 9,
+      "K": 6,
+      "period": 46656,
+      "least_root": 16767
+    },
+    {
+      "L": 10,
+      "K": 7,
+      "period": 279936,
+      "least_root": 203391
+    },
+    {
+      "L": 11,
+      "K": 7,
+      "period": 279936,
+      "least_root": 203391
+    },
+    {
+      "L": 12,
+      "K": 8,
+      "period": 1679616,
+      "least_root": 1043199
+    },
+    {
+      "L": 13,
+      "K": 9,
+      "period": 10077696,
+      "least_root": 6082047
+    },
+    {
+      "L": 14,
+      "K": 9,
+      "period": 10077696,
+      "least_root": 6082047
+    },
+    {
+      "L": 15,
+      "K": 10,
+      "period": 60466176,
+      "least_root": 36315135
+    },
+    {
+      "L": 16,
+      "K": 11,
+      "period": 362797056,
+      "least_root": 36315135
+    }
+  ],
+  "rows": [
+    {
+      "X": 1000,
+      "L": 0,
+      "root_count": 1000,
+      "unverified_H1": 999,
+      "unverified_H32": 968,
+      "optimal_unverified_H32": 968,
+      "largest_unverified_H32": 1,
+      "top_unverified_H32": [
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ]
+    },
+    {
+      "X": 1000,
+      "L": 4,
+      "root_count": 106,
+      "unverified_H1": 937,
+      "unverified_H32": 615,
+      "optimal_unverified_H32": 357,
+      "largest_unverified_H32": 39,
+      "top_unverified_H32": [
+        [
+          91,
+          39
+        ],
+        [
+          55,
+          38
+        ],
+        [
+          39,
+          31
+        ]
+      ]
+    },
+    {
+      "X": 1000,
+      "L": 8,
+      "root_count": 37,
+      "unverified_H1": 446,
+      "unverified_H32": 240,
+      "optimal_unverified_H32": 95,
+      "largest_unverified_H32": 58,
+      "top_unverified_H32": [
+        [
+          63,
+          58
+        ],
+        [
+          127,
+          29
+        ],
+        [
+          111,
+          28
+        ]
+      ]
+    },
+    {
+      "X": 1000,
+      "L": 12,
+      "root_count": 22,
+      "unverified_H1": 419,
+      "unverified_H32": 173,
+      "optimal_unverified_H32": 57,
+      "largest_unverified_H32": 52,
+      "top_unverified_H32": [
+        [
+          63,
+          52
+        ],
+        [
+          111,
+          26
+        ],
+        [
+          127,
+          26
+        ]
+      ]
+    },
+    {
+      "X": 1000,
+      "L": 16,
+      "root_count": 14,
+      "unverified_H1": 377,
+      "unverified_H32": 47,
+      "optimal_unverified_H32": 25,
+      "largest_unverified_H32": 13,
+      "top_unverified_H32": [
+        [
+          159,
+          13
+        ],
+        [
+          327,
+          10
+        ],
+        [
+          447,
+          4
+        ]
+      ]
+    },
+    {
+      "X": 5000,
+      "L": 0,
+      "root_count": 5000,
+      "unverified_H1": 4999,
+      "unverified_H32": 4968,
+      "optimal_unverified_H32": 4968,
+      "largest_unverified_H32": 1,
+      "top_unverified_H32": [
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ]
+    },
+    {
+      "X": 5000,
+      "L": 4,
+      "root_count": 522,
+      "unverified_H1": 4868,
+      "unverified_H32": 4024,
+      "optimal_unverified_H32": 2594,
+      "largest_unverified_H32": 120,
+      "top_unverified_H32": [
+        [
+          91,
+          120
+        ],
+        [
+          55,
+          111
+        ],
+        [
+          127,
+          107
+        ]
+      ]
+    },
+    {
+      "X": 5000,
+      "L": 8,
+      "root_count": 189,
+      "unverified_H1": 3008,
+      "unverified_H32": 2208,
+      "optimal_unverified_H32": 752,
+      "largest_unverified_H32": 235,
+      "top_unverified_H32": [
+        [
+          63,
+          235
+        ],
+        [
+          127,
+          136
+        ],
+        [
+          111,
+          129
+        ]
+      ]
+    },
+    {
+      "X": 5000,
+      "L": 12,
+      "root_count": 117,
+      "unverified_H1": 2706,
+      "unverified_H32": 1597,
+      "optimal_unverified_H32": 512,
+      "largest_unverified_H32": 244,
+      "top_unverified_H32": [
+        [
+          63,
+          244
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          111,
+          118
+        ]
+      ]
+    },
+    {
+      "X": 5000,
+      "L": 16,
+      "root_count": 65,
+      "unverified_H1": 2310,
+      "unverified_H32": 742,
+      "optimal_unverified_H32": 280,
+      "largest_unverified_H32": 81,
+      "top_unverified_H32": [
+        [
+          327,
+          81
+        ],
+        [
+          159,
+          55
+        ],
+        [
+          667,
+          53
+        ]
+      ]
+    },
+    {
+      "X": 20000,
+      "L": 0,
+      "root_count": 20000,
+      "unverified_H1": 19999,
+      "unverified_H32": 19968,
+      "optimal_unverified_H32": 19968,
+      "largest_unverified_H32": 1,
+      "top_unverified_H32": [
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ]
+    },
+    {
+      "X": 20000,
+      "L": 4,
+      "root_count": 2085,
+      "unverified_H1": 19744,
+      "unverified_H32": 17905,
+      "optimal_unverified_H32": 12478,
+      "largest_unverified_H32": 278,
+      "top_unverified_H32": [
+        [
+          91,
+          278
+        ],
+        [
+          127,
+          268
+        ],
+        [
+          55,
+          242
+        ]
+      ]
+    },
+    {
+      "X": 20000,
+      "L": 8,
+      "root_count": 764,
+      "unverified_H1": 14088,
+      "unverified_H32": 11700,
+      "optimal_unverified_H32": 3697,
+      "largest_unverified_H32": 725,
+      "top_unverified_H32": [
+        [
+          63,
+          725
+        ],
+        [
+          127,
+          421
+        ],
+        [
+          111,
+          375
+        ]
+      ]
+    },
+    {
+      "X": 20000,
+      "L": 12,
+      "root_count": 478,
+      "unverified_H1": 12549,
+      "unverified_H32": 8847,
+      "optimal_unverified_H32": 2498,
+      "largest_unverified_H32": 848,
+      "top_unverified_H32": [
+        [
+          63,
+          848
+        ],
+        [
+          127,
+          419
+        ],
+        [
+          327,
+          386
+        ]
+      ]
+    },
+    {
+      "X": 20000,
+      "L": 16,
+      "root_count": 250,
+      "unverified_H1": 10399,
+      "unverified_H32": 4868,
+      "optimal_unverified_H32": 1543,
+      "largest_unverified_H32": 301,
+      "top_unverified_H32": [
+        [
+          327,
+          301
+        ],
+        [
+          667,
+          247
+        ],
+        [
+          703,
+          208
+        ]
+      ]
+    }
+  ]
+}

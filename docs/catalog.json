@@ -47,12 +47,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems and exact finite replay; no independent review or Lean verification; Collatz open",
-      "version": "v0.6",
+      "version": "v0.7",
       "date": "2026-11-28",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting.",
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction.",
       "url": "papers/collatz-two-sided-descent/",
       "latex": "papers/collatz-two-sided-descent/paper.tex",
       "bibtex": "papers/collatz-two-sided-descent/citation.bib",
@@ -67,19 +67,22 @@
         "unresolved": 46
       },
       "supplement": {
-        "url": "papers/collatz-two-sided-descent/v0.6/",
-        "latex": "papers/collatz-two-sided-descent/v0.6/paper.tex",
-        "bibtex": "papers/collatz-two-sided-descent/v0.6/citation.bib",
-        "claims": "papers/collatz-two-sided-descent/v0.6/claims.json",
-        "code": "papers/collatz-two-sided-descent/v0.6/audit.py",
-        "results": "papers/collatz-two-sided-descent/v0.6/results.json",
-        "certificate": "papers/collatz-two-sided-descent/v0.6/growth_certificate.py",
+        "url": "papers/collatz-two-sided-descent/v0.7/",
+        "latex": "papers/collatz-two-sided-descent/v0.7/paper.tex",
+        "bibtex": "papers/collatz-two-sided-descent/v0.7/citation.bib",
+        "claims": "papers/collatz-two-sided-descent/v0.7/claims.json",
+        "code": "papers/collatz-two-sided-descent/v0.7/audit.py",
+        "results": "papers/collatz-two-sided-descent/v0.7/results.json",
         "verification": {
-          "growth_inequalities": 354294,
-          "growth_failed": 0,
-          "growth_exponent": "17/20",
-          "projection_checks": 364,
-          "depth": 6
+          "starts": 20000,
+          "meeting_checks": 100000,
+          "root_walk_checks": 100000,
+          "bfs_minimum_checks": 1500,
+          "optimal_oracle_checks": 1500,
+          "strengthened_crt_checks": 160,
+          "greedy_unresolved": 4868,
+          "optimal_unresolved": 1543,
+          "budget": 16
         }
       },
       "supplements": [
@@ -145,6 +148,22 @@
             "drift_certificates": 27,
             "max_observed_count_gap": 6,
             "latex": "first draft pass only; BibTeX unavailable"
+          }
+        },
+        {
+          "url": "papers/collatz-two-sided-descent/v0.6/",
+          "latex": "papers/collatz-two-sided-descent/v0.6/paper.tex",
+          "bibtex": "papers/collatz-two-sided-descent/v0.6/citation.bib",
+          "claims": "papers/collatz-two-sided-descent/v0.6/claims.json",
+          "code": "papers/collatz-two-sided-descent/v0.6/audit.py",
+          "results": "papers/collatz-two-sided-descent/v0.6/results.json",
+          "certificate": "papers/collatz-two-sided-descent/v0.6/growth_certificate.py",
+          "verification": {
+            "growth_inequalities": 354294,
+            "growth_failed": 0,
+            "growth_exponent": "17/20",
+            "projection_checks": 364,
+            "depth": 6
           }
         }
       ]

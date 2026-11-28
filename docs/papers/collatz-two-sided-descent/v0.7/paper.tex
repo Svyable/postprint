@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Optimal anchored Collatz descent and a compressed total-clock obstruction}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.7}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the greedy root selector of v0.6 by exact optimal anchored reachability, exhibit finite greedy failures, and strengthen the v0.1 arithmetic obstruction by reducing the ternary and binary CRT exponents from the total path budget $L$ to $\lceil L\log_3 2\rceil$. The resulting necessary horizon growth restricts any fixed-anchor density strategy. The asymptotic upper bound and the Collatz conjecture remain open. No historical novelty or independent review is claimed.
+\end{abstract}
+\section{Optimal anchored reachability}
+Let $T$ be the shortcut map, $d_G$ the undirected graph distance (infinity across components), and $H$ a finite set of verified members of the basin of 1, containing 1. A chain $n=n_0>n_1>\cdots>n_s\in H$ has bottleneck $\max_i d_G(n_i,n_{i+1})$ (zero for an empty chain).
+Define $D_H(n)$ to be the minimum bottleneck, with infinity when no finite chain exists.
+\begin{theorem}
+The exact recurrence is
+\[
+ D_H(n)=
+ \begin{cases}
+ 0&n\in H,\\
+ \min_{1\le k<n}\max\{d_G(n,k),D_H(k)\}&n\notin H.
+ \end{cases}
+\]
+For an integer $L\ge0$ the optimal certifiable set $A_{L,H}$ consists of those $n$ with $D_H(n)\le L$. It is increasing in both $L$ and $H$, and contains the certified set of every strictly descending selector whose steps have graph distance at most $L$. Moreover $D_H(n)<\infty$ iff $n$ belongs to the basin of 1.
+\end{theorem}
+\begin{proof}
+Every nonempty chain chooses a first smaller endpoint $k$; conversely concatenate such an edge in the metric graph with an optimal chain from $k$. There are only finitely many strictly decreasing integer chains from any fixed $n$. Induction in $n$ therefore establishes the recurrence including infinity. Enlarging $L$ or $H$ cannot invalidate an existing chain. Every selector with steps in range yields such a chain if it reaches an anchor. Finite chains are within one component; conversely a convergent start can use the single metric edge to 1. This does not bound its length.
+\end{proof}
+Write $U_{L,H}(X)=|\{n\le X:D_H(n)>L\}|$. This is the smallest possible unresolved population for the fixed budget and anchor set under strictly decreasing chains. By v0.6, $U_{L(X),H}(X)=o(X^{17/20})$ along an unbounded sequence would suffice to prove Collatz; the externally reported linear-growth result, if accepted, would relax the target to $o(X)$. Neither estimate follows from this recurrence. In particular the number of local minima does not upper-bound the unresolved load.
+
+\section{Finite exact comparison}
+The v0.5 affine inverse-minimum recurrence gives the least vertex $s_L(n)$ in the ball of radius $L$. Repeatedly applying this selector until it is fixed gives its greedy root. In increasing order of $n$, optimal coverage is decided by checking whether $n\in H$ or the graph ball contains a smaller already-certified vertex. If the inverse minimum is $n$ there is no smaller vertex; if its smallest partner is certified no further search is needed. Otherwise use exhaustive BFS. This is a finite exact algorithm, not a probabilistic model. The anchors $H=[1,32]$ were checked by explicit iteration to 1 within 200 shortcut steps. At $X=20000$:
+\[
+\begin{array}{r|r|r|r}
+ L&\text{greedy roots}&\text{greedy unresolved}&U_{L,H}(20000)\\\hline
+0&20000&19968&19968\\
+4&2085&17905&12478\\
+8&764&11700&3697\\
+12&478&8847&2498\\
+16&250&4868&1543
+\end{array}
+\]
+At $L=4$ the first rescue occurs at $n=86$: the greedy root is 43, but the alternative smaller partner 65 belongs to the optimal certified set. At $L=16$ the first rescue is 359 (greedy root 159, alternative partner 319). The audit checks 100000 legal meetings, 100000 root walks, 1500 minimum comparisons with a separately implemented explicit graph BFS, 1500 optimal recurrence comparisons using unpruned BFS, and 160 new CRT test points (ten per budget 1--16). The two algorithms are author-side cross-checks, not independent review. Residual counts at all three cutoffs are in results.json. The v0.6 certificate replays and cylinder rows also matched locally. Run the Python audit without optimization and compare its output byte-for-byte. The optimal census uses finite graph searches, not an efficient large-depth symbolic representation.
+
+\section{Compressed total-clock obstruction}
+\begin{theorem}
+For integer $L\ge1$ put $K=\lceil L\log_3 2\rceil$, equivalently the least integer with $3^K\ge2^L$. If
+\[
+ n\equiv-1\pmod{2^K},\qquad n\equiv0\pmod{3^K},
+\]
+then $d(n)>L$, where $d(n)=\min_{1\le k<n}d_G(n,k)$. These are full residue classes of period $6^K$, improving the period $6^L$ from the rectangular obstruction.
+\end{theorem}
+\begin{proof}
+A shortest graph path can be taken as $a$ forward steps followed by $b$ legal inverse steps with $a+b\le L$ (v0.1). Suppose first $a\ge K$. The first $K$ forward steps are odd, multiplying $n+1$ by $(3/2)^K$. Each subsequent forward or inverse step multiplies the current value plus 1 by at least $1/2$: the inverse odd branch has ratio $2/3$, and inverse doubling has ratio greater than 1. Thus the endpoint $z$ satisfies $z+1\ge3^K 2^{-L}(n+1)\ge n+1$.
+
+If $a=0$, inverse odd branches are unavailable from a multiple of 3 and its successive doublings. The remaining case is $0<a<K$. After $a$ forward odd steps and $h$ inverse steps with $t$ odd inverse choices, write $z=An+B$, where $A=2^{h-a}3^{a-t}$, initially $A=(3/2)^a$, $B=A-1$. The inverse affine updates are $(2A,2B)$ and $(2A/3,(2B-1)/3)$. They preserve $A\ge B+1$. For $h\le a$, inductively $B\ge (3/2)^{a-h}-1\ge0$. At each $h\ge a$ with $t-a\le K$, the product $An$ is integral by divisibility of $n$, so the legal integer endpoint makes $B$ integral. Starting with $B\ge0$ at $h=a$, either update cannot produce a negative integer (the lower bound is $-1/3$). If $t-a$ first reaches $K$, this induction still applies at that step, giving $A\ge1$. But $h\le b\le L-a$ implies
+\[
+ A=\frac{2^{h-a}}{3^K}\le\frac{2^{L-2a}}{3^K}\le2^{-2a}<1,
+\]
+a contradiction. Thus this crossing never occurs, and the induction continues through the last step, yielding $z\ge n$. All cases rule out a smaller endpoint.
+\end{proof}
+For the least positive CRT representative $n_L<6^K$ we have $n_L\ge3^K\to\infty$. With $c=\log_3 2$ this yields $d(n_L)> L >(\log_6 n_L-1)/c$; the lower logarithmic coefficient improves by a factor $\log_2 3$ relative to v0.1. This is a lower bound along a sequence, not an upper bound or evidence of divergence of any trajectory.
+
+\section{Necessary horizon growth}
+Every member of the obstructed class outside $H$ is unverified by \emph{any} strictly decreasing bounded-step anchor strategy: its first step is impossible. Consequently
+\[
+ U_{L,H}(X)\ge \left\lfloor X/6^{\lceil cL\rceil}\right\rfloor-|H|.
+\]
+For fixed finite $H$ and $0<p<1$, a necessary condition for $U_{L(X),H}(X)=o(X^p)$ is
+\[
+ L(X)-\frac{1-p}{c}\log_6 X\longrightarrow+\infty
+\]
+along the same sequence. Indeed $6^{\lceil cL\rceil}$ is between $6^{cL}$ and $6^{cL+1}$; divide the lower bound by $X^p$. The floor and $|H|$ contribute $o(1)$. At $p=17/20$ the necessary natural-log coefficient is $(3/20)\log3/(\log2\log6)$. At $p=1$ the lower bound requires $L(X)\to\infty$. For growing anchor sets use the original inequality, not the fixed-$H$ consequence. No fixed budget and fixed finite anchor set can meet either density target. These are necessary, not sufficient, conditions; the actual required horizon may be far larger.
+
+\section{Next gate and scope}
+The next task is to compress the exact anchored reachability predicate without dropping nonminimal endpoints, and to estimate its residual on simultaneous dyadic and ternary cylinders at growing depth. Compare the actual residual to the CRT lower bound, not to the number of roots. The existing $17/20$ growth certificate is locally replayed, whereas the external linear theorem remains unreplicated here. The stationary Syracuse law and almost-bounded trajectory theorem of Tao \cite{tao} do not by themselves establish this anchored natural-density bound. No new prior-art review, independent mathematical review, Lean proof or LaTeX build was performed for this supplement. The active conjecture remains unresolved.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

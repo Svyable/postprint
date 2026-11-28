@@ -1,0 +1,32 @@
+{
+  "id": "PP-0008",
+  "version": "v0.7",
+  "date": "2026-11-28",
+  "status": "working note; author-checked restricted proofs, exact finite computation; no independent review or priority claim",
+  "claims": [
+    {
+      "claim": "Optimal anchored bottleneck recurrence and monotone coverage",
+      "status": "prose proof"
+    },
+    {
+      "claim": "Greedy unresolved 4868 versus exact optimum 1543 at X=20000, L=16, H=[1,32]",
+      "status": "finite exact replay",
+      "meeting_checks": 100000,
+      "bfs_minimum_checks": 1500,
+      "root_walk_checks": 100000,
+      "optimal_oracle_checks": 1500
+    },
+    {
+      "claim": "Total-clock CRT obstruction with K=ceil(L log_3 2)",
+      "status": "prose proof and 160 author-side cross-checks"
+    },
+    {
+      "claim": "Necessary horizon L(X)-(1-p)log_6(X)/log_3(2) tends to infinity for fixed anchors and o(X^p) residual",
+      "status": "prose consequence; not sufficient"
+    },
+    {
+      "claim": "Subpower upper bound for optimal residual and universal Collatz",
+      "status": "open"
+    }
+  ]
+}
