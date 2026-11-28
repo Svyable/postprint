@@ -1,4 +1,4 @@
-# Formalization map — PP-0010 v0.1
+# Formalization map — PP-0011 v0.1
 
 **Status:** Lean source provided, not build-verified. Lean and Lake were not available in the execution environment; no Lean or Mathlib version is claimed as tested. The executable JavaScript audit was actually run, but is not a theorem prover. All mathematical statements below are conditional on a SIC in dimension d, not a proof of SIC existence.
 

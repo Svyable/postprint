@@ -1,0 +1,88 @@
+{
+  "single_orbit_checks": 8784,
+  "hypergeometric_moment_checks": 2548,
+  "simplex_erasure_sets": 2544,
+  "simplex_pattern_checks": 20352,
+  "simplex_distance_checks": 10292,
+  "affine_erasure_sets": 269,
+  "affine_pattern_checks": 2152,
+  "affine_distance_checks": 165781,
+  "examples": [
+    {
+      "family": "simplex",
+      "n": 7,
+      "t": 2,
+      "support_per_sector": 7,
+      "fidelity": 0.9877447946247279
+    },
+    {
+      "family": "simplex",
+      "n": 15,
+      "t": 2,
+      "support_per_sector": 15,
+      "fidelity": 0.997606774342517
+    },
+    {
+      "family": "simplex",
+      "n": 31,
+      "t": 2,
+      "support_per_sector": 31,
+      "fidelity": 0.9994617668886414
+    },
+    {
+      "family": "simplex",
+      "n": 63,
+      "t": 2,
+      "support_per_sector": 63,
+      "fidelity": 0.9998719584893598
+    },
+    {
+      "family": "affine",
+      "n": 11,
+      "t": 2,
+      "support_per_sector": 55,
+      "fidelity": 0.9954081584348343
+    },
+    {
+      "family": "affine",
+      "n": 13,
+      "t": 2,
+      "support_per_sector": 78,
+      "fidelity": 0.9967722993499852
+    },
+    {
+      "family": "affine",
+      "n": 17,
+      "t": 2,
+      "support_per_sector": 272,
+      "fidelity": 0.9981545274468757
+    }
+  ],
+  "sufficient_examples": [
+    {
+      "t": 1,
+      "n": 59,
+      "dimension_upper": "60",
+      "sample_budget": "13824000"
+    },
+    {
+      "t": 2,
+      "n": 105,
+      "dimension_upper": "5566",
+      "sample_budget": "11035946335744"
+    },
+    {
+      "t": 3,
+      "n": 151,
+      "dimension_upper": "573952",
+      "sample_budget": "12100594139096154112"
+    },
+    {
+      "t": 4,
+      "n": 199,
+      "dimension_upper": "64704851",
+      "sample_budget": "17337660655070999603651264"
+    }
+  ],
+  "mismatches": 0
+}

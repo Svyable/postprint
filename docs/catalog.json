@@ -3,7 +3,7 @@
   "site": "Postprint",
   "entries": [
     {
-      "id": "PP-0010",
+      "id": "PP-0011",
       "slug": "sic-phase-boundary",
       "title": "Exact classical phase-mixture boundaries for SIC dephasing and a two-pulse quantum clock witness",
       "type": "research note",
@@ -36,6 +36,34 @@
         ]
       },
       "source_research": "https://github.com/Svyable/100/issues/435"
+    },
+    {
+      "id": "PP-0010",
+      "slug": "energy-conserving-erasure",
+      "title": "Exact erasure limits for energy-conserving quantum radiation",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "restricted prose theorems; exact finite certificate checks; no independent review, proof-assistant verification or established novelty",
+      "version": "v0.1",
+      "date": "2026-11-28",
+      "subjects": [
+        "Quantum",
+        "Mathematics",
+        "Space systems"
+      ],
+      "abstract": "Exact hypergeometric converse, single-erasure phase construction, explicit two-erasure designs, exact many-loss attainment under a positive sparse design criterion and phase-blind fidelity counterexample.",
+      "url": "papers/energy-conserving-erasure/",
+      "latex": "papers/energy-conserving-erasure/paper.tex",
+      "bibtex": "papers/energy-conserving-erasure/citation.bib",
+      "claims": "papers/energy-conserving-erasure/claims.json",
+      "code": "papers/energy-conserving-erasure/audit.js",
+      "results": "papers/energy-conserving-erasure/results.json",
+      "verification": {
+        "simplex_erasure_sets": 2544,
+        "affine_erasure_sets": 269,
+        "hypergeometric_moment_checks": 2548,
+        "mismatches": 0
+      }
     },
     {
       "id": "PP-0009",
