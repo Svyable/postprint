@@ -1,0 +1,27 @@
+{
+  "paper": "PP-0010",
+  "version": "v0.2",
+  "claims": [
+    {
+      "id": "G",
+      "statement": "N=33, t=3 simultaneous exact minimax attainment via projective orbit",
+      "status": "finite exact executable certificate plus prose reduction",
+      "depends_on": [
+        "v0.1:A",
+        "v0.1:B"
+      ],
+      "falsifier": "generator closure, triple transitivity, distance or marginal check fails"
+    },
+    {
+      "id": "H",
+      "statement": "Integer rational-weight certificate is sufficient for exact recovery",
+      "status": "prose proof by v0.1:B and tested verifier",
+      "depends_on": [
+        "v0.1:B"
+      ],
+      "falsifier": "accepted certificate violates a stated design condition"
+    }
+  ],
+  "review": "not independent or proof-assistant verified",
+  "novelty": "unresolved"
+}
