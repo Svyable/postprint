@@ -3,6 +3,33 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0008",
+      "slug": "collatz-two-sided-descent",
+      "title": "A congruence obstruction to bounded two-sided Collatz descent",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional restricted prose proofs; conjecture open; independent review pending; not Lean-verified",
+      "version": "v0.1",
+      "date": "2026-11-28",
+      "subjects": [
+        "Mathematics"
+      ],
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural.",
+      "url": "papers/collatz-two-sided-descent/",
+      "latex": "papers/collatz-two-sided-descent/paper.tex",
+      "bibtex": "papers/collatz-two-sided-descent/citation.bib",
+      "claims": "papers/collatz-two-sided-descent/claims.json",
+      "code": "papers/collatz-two-sided-descent/audit.py",
+      "results": "papers/collatz-two-sided-descent/results.json",
+      "verification": {
+        "rectangular_endpoint_checks": 42142,
+        "crosscheck_starts": 1999,
+        "mismatches": 0,
+        "cap": 12,
+        "unresolved": 46
+      }
+    },
+    {
       "id": "PP-0007",
       "slug": "erdos-1218-scale-comparison",
       "title": "Uniform scale-comparison barriers for Erdős Problem 1218",

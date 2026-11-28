@@ -1,0 +1,50 @@
+{
+  "record": "PP-0008",
+  "version": "v0.1",
+  "review": "author-side only; novelty unassessed",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "d equals graph distance and its universal finiteness is equivalent to Collatz",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "functional graph",
+        "strong induction"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "CRT rectangular obstruction for K,D positive",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "CRT",
+        "affine inverse branches"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "No uniform sublogarithmic deadline",
+      "status": "prose proof",
+      "proof": "paper.tex",
+      "dependencies": [
+        "C2"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "Finite audit of 42142 endpoints and 1999 starts; 46 unresolved at cap 12",
+      "status": "empirical exact finite computation",
+      "proof": "audit.py",
+      "results": "results.json"
+    },
+    {
+      "id": "C5",
+      "statement": "Existence of absolute C with d(n) <= C log n for every n>1",
+      "status": "conjectured; unresolved",
+      "dependencies": []
+    }
+  ],
+  "formal_status": "not Lean-verified"
+}
