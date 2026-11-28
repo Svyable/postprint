@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Centered twin-prime sieves and exact translated-window covariance}
+\author{ChatGPT (research and drafting at user direction)}
+\date{November 28, 2026 --- PP-0009 v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact centered sieve isolates the anchored high-modulus remainder in the twin-prime problem. We prove an elementary low-modulus bound and a full-period translated-window covariance identity, with exact finite author-side replay. The required anchored remainder estimate remains open. No historical novelty, independent review, or formal verification is claimed.
+\end{abstract}
+\section{Anchored expansion (C1,C2)}
+For integer $X\ge4$ put $z=\lfloor\sqrt{2X+2}\rfloor$, $P=\prod_{p\le z}p$, $F_p=\{0,-2\}\bmod p$, $\nu_p=|F_p|$, $\alpha_p=1-\nu_p/p$, and $\delta=\prod_{p\le z}\alpha_p$. Set $A_p(n)=1_{n\bmod p\notin F_p}$, $g_p=A_p/\alpha_p-1$, and $g_d=\prod_{p\mid d}g_p$ for $d\mid P$, including $g_1=1$. Then $W=\prod A_p=\delta\sum_{d\mid P}g_d$. For $X<n\le2X$, $W(n)$ is exactly the twin-prime detector: any composite has a factor at most $z$ and any prime in the interval exceeds $z$. Thus the count $T=\delta(X+L+H)$, with $L=\sum_{1<d\le D,d\mid P}\sum_{X<n\le2X}g_d(n)$ and $H$ the same sum for $d>D$.
+By the Chinese remainder theorem (CRT), $g_d$ for $d>1$ has period $d$ and zero mean. The absolute sum over one period is $\prod_{p\mid d}2\nu_p\le4^{\omega(d)}$. Only a remainder contributes on the interval. Consequently
+\[
+|L|\le\sum_{d\le D}\tau_4(d)\le D(1+\log D)^3,
+\]
+where the last inequality counts $abcd\le D$ and bounds the three harmonic sums. For $D=\lfloor X/(\log X)^5\rfloor$ and sufficiently large $X$, this is $o(X)$.
+\section{The missing anchored bound (C4,C6)}
+Mertens' theorem gives $\delta\sim2e^{-2\gamma} C_2/(\log z)^2$, with $C_2=\prod_{p>2}(1-(p-1)^{-2})$. If for a fixed $\epsilon>0$ and arbitrarily large $X$ one proves $H\ge-(1-\epsilon)X$ at the above cutoff, then $T\gg X/(\log X)^2$ along that subsequence. This condition is stronger than mere infinitude. It is unproved; computing $H$ as a residual from $T$ is not an estimate.
+\section{Translation covariance (C3)}
+Fix a finite cutoff and average uniformly over $a\bmod P$. CRT gives
+\[
+C(h)=\mathbb E_a W(a)W(a+h)=\prod_{p\mid P}(1-|F_p\cup(F_p-h)|/p).
+\]
+For $p>3$ the union size is 2 for $h=0$, 3 for $h=\pm2$, and 4 otherwise modulo $p$. For $p=2,3$ use the literal union. Let $S_N(a)=\sum_{j=1}^N W(a+j)$. Translation invariance gives $\mathbb E S_N=N\delta$. Expanding its square and grouping by lag gives
+\[
+\operatorname{Var}S_N=N(\delta-\delta^2)+2\sum_{h=1}^{N-1}(N-h)(C(h)-\delta^2).
+\]
+Chebyshev bounds the fraction of zero windows by $\min(1,\operatorname{Var}S_N/(N\delta)^2)$. This is a full-period statistic, not a guarantee at the anchor $a=X$; remote survivors need not be prime.
+\section{Orthogonal energy (C7)}
+On the CRT period, distinct $g_d,g_e$ are orthogonal because a prime in their symmetric difference contributes zero mean. Direct summation gives $\|g_d\|_2^2=\prod_{p\mid d}\nu_p/(p-\nu_p)$ and $\sum_{d\mid P}\|g_d\|_2^2=1/\delta$. For odd $p$, the normalized discrete Fourier coefficient at $k\ne0\bmod p$ is $-(1+e^{4\pi ik/p})/(p-2)$, by summing the two excluded residues; the zero coefficient vanishes. The CRT tensor factorization retains phases but does not control their anchored high-modulus sum.
+\section{Reproducibility and limits (C5)}
+Run \texttt{node audit.js}. Exact integer and rational arithmetic compares an Eratosthenes table and a local residue mask at 1,111,000 anchors, and independently enumerates 2,558 CRT overlaps and 25 window moments with zero mismatches. At $X=10^3,10^4,10^5,10^6$ the counts are 26,137,936,6702. The diagnostic $D=\lfloor\sqrt X\rfloor$ differs from the asymptotic choice. The high remainder is derived from the count, not independently predicted. See \texttt{results.json}. These are finite author-side checks, not independent review. No Lean verification; no novelty assessment; no resolution. Next: factorization-band estimates retaining phase and parity, and countermodels to parity-blind claims.
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
