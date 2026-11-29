@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Bounded dyadic block closure and a fractional cut criterion for anchored Collatz descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-28 \quad PP-0008 v0.9}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a uniform bound on the number of directed propagation rounds within sufficiently large dyadic blocks at each fixed meeting budget. All directed block macros admit finite clipped arithmetic-ray representations. A fractional incidence inequality and its max-flow/min-cut reformulation give a sufficient growing-budget residual bound, but the needed cut estimate is not established. An exact finite replay also determines $d(35655)=135$. No universal convergence proof or historical novelty claim is made.
+\end{abstract}
+\section{Affine dichotomy}
+Use the shortcut map $T$ and the anchored set $A_{L,H}$ of v0.7--v0.8. Fix an integer $L\ge1$ and finite verified anchor set $H$ containing 1. A directed edge $n\to k$ means $k<n$ and $d_G(n,k)\le L$. Such an edge admits a meeting $T^a(n)=T^b(k)$, $a+b\le L$.
+
+For a parity prefix of length $a$ with $s$ odd inputs, $T^a(n)=(3^s n+C)/2^a$, with
+\[
+ 0\le C\le C^*_{a,s}:=2^{a-s}(3^s-2^s).
+\]
+Indeed, if the odd positions are $0\le i_1<\cdots<i_s<a$, then $C=\sum_{j=1}^s 3^{s-j}2^{i_j}$, maximized by the last $s$ positions. This also gives zero when $s=0$.
+
+Over all $a,b,s,t$ with $a+b\le L$, $0\le s\le a$, $0\le t\le b$, define $P=2^b3^s$ and $Q=2^a3^t$. Put
+\[
+ \rho_L=\max_{P<Q}P/Q,\qquad q_L=(1+\rho_L)/2<1,
+\]
+and let $N_L$ be the maximum of 1 and all the integers
+\[
+ \left\lceil\frac{2^{b+1}C^*_{a,s}}{Q-P}\right\rceil\ (P<Q),
+ \qquad
+ \left\lceil\frac{2^a C^*_{b,t}}{P-Q}\right\rceil\ (P>Q).
+\]
+These are exact finite formulas over possible count tuples, including tuples that may not realize a particular meeting; the constants need not be optimal.
+\begin{theorem}
+Every directed edge whose origin satisfies $n\ge N_L$ has a meeting of one of two types: strictly contracting, $k\le q_L n$, or synchronized, $a=b$ and $s=t$. In fact every witnessing meeting satisfies the corresponding dichotomy.
+\end{theorem}
+\begin{proof}
+The meeting equation is $Qk=Pn+2^bC-2^aD$, with $D$ the second affine constant. For $P>Q$, $(P-Q)n\ge2^aC^*_{b,t}\ge2^aD$ implies $k\ge n$, impossible. For $P<Q$, $2^bC\le(Q-P)n/2$, hence $k\le (1+P/Q)n/2\le q_Ln$. For $P=Q$, unique factorization gives $a=b,s=t$.
+\end{proof}
+
+\begin{lemma}
+Every nonempty chain of consecutive synchronized directed edges can be replaced by one directed edge of budget at most $L$.
+\end{lemma}
+\begin{proof}
+Set $m=\lfloor L/2\rfloor$. Each synchronized meeting has equal clocks $a=b\le m$. Extend both orbits to clock $m$. For each consecutive pair the endpoints agree, so all chain vertices share the same endpoint at clock $m$ by transitivity. The first and last vertices have strictly decreasing order and meet at total clock $2m\le L$. Equal odd counts are also preserved on the common tail, though equality of endpoints suffices.
+\end{proof}
+
+\section{Exact finite-round block closure}
+Let $R_L$ be the least positive integer such that $2q_L^{R_L}\le1$.
+\begin{theorem}
+For every integer $Y\ge\max(N_L,\max H)$, every certified integer $n\in(Y,2Y]$ admits a strictly decreasing chain of at most $2R_L$ directed edges to a certified integer $k\le Y$, with every vertex before the terminal in $(Y,2Y]$. Consequently, starting with all certified integers $\le Y$, simultaneous directed implication rounds determine the exact certified set in $(Y,2Y]$ in at most $2R_L$ rounds.
+\end{theorem}
+\begin{proof}
+Take any anchored descending chain and stop at its first vertex $\le Y$. Such a vertex exists because the anchors lie below the block. Choose meeting witnesses for its internal edges. Their origins are above $N_L$. If there are $c$ contracting edges entirely inside the block, the endpoint of the last such edge is at most $q_L^c\,2Y$, and is strictly above $Y$. Thus $c<R_L$. Compress each consecutive synchronized run into one edge. There are at most $c+1$ such runs, so the internal chain has length at most $2c+1\le2R_L-1$. Keep the final boundary-crossing edge, giving the asserted total. Every finite round is sound by concatenation of strictly decreasing chains. Conversely the compressed chain proves completeness within the round bound.
+\end{proof}
+The round count is independent of $Y$ at fixed $L$, not uniformly bounded as $L$ grows. The cutoff may be very large. For instance $(L,N_L,2R_L)$ is $(8,260,54)$, $(16,4156,54)$, $(32,1063700,206)$, $(64,69710623036,206)$ and $(128,299404846119439645460,1330)$. No use of the last bound at million-sized blocks is justified.
+
+\section{Composition of arithmetic rays}
+The v0.8 edge specification expresses each directed meeting family as $(n,k)=(n_0,k_0)+u(P,Q)$ for positive integer increments, with integer parameter in a clipped interval. In this section $P,Q$ denote ray increments, not the clock coefficients above.
+\begin{lemma}
+Relational composition of two such rays is empty or one clipped arithmetic ray.
+\end{lemma}
+\begin{proof}
+Write the second ray as $(k',z)=(h_0,z_0)+v(A,B)$. Matching the middle coordinate is $Qu-Av=h_0-k_0$. With $g=\gcd(Q,A)$, no solution exists unless $g\mid(h_0-k_0)$. Otherwise all integer solutions have increments $(A/g,Q/g)$ from one particular solution. The two clipped parameter intervals impose linear inequalities on the common integer parameter, whose intersection is an interval (possibly empty). The outer pair has positive increments $(PA/g,BQ/g)$. Any additional intermediate-vertex block restriction or strict-order restriction is again an affine inequality in that parameter and preserves this representation.
+\end{proof}
+By the block theorem, the macro relation from $n\in(Y,2Y]$ to $k\in[1,Y]$ through internal directed chains of length at most $2R_L$ is a finite union of clipped arithmetic rays, obtained by enumerating and composing bounded-length edge sequences and retaining all block/order inequalities. It has exactly the needed existential coverage: $n$ is certified iff at least one of its macro terminals is certified. This is a finite symbolic specification, not a claim of efficient enumeration; the number of sequences can be enormous. A macro consists of several legal budget-$L$ steps and need not itself be a single meeting of budget $L$.
+
+\section{Fractional block cut criterion}
+Write $U_{L,H}(X)=|[1,X]\setminus A_{L,H}|$ and $r_L(k)=\mathbf1_{k\notin A_{L,H}}$. For each block origin $n$ assign nonnegative weights $w(n,k)$ supported on legal macro terminals $k\le Y$, with $\sum_k w(n,k)\le1$. Define
+\[
+ e(n)=1-\sum_{k\le Y}w(n,k),\quad
+ E_Y=\sum_{Y<n\le2Y}e(n),\quad
+ c_Y(k)=\sum_{Y<n\le2Y}w(n,k).
+\]
+Because an unresolved origin forces every macro terminal to be unresolved, pointwise $r_L(n)\le e(n)+\sum_k w(n,k)r_L(k)$. Summing proves the deterministic mass inequality
+\[
+ U_{L,H}(2Y)-U_{L,H}(Y)
+ \le E_Y+\sum_{k\le Y}c_Y(k)r_L(k).
+\]
+No independence or residue equidistribution assumption enters.
+
+\begin{theorem}
+Fix $0<p<1$, and nondecreasing integer budgets $L_j\ge1$ at dyadic scales $X_j=2^j$. Suppose for all sufficiently large $j$ there is a legal directed macro incidence assignment from $(Y,2Y]$ to $[1,Y]$ at budget $L_j$, where $Y=2^{j-1}$, such that
+\[
+ E_Y=o(Y^p),\qquad
+ c_Y(k)\le\theta<2^p-1
+ \quad(k\notin A_{L_{j-1},H}),
+\]
+with fixed nonnegative $\theta$. Then $U_{L_j,H}(2^j)=o(2^{jp})$.
+\end{theorem}
+\begin{proof}
+The earlier certified prefix at budget $L_{j-1}$ remains certified at $L_j$. Thus with $V_j=U_{L_j,H}(2^j)$ the mass inequality gives $V_j\le(1+\theta)V_{j-1}+E_Y$. Dividing by $2^{jp}$ gives a scalar recurrence with constant multiplier $(1+\theta)/2^p<1$ and forcing term tending to zero. Iteration or the geometric series gives the stated little-o bound.
+\end{proof}
+The criterion requires genuine control of the macro incidence, not just the finite-round closure theorem. The latter supplies the explicit representation whenever $Y\ge\max(N_{L_j},\max H)$; otherwise legal macros must be supplied by other means. With $p=17/20$ the v0.6 counting theorem would then prove Collatz. We have not established such a sequence of assignments or budgets.
+
+\paragraph{A scalar congestion obstruction.}
+If instead one imposes $c_Y(k)\le\theta$ on \emph{all} earlier $k$, even the certified ones, then summing all weights gives $Y-E_Y=\sum_{k\le Y}c_Y(k)\le\theta Y$. Thus any $\theta<1$ forces $E_Y\ge(1-\theta)Y$, precluding the desired little-o defect. The stronger exponent cannot be obtained from a uniform scalar maximum load over all sources. The exemption for certified sources, or an alternative nonuniform mass argument, is essential.
+
+\paragraph{Exact finite cut reformulation.}
+Let $G=A_{L_{j-1},H}\cap[1,Y]$ (or any verified subset thereof). Origins with a macro terminal in $G$ can assign unit weight to that terminal at no constrained load. Let $V$ be the remaining origins and $S=[1,Y]\setminus G$. For $W\subseteq V$, let $N(W)\subseteq S$ be the union of its macro terminals. For any rational $\theta\ge0$ the minimum possible total defect with load cap $\theta$ on $S$ is
+\[
+ \boxed{E_{\min}=\max_{W\subseteq V}(|W|-\theta|N(W)|).}
+\]
+To see this, use a network with capacity 1 from a super-source to each vertex of $V$, capacity $>|V|$ on every macro incidence edge, and capacity $\theta$ from each vertex of $S$ to the sink. The minimum cut never needs to cut an incidence edge (cutting all source edges costs $|V|$); for origins $W$ on the source side it must include all of $N(W)$ on that side, so the minimum cut is $\min_W(|V|-|W|+\theta|N(W)|)$. Max-flow/min-cut yields the formula, including isolated origins and the empty set. Rational capacities can be scaled to integers. This is the exact next analytic gate: prove a uniform deficiency estimate $E_{\min}=o(Y^{17/20})$ at suitable nondecreasing budgets for some fixed $\theta<2^{17/20}-1$. The finite cut formula alone supplies no such estimate.
+
+\section{Exact finite replay and descent frontier}
+The Python audit uses explicit graph BFS and a separate least-clock forward endpoint census. It compares block closure to the endpoint census on nine blocks, with 9768 internal directed edge occurrences and 25745 meeting classifications (1883 synchronized, 23862 strictly contracting). All computed round counts are at most three for these particular tests; this is not a uniform three-round theorem. It checks 6561 pairs of generic arithmetic rays by direct bounded enumeration (5670 nonempty compositions through the chosen origin bound); this tests the unbounded composition formula with a final origin clip, not all possible intermediate clips. The proofs above handle those clips symbolically. Exact parameter calculations at 14 budgets and finite frontier computations use integers and rational arithmetic.
+
+For $H=[1,32]$, all anchors verified by forward iteration, the endpoint census through 35655 has precisely one unverified integer, 35655, at each budget from 128 through 134; at 135 it has none. The v0.8 first-failure identity gives $d(35655)>134$, and the earlier v0.3 explicit witness gives $d(35655)\le135$. Hence $d(35655)=135$. This is a finite author-side computation, not a universal distance bound.
+Run \texttt{python3 audit.py} without optimization and compare JSON to \texttt{results.json}. Local replay took 20.27 seconds and 109108 KiB peak RSS; machine-specific measurements are not part of the theorem.
+
+\section{Scope}
+The block closure and sufficient cut criterion are unconditional prose theorems, and the frontier is finite exact evidence. The uniform cut deficiency estimate and universal Collatz remain unresolved. No independent mathematical review, historical novelty assessment, Lean build, external theorem rebuild, or LaTeX compilation is claimed. The arithmetic representation and the cut criterion are extensions of the preceding PP-0008 supplements.
+\end{document}

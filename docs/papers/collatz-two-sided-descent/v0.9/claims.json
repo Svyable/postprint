@@ -1,0 +1,36 @@
+{
+  "id": "PP-0008",
+  "version": "v0.9",
+  "date": "2026-11-28",
+  "status": "working note; author-checked prose and exact finite evidence; independent review pending",
+  "claims": [
+    {
+      "claim": "Explicit affine contraction or synchronization dichotomy above N_L",
+      "status": "prose proof; 25745 meeting classifications"
+    },
+    {
+      "claim": "Uniform block closure within 2R_L rounds for Y at least N_L and max H",
+      "status": "prose proof; nine finite block checks, 9768 internal directed edges"
+    },
+    {
+      "claim": "Composition of clipped arithmetic rays remains a clipped ray or empty",
+      "status": "prose proof; 6561 generic unbounded composition pairs tested with final origin clipping"
+    },
+    {
+      "claim": "Fractional macro load criterion implies little-o residual at growing budgets; exact cut deficiency formula",
+      "status": "prose proof; hypothesis not established for Collatz"
+    },
+    {
+      "claim": "Uniform all-source load cap below one forces linear defect",
+      "status": "prose proof"
+    },
+    {
+      "claim": "d(35655)=135",
+      "status": "exact finite census and previous explicit upper witness"
+    },
+    {
+      "claim": "Uniform cut deficiency bound and Collatz",
+      "status": "open"
+    }
+  ]
+}

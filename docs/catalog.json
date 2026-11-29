@@ -159,12 +159,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems and exact finite replay; no independent review or Lean verification; Collatz open",
-      "version": "v0.8",
+      "version": "v0.9",
       "date": "2026-11-28",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census.",
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census. v0.9 proves finite-round dyadic block closure, ray composition, a fractional cut criterion, and exact d(35655)=135.",
       "url": "papers/collatz-two-sided-descent/",
       "latex": "papers/collatz-two-sided-descent/paper.tex",
       "bibtex": "papers/collatz-two-sided-descent/citation.bib",
@@ -179,23 +179,19 @@
         "unresolved": 46
       },
       "supplement": {
-        "url": "papers/collatz-two-sided-descent/v0.8/",
-        "latex": "papers/collatz-two-sided-descent/v0.8/paper.tex",
-        "bibtex": "papers/collatz-two-sided-descent/v0.8/citation.bib",
-        "claims": "papers/collatz-two-sided-descent/v0.8/claims.json",
-        "code": "papers/collatz-two-sided-descent/v0.8/audit.py",
-        "results": "papers/collatz-two-sided-descent/v0.8/results.json",
+        "url": "papers/collatz-two-sided-descent/v0.9/",
+        "latex": "papers/collatz-two-sided-descent/v0.9/paper.tex",
+        "bibtex": "papers/collatz-two-sided-descent/v0.9/citation.bib",
+        "claims": "papers/collatz-two-sided-descent/v0.9/claims.json",
+        "code": "papers/collatz-two-sided-descent/v0.9/audit.py",
+        "results": "papers/collatz-two-sided-descent/v0.9/results.json",
         "verification": {
-          "starts": 1000000,
-          "budget": 128,
-          "unverified": 62,
-          "first_unverified": 35655,
-          "bfs_checks": 5400,
-          "index_projection_checks": 4192,
-          "monotonicity_checks": 1100000,
-          "pair_edges_checked": 11507,
-          "pair_rays_checked": 17295,
-          "unit_budget_checks": 40000
+          "block_checks": 9,
+          "internal_edges": 9768,
+          "meeting_classifications": 25745,
+          "ray_composition_checks": 6561,
+          "parameter_budgets": 14,
+          "d35655": 135
         }
       },
       "supplements": [
@@ -296,6 +292,26 @@
             "greedy_unresolved": 4868,
             "optimal_unresolved": 1543,
             "budget": 16
+          }
+        },
+        {
+          "url": "papers/collatz-two-sided-descent/v0.8/",
+          "latex": "papers/collatz-two-sided-descent/v0.8/paper.tex",
+          "bibtex": "papers/collatz-two-sided-descent/v0.8/citation.bib",
+          "claims": "papers/collatz-two-sided-descent/v0.8/claims.json",
+          "code": "papers/collatz-two-sided-descent/v0.8/audit.py",
+          "results": "papers/collatz-two-sided-descent/v0.8/results.json",
+          "verification": {
+            "starts": 1000000,
+            "budget": 128,
+            "unverified": 62,
+            "first_unverified": 35655,
+            "bfs_checks": 5400,
+            "index_projection_checks": 4192,
+            "monotonicity_checks": 1100000,
+            "pair_edges_checked": 11507,
+            "pair_rays_checked": 17295,
+            "unit_budget_checks": 40000
           }
         }
       ]
