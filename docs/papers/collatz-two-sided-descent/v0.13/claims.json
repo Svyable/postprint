@@ -1,0 +1,36 @@
+{
+  "id": "PP-0008",
+  "version": "v0.13",
+  "date": "2026-11-29",
+  "status": "working note; exact strict-margin replay and author-checked restricted proofs; independent review pending",
+  "claims": [
+    {
+      "claim": "Uniform relative surplus at least 3/10^6 in the v0.12 growth certificate",
+      "status": "exact replay of 1062882 inequalities"
+    },
+    {
+      "claim": "Exponential unstopped inverse mass bound and logarithmic-depth stopping frontier",
+      "status": "prose proof; 24 stopped-tree tests and 8520 inverse edge checks"
+    },
+    {
+      "claim": "Uniform logarithmic-depth predecessor and graph-ball growth at p=863/1000, and slight automatic improvement p+log(lambda)/log(A)",
+      "status": "prose proof from strict certificate"
+    },
+    {
+      "claim": "Anchor-free finite-scale alternative and power-scale contraction from exceptional exponent q<p(1-beta)",
+      "status": "proved implication; statistical hypothesis and finite prefix convergence not established"
+    },
+    {
+      "claim": "Critical little-o exceptional estimate suffices for half-scale contraction and one extra logarithmic power",
+      "status": "proved implication; hypothesis open"
+    },
+    {
+      "claim": "Elementary shortcut parity estimate at small-target threshold does not reach required exponent",
+      "status": "prose proof; limitation of estimate, not true exception lower bound"
+    },
+    {
+      "claim": "Unconditional convergence and requisite power-saving statistical bound",
+      "status": "open"
+    }
+  ]
+}

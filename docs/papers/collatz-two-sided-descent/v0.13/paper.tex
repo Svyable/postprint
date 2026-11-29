@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic-depth inverse growth and anchor-free quantitative descent}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-29 \quad PP-0008 v0.13}
+\begin{document}
+\maketitle
+\begin{abstract}
+The strict relative margin in the exact inverse-growth certificate of v0.12 gives an exponential bound on unstopped inverse-tree probability mass. We deduce a uniform supply of at least $c(X/t)^{863/1000}$ odd predecessors of each odd unit target $t$ below $X$, with accelerated depth $O(\log X)$ and all intermediate odd values at most $X$. In fact the strict surplus gives a slightly larger counting exponent without changing the weights. This yields an anchor-free finite-scale amplification principle: a sufficiently small exceptional set for meetings with polynomially smaller integers implies uniform power-contraction in graph distance and hence a quantitative reduction to a finite prefix. Universal convergence follows only if that prefix is verified. The requisite statistical estimate is not established; the elementary parity-word bound remains insufficient.
+\end{abstract}
+
+\section{Exact strict relative margin}
+Use the accelerated odd map $S(x)=(3x+1)/2^{v_2(3x+1)}$, and the v0.12 certificate parameters
+\[
+ p=863/1000,\quad M=3^{12},\quad J=36,\quad D=10^9,\quad A=2^{36}/3.
+\]
+Let $c_j=\lfloor D(3/2^j)^p\rfloor$, and let $w$ be the exact integer weight array generated in v0.12. Its extremes are $w_{\min}=956997$ and $w_{\max}=273481875$. A new direct integer verifier, using the pinned v0.12 generator and v0.6 initial weights, reproduces the weight SHA-256 and verifies, for each of the 1,062,882 unit rows $x\bmod3M$,
+\[
+ \sum_{\substack{1\le j\le J\\2^jx\equiv1\bmod3\\2^jx\not\equiv1\bmod9}}
+ c_j w((2^jx-1)/3\bmod M)
+ \ \ge\ (1+\varepsilon)D w(x\bmod M),
+ \qquad \varepsilon=3/10^6 .
+\]
+The comparison is integral after multiplication by $10^6$. The minimum absolute margin is $3729806579$ and the exact minimum relative margin is $15774478833/4592552000000000$, exceeding $\varepsilon$. The same verifier checks $w_{\max}/((1-p)w_{\min})<2100$. These are finite exact computations, not independently reviewed.
+
+\section{Bounded-depth stopped inverse trees}
+Write $\lambda=1+\varepsilon$ and $h(x)=w(x\bmod M)/x^p$ on positive odd units. The retained inverse children are $y=(2^jx-1)/3$ for the legal exponents in the sum above. They are odd units with $S(y)=x$ and $y<Ax$. The branch inequality gives $\sum_y h(y)\ge\lambda h(x)$.
+
+Let $r$ be a nonperiodic positive odd unit and $R\ge r$ a real cutoff. Start at $r$ with probability one, and stop each reverse branch at its first vertex above $R$. This tree is finite because all interior vertices are distinct positive integers at most $R$, by determinism and nonperiodicity of $r$. Give an interior node $x$ transition probability
+\[
+ P(x,y)=\frac{c_j w(y\bmod M)}{\sum_{z=(2^ix-1)/3}c_iw(z\bmod M)}
+\]
+to a retained child $y=(2^jx-1)/3$; the denominator sums only legal retained children. It is positive. This choice makes all finite probability calculations rational and exact. The coefficient upper bound and $y<(2^j/3)x$ show
+\[
+ P(x,y)\le\lambda^{-1}\frac{(3/2^j)^p w(y\bmod M)}{w(x\bmod M)}
+ \le\lambda^{-1}\frac{h(y)}{h(x)}.
+\]
+Thus the probability of any tree vertex at depth $d$ is at most $\lambda^{-d}h(y)/h(r)$.
+
+\begin{theorem}
+The total probability of branches not yet stopped at depth $d$ is at most $2100R\lambda^{-d}$. In particular, at least half of the mass has stopped by depth
+\[
+ D_R=333334\lceil\log_2(4200R)\rceil.
+\]
+There are at least
+\[
+ \frac{w_{\min}}{2w_{\max}}(R/r)^{p+\eta},
+ \qquad \eta=\frac{\log\lambda}{\log A}>0,
+\]
+distinct leaves reached by depth $D_R$. All such leaves are at most $AR$, and every intervening odd vertex is at most $R$.
+\end{theorem}
+\begin{proof}
+All unstopped vertices at depth $d$ are distinct and at most $R$. Their total probability is at most
+\[
+ \lambda^{-d}\frac{w_{\max}}{w_{\min}}r^p
+       \sum_{1\le m\le R}m^{-p}
+ \le \lambda^{-d}\frac{w_{\max}}{(1-p)w_{\min}}R
+ <2100R\lambda^{-d}.
+\]
+Here $\sum_{m\le R}m^{-p}\le R^{1-p}/(1-p)$ follows by comparison with the integral, and $r\le R$. By Bernoulli's inequality $\lambda^{333334}\ge1+333334\varepsilon>2$, so the displayed integer depth makes the upper bound at most $1/2$. A stopped leaf $y>R$ must have depth $d>\log_A(R/r)$, because each inverse edge grows by a factor strictly less than $A$. Its probability is therefore at most
+\[
+ \lambda^{-d}\frac{h(y)}{h(r)}
+ \le \frac{w_{\max}}{w_{\min}}(r/R)^{p+\eta}.
+\]
+At least half the mass is distributed among these distinct shallow leaves, giving the claimed lower count. The terminal size and path bounds follow from the first-exit definition.
+\end{proof}
+In particular the strict margin automatically improves the growth exponent, albeit only slightly. For example $\eta>10^{-7}$: $\log\lambda\ge3/1000003$, whereas $10^{-7}\log A<36\cdot(7/10)\cdot10^{-7}<3/1000003$, using $\log2<7/10$ (the first four terms of the exponential series already give $e^{7/10}>2$). We retain $p=863/1000$ for the subsequent criteria. The depth constant is explicit but enormous; the result is asymptotic, not a practical stopping-time bound for arbitrary starts.
+
+\section{Uniform short predecessors and graph balls}
+\begin{theorem}
+There are absolute constants $c,K,C>0$ such that for every positive odd unit target $t$ and $X\ge Kt$, there are at least $c(X/t)^p$ distinct odd unit integers $u\le X$ with $S^d(u)=t$ for some $d\le C(1+\log X)$, and all intervening odd values are at most $X$.
+\end{theorem}
+\begin{proof}
+Among $1\le j\le6$, at least two choices of $j$ give an odd unit predecessor of $t$, by the order of 2 modulo 9. Pick one such $j$ and also $j+6$. The resulting predecessors are distinct and at most $B t$, where $B=2^{12}/3$. At most one can be periodic, because a periodic vertex of a deterministic map has at most one periodic predecessor and a nonperiodic vertex has none. Take the nonperiodic one as $r$. Set $R=X/A$. For $X\ge ABt$, $r\le R$. Apply the stopped-tree theorem and append the single edge from $r$ to $t$. The count is at least $(w_{\min}/(2w_{\max}))(X/(ABt))^p$ and the depth at most $D_R+1$. All intervening odd vertices are bounded by $X$. The stronger exponent $p+\eta$ also follows, with adjusted constants.
+\end{proof}
+For any positive odd $n$ (including multiples of 3), apply this result to $t=S(n)\le2n$, which is an odd unit. Thus for $X\ge2Kn$, the graph ball of radius $C'(1+\log X)$ around $n$ contains at least $c'(X/n)^p$ odd integers in $[1,X]$, with paths entirely in $[1,X]$. This is a lower bound on graph-ball volume, not a claim that every vertex in that ball reaches 1.
+
+\section{Anchor-free finite-scale amplification}
+Let $d_S$ denote undirected distance in the accelerated odd graph, infinity between components. For $0<\beta<1$ define the finite nonempty target set
+\[
+ K_X=\{k\text{ positive odd}: k\le X^\beta\},
+ \qquad
+ E_\beta(X,H)=|\{u\le X:u\text{ odd},\ d_S(u,K_X)>H\}|.
+\]
+No target in $K_X$ is assumed to converge. For any odd $n$ with $X\ge2Kn$, the graph-ball theorem and the triangle inequality imply the unconditional alternative
+\[
+ d_S(n,K_X)\le H+C'(1+\log X)
+ \quad\hbox{or}\quad
+ E_\beta(X,H)\ge c'(X/n)^p.
+\]
+Indeed if the first inequality fails, every supplied nearby vertex has distance greater than $H$ from $K_X$, including the disconnected case. This is valid at each finite scale.
+
+\begin{theorem}
+Suppose some fixed $0<\beta<1$, $0\le q<p(1-\beta)$, and nonnegative horizon $H(X)=O((1+\log X)^r)$ with $r\ge1$ satisfy
+\[
+ E_\beta(X,H(X))=O(X^q)
+\]
+at all sufficiently large dyadic $X$. Then for some $\delta<1$ and all sufficiently large odd $n$ there is an odd terminal $k\le n^\delta$ with $d_S(n,k)=O((1+\log n)^r)$. Consequently there is a finite prefix $K$ such that every odd integer has distance $O((1+\log n)^r)$ to an odd integer at most $K$. If the prefix through $K$ is verified convergent, universal ordinary and accelerated stopping times are $O((1+\log n)^r)$.
+\end{theorem}
+\begin{proof}
+Choose $p/(p-q)<\alpha<1/\beta$ and $\alpha\beta<\delta<1$. Let $X$ be the least dyadic integer at least $n^\alpha$. Eventually $X\ge2Kn$ in the graph-ball theorem, and $X^\beta\le2^\beta n^{\alpha\beta}\le n^\delta$. The exceptional-set alternative cannot hold for large $n$, because the ratio of its lower bound to the assumed upper bound grows at least as a positive constant times $n^{\alpha(p-q)-p}$, with positive exponent. Thus $d_S(n,K_X)\le H(X)+C'(1+\log X)=O((1+\log n)^r)$. Choose a minimizing terminal. Iterating the power-contraction in endpoint size yields a finite prefix; the sum of the path lengths is a convergent geometric bound in powers of $\delta$, since $\log n_{i+1}\le\delta\log n_i$ until entry to the prefix. The cutoff can be computed given explicit constants and the starting scale in the assumed estimate. Without those, no explicit numerical prefix is asserted.
+
+If all odd integers in the prefix converge, add the finite maximum of their distances to 1. In the deterministic graph with $S(1)=1$, graph distance to 1 equals forward accelerated hitting time, as in v0.11. The telescoping valuation identity in v0.12 bounds ordinary stopping time by $\log_2 n+3\tau(n)$, with initial halving included. This proves the final conditional conclusion.
+\end{proof}
+At the endpoint exponent $q=p(1-\beta)$, the stronger hypothesis $E_\beta=o(X^q)$ suffices for half-scale rather than power-scale contraction. To see this, take $X$ as the greatest dyadic integer at most $(n/2)^{1/\beta}$. Then $X^\beta\le n/2$ and $(X/n)^p\gg X^{p(1-\beta)}$. The same finite-scale alternative gives a half-scale terminal at logarithmic-power distance. Iterating at most $O(\log n)$ times yields $O((1+\log n)^{r+1})$ distance to a finite prefix. Again the prefix must be verified before claiming convergence.
+
+These statistical hypotheses do not require knowing whether the smaller terminals eventually reach 1. This is the advantage over the time-qualified cut of v0.12; however, the power saving required here is stronger as $\beta$ increases. The hypothesis alone does not exclude a distinct component with a small representative. None of the requisite exceptional-set estimates or resulting universal stopping-time conclusions is established here.
+
+\section{Elementary parity bound: a negative control}
+For dyadic $X=2^j$, the first $j$ shortcut parity bits partition $[1,X]$ into distinct words. If the word has $s$ odd inputs, the earlier affine bound gives $T^j(u)\le3^s+(3/2)^s-1<2\cdot3^s$ for $u\le X$. If $2\cdot3^s\le X^\beta$, its odd part is reached within $j$ accelerated steps and belongs to $K_X$. Therefore, with $\gamma=\log_3 2$, for $\beta>1/(2\gamma)$,
+\[
+ E_\beta(X,j)=O(X^{h_2(\beta\gamma)}),
+ \qquad h_2(z)=-z\log_2 z-(1-z)\log_2(1-z),
+\]
+by the same binomial-tail estimate as v0.12 (a fixed shift in the count threshold affects only the constant). For smaller $\beta$ this argument gives only the trivial linear upper bound. The entropy exponent in its nontrivial range exceeds $p$: $\beta\gamma\le\gamma<2/3$ and $h_2$ decreases above $1/2$, so $h_2(\beta\gamma)>h_2(2/3)=\log_2 3-2/3>11/12>p$, using $3^{12}>2^{19}$. It therefore falls far short of $q<p(1-\beta)$. This proves a limitation of the elementary sufficient parity test, not a lower bound on the true exceptional count. A new estimate, rather than extrapolation from finite coverage, is required.
+
+\section{Finite replay and scope}
+The audit regenerates the pinned v0.12 weights and verifies the strict margin on all 1,062,882 unit rows. It constructs 24 complete finite stopped trees from eight explicitly convergent nonperiodic roots and cutoffs 64, 256, 1024. Across 8520 inverse edges it checks uniqueness, legality, size and exact rational conservation of probability, and the half-mass leaf count inequality at exponent $p$. These tests are on small stopping cutoffs; they do not establish the asymptotic claim without the proof. A forward-meeting index checks 8192 capped graph-distance Lipschitz comparisons at four small target prefixes and budget 16. All assertions passed. The audit is an author-side implementation, not independent mathematical review.
+Run \texttt{python3 audit.py} with NumPy and the unchanged v0.12 and v0.6 scripts in their repository locations and compare to \texttt{results.json}. No novelty assessment, Lean formalization, LaTeX build, external stronger theorem rebuild, or proof of Collatz is claimed.
+\end{document}

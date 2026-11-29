@@ -159,12 +159,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems and exact finite replay; no independent review or Lean verification; Collatz open",
-      "version": "v0.12",
+      "version": "v0.13",
       "date": "2026-11-29",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census. v0.9 proves finite-round dyadic block closure, ray composition, a fractional cut criterion, and exact d(35655)=135. v0.10 controls the growing-budget cutoff via classical logarithmic-form estimates, compresses count tuples, and reduces cut deficiency to the accelerated odd graph. v0.11 localizes the 17/20 predecessor count to every fixed binary–ternary residue class and gives a sufficient quantitative hitting-time criterion. v0.12 improves the internally replayed inverse-growth exponent to 863/1000 and proves time-tail amplification, a quantitative cut criterion and accelerated CRT and entropy controls.",
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census. v0.9 proves finite-round dyadic block closure, ray composition, a fractional cut criterion, and exact d(35655)=135. v0.10 controls the growing-budget cutoff via classical logarithmic-form estimates, compresses count tuples, and reduces cut deficiency to the accelerated odd graph. v0.11 localizes the 17/20 predecessor count to every fixed binary–ternary residue class and gives a sufficient quantitative hitting-time criterion. v0.12 improves the internally replayed inverse-growth exponent to 863/1000 and proves time-tail amplification, a quantitative cut criterion and accelerated CRT and entropy controls. v0.13 derives logarithmic-depth inverse growth from a strict relative margin and an anchor-free small-target amplification criterion.",
       "url": "papers/collatz-two-sided-descent/",
       "latex": "papers/collatz-two-sided-descent/paper.tex",
       "bibtex": "papers/collatz-two-sided-descent/citation.bib",
@@ -179,23 +179,19 @@
         "unresolved": 46
       },
       "supplement": {
-        "url": "papers/collatz-two-sided-descent/v0.12/",
-        "latex": "papers/collatz-two-sided-descent/v0.12/paper.tex",
-        "bibtex": "papers/collatz-two-sided-descent/v0.12/citation.bib",
-        "claims": "papers/collatz-two-sided-descent/v0.12/claims.json",
-        "code": "papers/collatz-two-sided-descent/v0.12/audit.py",
-        "results": "papers/collatz-two-sided-descent/v0.12/results.json",
-        "certificate": "papers/collatz-two-sided-descent/v0.12/certificate.py",
+        "url": "papers/collatz-two-sided-descent/v0.13/",
+        "latex": "papers/collatz-two-sided-descent/v0.13/paper.tex",
+        "bibtex": "papers/collatz-two-sided-descent/v0.13/citation.bib",
+        "claims": "papers/collatz-two-sided-descent/v0.13/claims.json",
+        "code": "papers/collatz-two-sided-descent/v0.13/audit.py",
+        "results": "papers/collatz-two-sided-descent/v0.13/results.json",
         "verification": {
           "growth_exponent": "863/1000",
-          "growth_rows": 1062882,
-          "growth_failed": 0,
-          "timed_cuts": 12,
-          "meeting_edge_checks": 18298,
-          "pairwise_origin_checks": 127,
-          "cut_subset_checks": 277,
-          "halfscale_starts": 65528,
-          "crt_smaller_partner_checks": 197370
+          "strict_rows": 1062882,
+          "relative_surplus": "3/1000000",
+          "tree_checks": 24,
+          "tree_edges": 8520,
+          "small_set_distance_checks": 8192
         }
       },
       "supplements": [
@@ -362,6 +358,26 @@
             "route_cases": 3627,
             "injective_class_checks": 403,
             "target_routes": 67
+          }
+        },
+        {
+          "url": "papers/collatz-two-sided-descent/v0.12/",
+          "latex": "papers/collatz-two-sided-descent/v0.12/paper.tex",
+          "bibtex": "papers/collatz-two-sided-descent/v0.12/citation.bib",
+          "claims": "papers/collatz-two-sided-descent/v0.12/claims.json",
+          "code": "papers/collatz-two-sided-descent/v0.12/audit.py",
+          "results": "papers/collatz-two-sided-descent/v0.12/results.json",
+          "certificate": "papers/collatz-two-sided-descent/v0.12/certificate.py",
+          "verification": {
+            "growth_exponent": "863/1000",
+            "growth_rows": 1062882,
+            "growth_failed": 0,
+            "timed_cuts": 12,
+            "meeting_edge_checks": 18298,
+            "pairwise_origin_checks": 127,
+            "cut_subset_checks": 277,
+            "halfscale_starts": 65528,
+            "crt_smaller_partner_checks": 197370
           }
         }
       ]
