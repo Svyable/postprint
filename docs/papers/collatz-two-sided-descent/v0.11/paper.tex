@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Uniform smooth-modulus predecessor growth and a quantitative Collatz target}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-29 \quad PP-0008 v0.11}
+\begin{document}
+\maketitle
+\begin{abstract}
+We localize the replayable $17/20$ inverse growth certificate of v0.6 to every fixed residue class modulo $2^a3^b$, uniformly in a positive target prime to three after scaling by that target. Every nonempty Collatz component thus has power-law lower growth in every such class. This is a structural theorem, not a statement implying universal convergence. We also give a sufficient logarithmic-budget half-scale meeting condition for a quantitative strengthening of Collatz.
+\end{abstract}
+\section{Uniform supply of odd unit ancestors}
+Write $T$ for the shortcut map and $S$ for the odd accelerated map. Let $p=17/20$, and let $w_{\min},w_{\max}>0$ be the extreme weights of the v0.6 certificate, with cutoff 36 and scaling constant $A=2^{36}/3$. All claims about growth below use this previously replayed exact certificate.
+
+\begin{theorem}
+There are absolute constants $c,K>0$ such that for every positive integer $t$ with $3\nmid t$ and every $Z\ge Kt$, at least $c(Z/t)^p$ distinct positive odd units $u$ in $(Z/A,Z]$ have a forward $T$-orbit containing $t$.
+\end{theorem}
+\begin{proof}
+Among the six exponents $1,\ldots,6$, the congruence $2^jt=1\bmod3$ holds for three, and precisely one of those has $2^jt=1\bmod9$, since 2 has order six modulo 9. Choose another exponent. Then $x=(2^jt-1)/3$ is a positive odd unit with $T^j(x)=t$ and $x\le (2^6/3)t$. From $x$, choose any legal odd unit inverse exponent in $[1,6]$ and its translate by 6. The corresponding two distinct odd unit predecessors cannot both be periodic under $S$: in a deterministic functional graph a periodic vertex has only one periodic predecessor, and a nonperiodic vertex has none. Choose a nonperiodic predecessor $r$. Then $r\le (2^{18}/9)t$, and its orbit contains $t$ under $T$.
+
+Use the v0.6 stopped inverse tree rooted at $r$, retaining unit odd children with exponents at most 36. It has no repeated vertices because $r$ is nonperiodic. The mass $w(u)/u^p$ is sub-conserved outward by the exact certificate. Stop at first exit from $[1,Z/A]$. When $Z/A\ge r$, the finite leaves in $(Z/A,Z]$ have total mass at least $w_{\min}/r^p$, and each has mass at most $w_{\max}/(Z/A)^p$. Hence their count is at least
+\[
+ (w_{\min}/w_{\max})(Z/(Ar))^p
+ \ge (w_{\min}/w_{\max})(9Z/(2^{18}At))^p.
+\]
+All leaves reach $t$. Choose $K=A2^{18}/9$ and the corresponding constant $c$.
+\end{proof}
+
+\section{Injective routing into a smooth-modulus class}
+\begin{lemma}
+Fix $a,b\ge0$, a residue $r\bmod2^a$ and $v\bmod3^b$. For every sufficiently large positive odd unit $u$ there exists a positive integer $n$ satisfying both prescribed congruences and
+\[
+ T^a(n)=x,\qquad S(x)=u,\qquad n\le K_{a,b}u,
+\]
+where $x$ is positive odd and $K_{a,b}$ is independent of $u,r,v$. The construction can be chosen injective in $u$ for a fixed class.
+\end{lemma}
+\begin{proof}
+Use the positive representative $1\le r\le2^a$. Its length-$a$ shortcut parity word has odd count $s$ and nonnegative affine constant $C$, so for every positive $n\equiv r\bmod2^a$,
+\[
+ T^a(n)=(3^sn+C)/2^a.
+\]
+This follows by the elementary parity-prefix induction of v0.8. Prescribe
+\[
+ x\equiv 2^{-a}(3^sv+C)\pmod{3^{b+s}},
+\]
+writing the residue on the right as $z$ (the modulus-one condition is vacuous). Set $m=3^{b+s+1}$. The integer 2 generates the units modulo $m$: the order modulo 3 is two and $v_3(4^{3^h}-1)=h+1$ by binomial induction. Both $u$ and $3z+1$ are units, so choose $1\le j\le2\cdot3^{b+s}$ with
+\[
+ 2^j u\equiv3z+1\pmod m.
+\]
+This classical routing congruence is also discussed in \cite{routing}; no novelty is claimed for it. Define $x=(2^j u-1)/3$ and $n=(2^a x-C)/3^s$. For all sufficiently large $u$ these are positive, uniformly in the finitely many residue classes for fixed $a,b$. The congruence makes $x$ an odd integer with the desired residue and $S(x)=u$. It gives integrality of $n$ and $n\equiv v\bmod3^b$. Since $3^sr+C=2^aT^a(r)$ and $3^s$ is invertible modulo $2^a$, it also gives $n\equiv r\bmod2^a$. The parity prefix therefore proves $T^a(n)=x$. Finally $n\le2^{a+2\cdot3^{b+a}}u/3$, a uniform size bound. For fixed class, $n$ determines $x=T^a(n)$ and then $u=S(x)$; hence the map is injective. For the finitely many small $u$ one can increase $j$ by multiples of its period until $n>0$, as in the audit; no such shift is needed asymptotically.
+\end{proof}
+
+\begin{theorem}
+For fixed $a,b\ge0$ there exist $c_{a,b},K'_{a,b}>0$ such that for every positive $t$ prime to three, every residue class $h\bmod 2^a3^b$ and every $X\ge K'_{a,b}t$,
+\[
+ \#\{n\le X:n\equiv h\bmod 2^a3^b,\ T^i(n)=t
+                  \text{ for some }i\ge0\}
+ \ge c_{a,b}(X/t)^p.
+\]
+\end{theorem}
+\begin{proof}
+Use the Chinese remainder decomposition of $h$ and the routing lemma. Supply odd unit ancestors of $t$ with $Z=X/K_{a,b}$, increasing $K_{a,b}$ to at least one. Take $K'_{a,b}$ large enough that $Z\ge Kt$ and $Z/A$ exceeds the common positivity threshold of the routing lemma. This is possible uniformly since $t\ge1$. Each supplied ancestor yields a distinct $n\le X$ in the prescribed class, reaching $t$. The previous count gives the result with $c_{a,b}=c K_{a,b}^{-p}$.
+\end{proof}
+Any Collatz component contains an odd unit: first halve to odd, then apply $S$, whose output is prime to three. Choose such a target $t$ in that component. Consequently every component has $\Omega_{C,a,b}(X^p)$ members in every fixed residue class modulo $2^a3^b$. The constants can be taken uniform over the finitely many classes for each fixed modulus. This is prefix growth, not growth in every dyadic interval in each residue class, nor a claim for arbitrary moduli or moduli growing with $X$.
+
+The restriction $3\nmid t$ is essential for the target formulation: if $3\mid t$, every shortcut predecessor must be even, and all predecessors are precisely $2^jt$ for $j\ge0$. Their count is only logarithmic.
+
+\section{Localized equivalences and a stronger convergence target}
+For $B$ the union of non-1 components, the preceding theorem implies that for any one fixed smooth-modulus class $h$, Collatz is equivalent to
+\[
+ |\{n\in B:n\le X,\ n\equiv h\bmod2^a3^b\}|=o(X^p)
+\]
+even on an unbounded subsequence. In particular, full verification of convergence on any single such infinite progression suffices. An equivalent weighted-series criterion is convergence of $\sum_{n\in B,\ n\equiv h}n^{-p}$: for a nonempty bad component the prefix lower bound $cX^p$ forces divergence by partial summation, since $\int^\infty cX^p X^{-p-1}\,dX$ diverges. This sharpens the logical reduction to one fixed progression; no upper bound is established.
+
+For a quantitative strengthening, let $\tau_S(n)$ denote the first hitting time of 1 in the odd accelerated graph, infinity if absent. Consider the following sufficient hypothesis: for some constants $C,J_0$, every sufficiently large dyadic block $(Y,2Y]$ has, for every odd origin $n$, a direct meeting with an odd $k\le Y$ at total accelerated clock at most $C\log_2 Y+J_0$, and the finite lower prefix has been verified convergent. Then
+\[
+ \tau_S(n)=O((1+\log n)^2)
+\]
+for all odd $n$. Indeed choose one meeting per dyadic scale. Each terminal belongs to a strictly lower scale, so after at most $O(\log n)$ meetings one enters the verified prefix. The undirected odd-graph distance to 1 is bounded by the sum of these clocks plus the maximum finite-prefix distance, hence by $O((1+\log n)^2)$. In this deterministic graph with $S(1)=1$, finite distance to 1 equals forward hitting time: every shortest path to 1 has a forward prefix and a reverse prefix, and the latter can be deleted because the forward orbit of 1 is constant. This hypothesis would follow, for example, from zero v0.10 odd cut deficiency at every sufficiently large dyadic scale with logarithmic accelerated budgets (every origin must then have a terminal), together with finite-prefix verification. Neither this logarithmic-budget zero-deficiency hypothesis nor the quantitative convergence conclusion has been proved. The actual v0.10 little-o deficiency target does not yield this pointwise time bound.
+
+\section{Audit and scope}
+The standard-library Python audit verifies 3627 exact routing instances, injectivity within 403 residue-class instances, and 67 target routes. The largest observed exponent is 1419; these are finite algebra checks, not a uniform efficiency claim. The proof is an extension of the previously replayed certificate, not an independent rebuild of the full inverse-growth theory. Classical progression accessibility and stronger external inverse-count or routing results must be distinguished from this explicit localization of the PP-0008 certificate; no record or historical priority claim is made. No independent review, Lean formalization or LaTeX compilation is reported. Collatz and the uniform odd cut deficiency estimate remain open.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}

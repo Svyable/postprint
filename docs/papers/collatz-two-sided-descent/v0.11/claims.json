@@ -1,0 +1,32 @@
+{
+  "id": "PP-0008",
+  "version": "v0.11",
+  "date": "2026-11-29",
+  "status": "working note; author-checked prose proof from v0.6 certificate; independent review pending",
+  "claims": [
+    {
+      "claim": "Uniform odd unit ancestor count c(Z/t)^(17/20) in (Z/A,Z] for all targets prime to 3 and Z>=Kt",
+      "status": "prose consequence of v0.6 certificate"
+    },
+    {
+      "claim": "Injective routing into every fixed class modulo 2^a3^b with bounded multiplicative size loss",
+      "status": "prose proof and 3627 exact finite instances"
+    },
+    {
+      "claim": "Uniform smooth-modulus fixed-target predecessor growth and component-localized lower bound",
+      "status": "prose proof from v0.6; no novelty claim"
+    },
+    {
+      "claim": "Collatz equivalent to subcritical bad count in any one fixed smooth-modulus class, or convergence of its critical bad weighted series",
+      "status": "prose consequence"
+    },
+    {
+      "claim": "Logarithmic-budget half-scale meeting hypothesis implies O(log^2 n) accelerated hitting time",
+      "status": "proved implication; hypothesis open"
+    },
+    {
+      "claim": "Collatz and uniform odd cut bound",
+      "status": "open"
+    }
+  ]
+}
