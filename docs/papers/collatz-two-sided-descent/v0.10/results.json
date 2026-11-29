@@ -1,0 +1,411 @@
+{
+  "parameter_comparisons": 32,
+  "parameters": [
+    {
+      "L": 8,
+      "cutoff": 260,
+      "rho": "243/256",
+      "round_bound": 54
+    },
+    {
+      "L": 16,
+      "cutoff": 4156,
+      "rho": "243/256",
+      "round_bound": 54
+    },
+    {
+      "L": 32,
+      "cutoff": 1063700,
+      "rho": "524288/531441",
+      "round_bound": 206
+    },
+    {
+      "L": 64,
+      "cutoff": 69710623036,
+      "rho": "524288/531441",
+      "round_bound": 206
+    },
+    {
+      "L": 128,
+      "cutoff": 299404846119439645460,
+      "rho": "19342813113834066795298816/19383245667680019896796723",
+      "round_bound": 1330
+    },
+    {
+      "L": 256,
+      "cutoff": 5523044570793693522367080166777160970556,
+      "rho": "19342813113834066795298816/19383245667680019896796723",
+      "round_bound": 1330
+    },
+    {
+      "L": 512,
+      "cutoff": 1879394679159516710336421372064088350541535904957704539409657709666897719540500,
+      "rho": "99793888233710926097676673961542382339552034110870991187709058567130998942396826836880350287497238272034603157195937657211050782186192219658614729/99895953610111751404211111353381321783955140565279076827493022708011895642232499843849795298031743077114461795885011932654335221737225129801285632",
+      "round_bound": 2714
+    }
+  ],
+  "odd_pairwise_origin_checks": 144,
+  "cut_subsets_checked": 4308,
+  "odd_cuts": [
+    {
+      "Y": 16,
+      "L": 2,
+      "prior_certified": 4,
+      "origins_without_certified_terminal": 6,
+      "rescued": 2,
+      "defect_quarters": 15,
+      "cut_origins": 6,
+      "cut_neighbors": 3
+    },
+    {
+      "Y": 16,
+      "L": 4,
+      "prior_certified": 8,
+      "origins_without_certified_terminal": 2,
+      "rescued": 6,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 16,
+      "L": 8,
+      "prior_certified": 8,
+      "origins_without_certified_terminal": 2,
+      "rescued": 6,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 16,
+      "L": 12,
+      "prior_certified": 8,
+      "origins_without_certified_terminal": 2,
+      "rescued": 6,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 16,
+      "L": 16,
+      "prior_certified": 8,
+      "origins_without_certified_terminal": 2,
+      "rescued": 6,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 16,
+      "L": 24,
+      "prior_certified": 8,
+      "origins_without_certified_terminal": 2,
+      "rescued": 6,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 32,
+      "L": 2,
+      "prior_certified": 7,
+      "origins_without_certified_terminal": 12,
+      "rescued": 4,
+      "defect_quarters": 27,
+      "cut_origins": 9,
+      "cut_neighbors": 3
+    },
+    {
+      "Y": 32,
+      "L": 4,
+      "prior_certified": 14,
+      "origins_without_certified_terminal": 6,
+      "rescued": 10,
+      "defect_quarters": 18,
+      "cut_origins": 6,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 32,
+      "L": 8,
+      "prior_certified": 14,
+      "origins_without_certified_terminal": 4,
+      "rescued": 12,
+      "defect_quarters": 10,
+      "cut_origins": 4,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 32,
+      "L": 12,
+      "prior_certified": 14,
+      "origins_without_certified_terminal": 4,
+      "rescued": 12,
+      "defect_quarters": 10,
+      "cut_origins": 4,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 32,
+      "L": 16,
+      "prior_certified": 14,
+      "origins_without_certified_terminal": 4,
+      "rescued": 12,
+      "defect_quarters": 10,
+      "cut_origins": 4,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 32,
+      "L": 24,
+      "prior_certified": 14,
+      "origins_without_certified_terminal": 4,
+      "rescued": 12,
+      "defect_quarters": 10,
+      "cut_origins": 4,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 256,
+      "L": 2,
+      "prior_certified": 28,
+      "origins_without_certified_terminal": 106,
+      "rescued": 22,
+      "defect_quarters": 252,
+      "cut_origins": 81,
+      "cut_neighbors": 24
+    },
+    {
+      "Y": 256,
+      "L": 4,
+      "prior_certified": 72,
+      "origins_without_certified_terminal": 78,
+      "rescued": 50,
+      "defect_quarters": 161,
+      "cut_origins": 77,
+      "cut_neighbors": 49
+    },
+    {
+      "Y": 256,
+      "L": 8,
+      "prior_certified": 80,
+      "origins_without_certified_terminal": 58,
+      "rescued": 70,
+      "defect_quarters": 96,
+      "cut_origins": 57,
+      "cut_neighbors": 44
+    },
+    {
+      "Y": 256,
+      "L": 12,
+      "prior_certified": 83,
+      "origins_without_certified_terminal": 51,
+      "rescued": 77,
+      "defect_quarters": 72,
+      "cut_origins": 51,
+      "cut_neighbors": 44
+    },
+    {
+      "Y": 256,
+      "L": 16,
+      "prior_certified": 85,
+      "origins_without_certified_terminal": 32,
+      "rescued": 96,
+      "defect_quarters": 8,
+      "cut_origins": 2,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 256,
+      "L": 24,
+      "prior_certified": 113,
+      "origins_without_certified_terminal": 1,
+      "rescued": 127,
+      "defect_quarters": 4,
+      "cut_origins": 1,
+      "cut_neighbors": 0
+    },
+    {
+      "Y": 1024,
+      "L": 2,
+      "prior_certified": 80,
+      "origins_without_certified_terminal": 464,
+      "rescued": 48,
+      "defect_quarters": 1030,
+      "cut_origins": 352,
+      "cut_neighbors": 126
+    },
+    {
+      "Y": 1024,
+      "L": 4,
+      "prior_certified": 236,
+      "origins_without_certified_terminal": 330,
+      "rescued": 182,
+      "defect_quarters": 644,
+      "cut_origins": 218,
+      "cut_neighbors": 76
+    },
+    {
+      "Y": 1024,
+      "L": 8,
+      "prior_certified": 301,
+      "origins_without_certified_terminal": 234,
+      "rescued": 278,
+      "defect_quarters": 361,
+      "cut_origins": 184,
+      "cut_neighbors": 125
+    },
+    {
+      "Y": 1024,
+      "L": 12,
+      "prior_certified": 417,
+      "origins_without_certified_terminal": 53,
+      "rescued": 459,
+      "defect_quarters": 150,
+      "cut_origins": 51,
+      "cut_neighbors": 18
+    },
+    {
+      "Y": 1024,
+      "L": 16,
+      "prior_certified": 461,
+      "origins_without_certified_terminal": 19,
+      "rescued": 493,
+      "defect_quarters": 67,
+      "cut_origins": 19,
+      "cut_neighbors": 3
+    },
+    {
+      "Y": 1024,
+      "L": 24,
+      "prior_certified": 494,
+      "origins_without_certified_terminal": 10,
+      "rescued": 502,
+      "defect_quarters": 34,
+      "cut_origins": 10,
+      "cut_neighbors": 2
+    },
+    {
+      "Y": 4096,
+      "L": 2,
+      "prior_certified": 226,
+      "origins_without_certified_terminal": 1925,
+      "rescued": 123,
+      "defect_quarters": 4130,
+      "cut_origins": 1430,
+      "cut_neighbors": 530
+    },
+    {
+      "Y": 4096,
+      "L": 4,
+      "prior_certified": 835,
+      "origins_without_certified_terminal": 1367,
+      "rescued": 681,
+      "defect_quarters": 2555,
+      "cut_origins": 932,
+      "cut_neighbors": 391
+    },
+    {
+      "Y": 4096,
+      "L": 8,
+      "prior_certified": 1477,
+      "origins_without_certified_terminal": 457,
+      "rescued": 1591,
+      "defect_quarters": 1272,
+      "cut_origins": 441,
+      "cut_neighbors": 164
+    },
+    {
+      "Y": 4096,
+      "L": 12,
+      "prior_certified": 1848,
+      "origins_without_certified_terminal": 231,
+      "rescued": 1817,
+      "defect_quarters": 680,
+      "cut_origins": 230,
+      "cut_neighbors": 80
+    },
+    {
+      "Y": 4096,
+      "L": 16,
+      "prior_certified": 1922,
+      "origins_without_certified_terminal": 155,
+      "rescued": 1893,
+      "defect_quarters": 442,
+      "cut_origins": 154,
+      "cut_neighbors": 58
+    },
+    {
+      "Y": 4096,
+      "L": 24,
+      "prior_certified": 1986,
+      "origins_without_certified_terminal": 55,
+      "rescued": 1993,
+      "defect_quarters": 172,
+      "cut_origins": 55,
+      "cut_neighbors": 16
+    },
+    {
+      "Y": 16384,
+      "L": 2,
+      "prior_certified": 591,
+      "origins_without_certified_terminal": 7840,
+      "rescued": 352,
+      "defect_quarters": 16580,
+      "cut_origins": 5795,
+      "cut_neighbors": 2200
+    },
+    {
+      "Y": 16384,
+      "L": 4,
+      "prior_certified": 2986,
+      "origins_without_certified_terminal": 5736,
+      "rescued": 2456,
+      "defect_quarters": 10359,
+      "cut_origins": 3735,
+      "cut_neighbors": 1527
+    },
+    {
+      "Y": 16384,
+      "L": 8,
+      "prior_certified": 6579,
+      "origins_without_certified_terminal": 1866,
+      "rescued": 6326,
+      "defect_quarters": 5027,
+      "cut_origins": 1775,
+      "cut_neighbors": 691
+    },
+    {
+      "Y": 16384,
+      "L": 12,
+      "prior_certified": 7394,
+      "origins_without_certified_terminal": 1015,
+      "rescued": 7177,
+      "defect_quarters": 2729,
+      "cut_origins": 947,
+      "cut_neighbors": 353
+    },
+    {
+      "Y": 16384,
+      "L": 16,
+      "prior_certified": 7691,
+      "origins_without_certified_terminal": 566,
+      "rescued": 7626,
+      "defect_quarters": 1522,
+      "cut_origins": 562,
+      "cut_neighbors": 242
+    },
+    {
+      "Y": 16384,
+      "L": 24,
+      "prior_certified": 7984,
+      "origins_without_certified_terminal": 287,
+      "rescued": 7905,
+      "defect_quarters": 707,
+      "cut_origins": 287,
+      "cut_neighbors": 147
+    }
+  ]
+}

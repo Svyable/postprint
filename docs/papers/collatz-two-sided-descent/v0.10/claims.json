@@ -1,0 +1,32 @@
+{
+  "id": "PP-0008",
+  "version": "v0.10",
+  "date": "2026-11-29",
+  "status": "working note; restricted prose proofs using classical logarithmic-form theorem and exact finite computation; independent review pending",
+  "claims": [
+    {
+      "claim": "N_L=2^(L/2+o(L)) for v0.9 count-tuple cutoff and R_L polynomial; logarithmic growing budget compatible with block theorem",
+      "status": "prose proof using Baker-Wustholz (1993); not a lower bound on optimal actual cutoff"
+    },
+    {
+      "claim": "Exact quadratic difference-tuple parameter enumeration",
+      "status": "prose proof; 32 exact comparisons to original loop"
+    },
+    {
+      "claim": "Halving-only even-origin cut has disjoint terminal lanes and exact summed deficiency",
+      "status": "prose proof; no claim for full mixed graph"
+    },
+    {
+      "claim": "Odd bad-population lower bound and accelerated odd-cut recurrence, with no intermediate descent constraint",
+      "status": "prose proof using v0.6 exact certificate result"
+    },
+    {
+      "claim": "36 exact finite odd cuts at theta=3/4; 144 pairwise checks, 4308 subset checks; Y=16384 J=24 deficiency 707/4",
+      "status": "finite exact computation; not asymptotic"
+    },
+    {
+      "claim": "Uniform odd cut deficiency o(Y^(17/20)) and Collatz",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic-horizon block closure and odd-quotient cut deficiency}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-29 \quad PP-0008 v0.10}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the classical Baker--W\"ustholz separation of two fixed logarithms to control the explicit block cutoff and propagation-round bound of v0.9 at logarithmically growing budgets. The cutoff has exponential rate exactly $2^{L/2+o(L)}$ for the count-tuple formula, and its finite parameters admit quadratic rather than quartic count-tuple enumeration. We isolate the exact halving-only cut on even origins and reduce the sufficient cut inequality to odd integers in the accelerated graph, without a decreasing-intermediate-chain restriction or a block cutoff. Finite max-flow computations certify exact deficiencies; the uniform subcritical deficiency estimate remains open.
+\end{abstract}
+
+\section{Growing-budget cutoff}
+Use $a,b,s,t,P,Q,N_L,\rho_L,q_L,R_L$ of v0.9, with $a+b\le L$ and $L\ge1$. In particular $R_L$ is the least positive $r$ with $2q_L^r\le1$, and the closure theorem uses $2R_L$ rounds. Write $\Lambda=\log(Q/P)$ for a contracting tuple.
+\begin{theorem}
+There are effectively computable absolute constants $C,\kappa>0$ such that
+\[
+ N_L\le C2^{L/2}L^\kappa,\qquad R_L\le CL^\kappa .
+\]
+For the explicit count-tuple cutoff of v0.9, $\lim_{L\to\infty}L^{-1}\log_2 N_L=1/2$.
+Consequently for any fixed $0<\varepsilon<2$, the budget $L(Y)=\lfloor(2-\varepsilon)\log_2Y\rfloor$ satisfies $N_{L(Y)}\le Y$ for sufficiently large $Y$, and the block round count is polylogarithmic in $Y$.
+\end{theorem}
+\begin{proof}
+For $P<Q$, the unrounded contribution to $N_L$ is
+\[
+ \frac{2^{b+1}2^{a-s}(3^s-2^s)}{Q-P}
+ =\frac{2^{a-s+1}(1-(2/3)^s)}{e^\Lambda-1}.
+\]
+Using $\Lambda=(a-b)\log2+(t-s)\log3$ and $\log3<2\log2$ gives
+\[
+ (a-s)\log2\le (a+b)\log2/2+\Lambda/2.
+\]
+Indeed the difference after multiplying by two is $(s-t)\log3-2s\log2\le0$.
+Dropping the factor $1-(2/3)^s$ bounds the contribution by $2^{L/2}/\sinh(\Lambda/2)\le2^{L/2+1}/\Lambda$. For an expanding tuple interchange the two prefixes; its cutoff contribution is half the corresponding contracting contribution.
+
+By the Baker--W\"ustholz theorem \cite{bw}, the nonzero linear form $(a-b)\log2+(t-s)\log3$ has absolute value at least $cL^{-\kappa}$ for $L\ge1$ (adjust constants for small $L$). Nonzero follows directly from unique factorization for distinct slopes. All coefficients have absolute value at most $L$. This proves the upper cutoff bound, absorbing ceilings. It also implies $1-\rho_L\ge 1-\exp(-cL^{-\kappa})\gg L^{-\kappa}$, and $1-q_L=(1-\rho_L)/2$. Since $q^r\le\exp(-r(1-q))$ for $0<q<1$, the round bound follows.
+
+For the lower bound on the particular count-tuple formula, take $a=\lfloor(L+1)/2\rfloor$, $b=a-1$, $s=t=1$ for $L\ge3$. The contracting contribution equals $2^a/3$, so $N_L\ge 2^a/3$. This is not a lower bound on the smallest possible valid cutoff for actual legal edges. The logarithmic rate follows. Substituting $L(Y)$ in the upper bound gives $N_{L(Y)}/Y=O(Y^{-\varepsilon/2}(\log Y)^\kappa)\to0$. For a fixed finite anchor set its maximum is also eventually below $Y$.
+\end{proof}
+No practical numerical value of the logarithmic-form constants is claimed. They may be very large. This theorem solves the asymptotic compatibility of the v0.9 cutoff with a logarithmic budget, not the density problem. In particular the necessary CRT horizon of v0.7 and this sufficient block-cutoff horizon leave a nonempty range: for $p=17/20$, the necessary coefficient of $\log_2X$ is $(1-p)\log3/\log6<1$, whereas $L=\lfloor\log_2Y\rfloor$ satisfies the block-cutoff condition at sufficiently large $Y$.
+
+\section{Exact quadratic count compression}
+\begin{theorem}
+The v0.9 values $N_L,\rho_L$ can be computed by enumerating $O(L^2)$ difference tuples rather than $O(L^4)$ original count tuples, excluding integer arithmetic and the subsequent round calculation costs.
+\end{theorem}
+\begin{proof}
+Fix differences $d=a-b$ and $e=s-t$. The slope is fixed by them. For $-L\le d\le L$, the largest possible clocks are $a_*=\lfloor(L+d)/2\rfloor$, $b_*=a_*-d$. All other choices subtract equal nonnegative integers from both clocks. Feasibility of the counts is exactly $-b_*\le e\le a_*$. Thus the largest contracting slope is the maximum over these difference tuples with $P<Q$, using the reduced ratio
+\[
+ P/Q=2^{\max(-d,0)-\max(d,0)}
+       3^{\max(e,0)-\max(-e,0)}.
+\]
+For the cutoff at a fixed contracting ratio, the only varying factor is
+$2^{a-s}(1-(2/3)^s)$. It grows with $a$ at fixed $s$; for $s\ge1$ the factor $2^{-s}(1-(2/3)^s)$ decreases strictly because the difference from the next term is $2^{-s}(1/2-(2/3)^{s+1})>0$. At $s=0$ the contribution is zero. Hence choose the largest clocks and $s_*=\max(1,e)$, $t_*=s_*-e$ if feasible, otherwise the contribution is zero. Expanding tuples cannot increase the maximum because swapping prefixes produces a contracting tuple with twice their unrounded cutoff contribution. This computes exactly the original maxima including ceilings.
+\end{proof}
+The audit compares the optimized and original loops for every budget 1--32, and computes exact parameters through budget 512. The latter use integer powers and exact rational comparisons, not floating logarithms.
+
+\section{Even-origin cut: disjoint halving lanes}
+For a dyadic block $(Y,2Y]$ with integer $Y\ge1$, every even $n$ has $m(n)=\min(v_2(n),L)$ distinct terminals $n/2^i$, $1\le i\le m(n)$, all in the lower prefix and reachable by a single shortcut meeting of budget at most $L$. Different $i$ lie in disjoint half-open intervals $(Y/2^i,2Y/2^i]$. For fixed $i$, the map is injective in $n$. Therefore all these terminal sets are pairwise disjoint as $n$ varies within the upper block.
+\begin{theorem}
+In the halving-only subgraph on any set $V$ of even block origins, after exempting those with a previously certified halving terminal, the exact fractional cut deficiency at uniform remaining terminal capacity $\theta\ge0$ is
+\[
+ E_{\rm even}=\sum_{n\in V}\max(0,1-\theta m(n)).
+\]
+Here $V$ denotes the origins remaining after exemption. For $L\ge2$ and $\theta\ge1/2$, only origins of valuation one contribute.
+\end{theorem}
+\begin{proof}
+Each remaining origin owns a disjoint set of $m(n)$ terminals with capacity $\theta$ each, so its maximum flow is $\min(1,\theta m(n))$. Sum over origins. Equivalently every subset has terminal neighborhood cardinality $\sum_{n\in W}m(n)$. This does not assert the same equality after odd origins or extra edges are added; their incidences may overlap.
+\end{proof}
+This isolates the elementary even-origin issue. It does not bound the combined cut. A more useful reduction is to remove all even integers from the counting argument.
+
+\section{Odd quotient and a cutoff-free sufficient criterion}
+Let $B$ be the union of components not containing 1, and put
+$F(X)=|\{n\le X:n\text{ odd},\ n\in B\}|$. Ordinary doubling and halving preserve membership in $B$. Thus exactly
+\[
+ |B\cap[1,X]|=\sum_{i\ge0} F(\lfloor X/2^i\rfloor).
+\]
+Furthermore the v0.6 stopping-frontier proof produces at least $c_C X^{17/20}$ distinct odd unit leaves below $X$ in any fixed nonempty component $C$ for large $X$. This occurs before the final dyadic lifting step. If $B\ne\emptyset$, therefore $F(X)\gg_B X^{17/20}$. In particular a little-o estimate for $F$ even on an unbounded subsequence suffices.
+
+Write $S(n)=(3n+1)/2^{v_2(3n+1)}$ for odd positive integers. The undirected graph of $S$ is the quotient of the shortcut graph by the equivalence relation of equal odd part: an even shortcut edge stays in a fiber, and an odd shortcut edge projects to an $S$ edge. Conversely each $S$ edge lifts to a legal shortcut path. Consequently the components agree after taking the quotient. A shortest path in this deterministic odd graph consists of a forward prefix and a reversed forward prefix, just as in v0.1. This metric counts odd accelerated steps, not shortcut steps; the numerical budgets are not interchangeable.
+
+For each $Y=2^{j-1}$, take any verified set $G_Y$ of odd convergent integers at most $Y$. Define the incidence relation between odd $n\in(Y,2Y]$ and odd $k\le Y$ by the existence of a meeting $S^a(n)=S^b(k)$ with $a+b\le J_Y$, for some finite integer budget $J_Y$. There is no constraint on intermediate values and no requirement of decreasing intermediate vertices. Any such meeting preserves membership in $B$. Exempt all origins with a terminal in $G_Y$. Let $V_Y$ be the remaining odd origins, and $N_Y(W)$ the union of their earlier odd terminal neighborhoods.
+\begin{theorem}
+For any fixed rational $0\le\theta<2^{17/20}-1$, define
+\[
+ D_Y=\max_{W\subseteq V_Y}\bigl(|W|-\theta|N_Y(W)|\bigr).
+\]
+Then unconditionally
+\[
+ F(2Y)\le(1+\theta)F(Y)+D_Y.
+\]
+If $D_Y=o(Y^{17/20})$ along all sufficiently large dyadic scales, Collatz follows.
+\end{theorem}
+\begin{proof}
+The exempted origins are verified convergent by their meetings. The v0.9 finite max-flow/min-cut argument, now in the odd quotient, yields weights of total outgoing mass at most 1 and terminal load at most $\theta$ on the remaining earlier odd vertices, with total defect $D_Y$. At each origin membership in $B$ is bounded by its defect plus the weighted indicators of its terminals, because membership is constant on every incidence edge. Summing gives the inequality. Set $p=17/20$ and divide the dyadic recurrence by $(2Y)^p$. The multiplier $(1+\theta)/2^p$ is strictly less than one; a vanishing forcing term gives $F(2^j)=o(2^{jp})$. This contradicts the odd stopping-frontier lower bound if $B$ is nonempty.
+\end{proof}
+Unlike v0.9's anchored-residual recurrence, this proof counts actual bad components and needs neither monotonicity of the budgets, nor a fixed anchor set across scales, nor an internal decreasing-chain macro theorem. The price is that the verified $G_Y$ must genuinely consist of convergent integers; the unknown complement of $B$ cannot simply be substituted. It is a sufficient reduction, not a proof of its hypothesis. For the exact rational choice $\theta=3/4$ the required strict inequality follows from $7^{20}<2^{57}$.
+
+\section{Finite exact odd cuts}
+For reproducibility we choose $G_Y$ via the increasing-order least-clock endpoint index of v0.8 applied to $S$ instead of $T$, with anchor 1 and budget $J$. This is a sound strictly decreasing odd-chain certificate for $G_Y$. The block cut itself uses direct accelerated meetings to that earlier prefix and does not require the intermediate vertices to decrease. Build all incidences to remaining earlier odd starts by indexing every forward endpoint at its minimum clock per origin. Retain the least clock among certified sources to determine exemptions. Repeated endpoints of a fixed orbit cannot improve their clock, so they can terminate insertion for that orbit.
+
+The exact network scales origin supply to 4 and each unexempted terminal capacity to 3. A deterministic integral max-flow implementation returns the optimum and a reachable-source-side cut; its integer value is checked against $4|W|-3|N_Y(W)|$. A direct pairwise forward-meeting oracle checks 144 origin neighborhoods and exemption decisions at small blocks, and exhaustive subset enumeration checks 4308 subsets. There are 36 finite block/budget instances. In the largest block, $Y=16384$, the results are:
+\[
+\begin{array}{r|r|r|r}
+J&|G_Y|&|V_Y|&D_Y\\\hline
+2&591&7840&4145\\
+4&2986&5736&2589.75\\
+8&6579&1866&1256.75\\
+12&7394&1015&682.25\\
+16&7691&566&380.5\\
+24&7984&287&176.75
+\end{array}
+\]
+At $J=24$, the maximizing witness has $|W|=287$, $|N_Y(W)|=147$, so $D_Y=287-(3/4)147=176.75$. The 8192 odd block origins are the population for these tests. The deficiency is a fractional mass, not a count of counterexamples. All arithmetic in the audit is integral or rational. The exact cutoff-compression checks and odd-cut tests passed locally in 3.12 seconds, with peak RSS 123308 KiB; timing is machine-specific. Run \texttt{python3 audit.py} without optimization and compare the JSON output with \texttt{results.json}.
+
+\section{Scope and remaining gate}
+The logarithmic-horizon result imports a classical proven theorem, not a new proof of linear forms in logarithms. The dyadic even-lane theorem, odd-quotient recurrence, count compression and asymptotic cutoff estimate are author-checked prose proofs. The finite tests are not independent mathematical review or evidence of an asymptotic upper bound. The exact next gate is a scale-uniform estimate $D_Y=o(Y^{17/20})$ with explicitly verified $G_Y$ and controlled accelerated meeting budgets. The proof must handle arbitrary subsets of residual odd origins, not only congruence-class averages. No such estimate, historical priority claim, Lean or LaTeX compilation, or Collatz resolution is reported here.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
