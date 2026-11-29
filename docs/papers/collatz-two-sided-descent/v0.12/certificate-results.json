@@ -1,0 +1,10 @@
+{
+  "exponent": "863/1000",
+  "scale": 1000000000,
+  "steps": 80,
+  "rows": 1062882,
+  "min_margin": 3729806579,
+  "min_weight": 956997,
+  "max_weight": 273481875,
+  "weight_sha256": "0a3ddd09edfc91b9d873be2c694b2cc3954f05d52134ee677f91603d8724e940"
+}

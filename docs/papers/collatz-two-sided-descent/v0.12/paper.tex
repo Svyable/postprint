@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact inverse-growth exponent 863/1000 and quantitative hitting-time amplification}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-29 \quad PP-0008 v0.12}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the internally replayed inverse-growth certificate of v0.6 to exponent $863/1000$, using a deterministic integer reweighting on unit residues modulo $3^{12}$ and an exhaustive exact verifier. We derive a power-saving tail-to-uniform hitting-time amplification theorem and a time-sensitive fractional odd-cut recurrence. A cut bound of order $Y^{17/20}$ at logarithmic accelerated budgets would now imply a universal quadratic-logarithmic hitting-time bound, rather than just convergence. We also give an accelerated-clock CRT obstruction and an elementary entropy upper bound on unanchored half-scale failure; the latter does not attain the exponent needed for the quantitative proof. No universal convergence, historical novelty, or independent review is claimed.
+\end{abstract}
+
+\section{Improved exact inverse-growth certificate}
+Put $p=863/1000$, $M=3^{12}=531441$, $J=36$, and $D=10^9$. For $1\le j\le J$ define $c_j=\lfloor D(3/2^j)^p\rfloor$. Each coefficient is verified by exact integer power comparisons
+\[
+ c_j^{1000}2^{863j}\le D^{1000}3^{863}
+ <(c_j+1)^{1000}2^{863j}.
+\]
+The following finite inequalities have been verified for strictly positive integer weights $w$ on the unit residues modulo $M$ and every unit residue $x$ modulo $3M$:
+\[
+ \sum_{\substack{1\le j\le J\\2^jx\equiv1\ ({\rm mod}\ 3)\\2^jx\not\equiv1\ ({\rm mod}\ 9)}}
+ c_j w((2^jx-1)/3\bmod M)\ \ge D w(x\bmod M).
+\]
+The quotient in this formula is obtained from the representative of $2^jx$ modulo $3M$. The integer generator starts from the original v0.6 certificate weights, periodically lifted to $M$. For exactly 80 iterations it replaces the weight at residue $r$ by the integer floor of the minimum of the three left sides corresponding to $r,r+M,r+2M$, divided by $D$. The array implementation uses NumPy signed 64-bit integers with an explicit overflow guard before each iteration: the maximum weight times the sum of all coefficients must be strictly below $2^{63}$. The intermediate and final weights are positive. A separate direct Python arbitrary-precision integer loop checks every final row. Floating-point exploration motivated the choice of exponent; no floating-point arithmetic is used in generation or verification.
+
+The verifier checked 1,062,882 inequalities without failure, using 354,294 positive weights. The minimum integer margin is 3,729,806,579; the minimum and maximum weights are 956,997 and 273,481,875. The SHA-256 of the final ordered unsigned 64-bit little-endian weight array is
+\begin{verbatim}
+0a3ddd09edfc91b9d873be2c694b2cc3954f05d52134ee677f91603d8724e940
+\end{verbatim}
+The exact source of the original weights is pinned by SHA-256 in the generator. The certificate is self-contained given the unchanged v0.6 file; a separate multi-megabyte weight blob is unnecessary. Run the certificate without Python optimization.
+
+The v0.6 stopping-frontier proof applies verbatim with this modulus, exponent and scale: $w(x)/x^p$ is sub-conserved over retained odd unit inverse children, stopping at first exit above $Z/(2^{36}/3)$. The proof of v0.11 chooses a nonperiodic odd unit root at size at most a fixed multiple of every positive target prime to three, and routes the leaves injectively into each prescribed fixed smooth-modulus class. Its constants change but the proof does not depend on the specific exponent.
+\begin{theorem}
+For every Collatz component $C$, its dyadic population is $\Omega_C(X^p)$. For every fixed modulus $M_0=2^a3^b$ there exist $c_{M_0},K_{M_0}>0$ such that, for every positive target $t$ prime to three, every class $h\bmod M_0$, and $X\ge K_{M_0}t$,
+\[
+ \#\{n\le X:n\equiv h\bmod M_0,\ T^i(n)=t\text{ for some }i\ge0\}
+ \ge c_{M_0}(X/t)^p.
+\]
+Every nonempty bad component therefore has prefix population $\Omega(X^p)$ in each fixed such class, and its odd members alone have prefix population $\Omega(X^p)$.
+\end{theorem}
+These are consequences of the new certificate and the previously supplied proofs. They are improvements on the internally replayed exponent, not a record claim; the stronger external benchmarks discussed in v0.6 remain separate and have not been independently rebuilt here.
+
+\section{Quantitative tail amplification}
+Let $S$ be the accelerated odd map and let $\tau(n)$ be the first hitting time of 1 under $S$ starting from the odd part of $n$, with infinity if it never hits 1. For a nonnegative horizon $H$ and fixed smooth-modulus class $h\bmod M_0$ write
+\[
+ E(X,H)=\#\{n\le X:n\equiv h\bmod M_0,\ \tau(n)>H\}.
+\]
+The class need not consist of odd integers. If $t$ is odd and $\tau(t)>H$, every shortcut predecessor of $t$ has $\tau(n)\ge\tau(t)>H$: its odd orbit reaches $t$, and it cannot reach 1 earlier because $S(1)=1$.
+\begin{theorem}
+Suppose for all sufficiently large dyadic $X$ a horizon $H(X)\ge0$ satisfies $E(X,H(X))=O(X^q)$ for some fixed $0\le q<p$. Then, for every fixed $\alpha>p/(p-q)$ and all sufficiently large odd $n$, with $X$ the least dyadic integer at least $n^\alpha$,
+\[
+ \tau(n)\le 1+H(X).
+\]
+If $H(X)=O((1+\log X)^r)$ for a fixed $r\ge1$, every positive integer converges, and the accelerated, shortcut and ordinary total stopping times are all $O((1+\log n)^r)$.
+\end{theorem}
+\begin{proof}
+For odd $n$, put $t=S(n)$, so $t$ is an odd unit and $t\le2n$. If $\tau(n)>1+H(X)$ then $\tau(t)>H(X)$. For $X\ge 2K_{M_0}n$ the preceding uniform predecessor theorem forces
+\[
+ E(X,H(X))\ge c_{M_0}(X/(2n))^p.
+\]
+For $n^\alpha\le X<2n^\alpha$ the ratio of this lower bound to the assumed $O(X^q)$ upper bound grows at least as a positive constant times $n^{\alpha(p-q)-p}$. The exponent is positive, contradicting the upper bound for all sufficiently large $n$. For any fixed small odd $n$ with infinite hitting time, the same predecessor lower bound for arbitrarily large dyadic $X$ contradicts $q<p$. Thus the finite set of smaller integers also converges. The extension to even integers uses their odd parts.
+
+For a convergent odd orbit $x_0,\ldots,x_\ell=1$, the sum of its valuations $v_2(3x_i+1)$ telescopes:
+\[
+ \sum_{i<\ell}v_2(3x_i+1)
+ =\log_2 x_0+\sum_{i<\ell}\log_2(3+1/x_i)
+ \le \log_2 x_0+2\ell .
+\]
+Adding the initial halving steps gives shortcut stopping time at most $\log_2 n+2\tau(n)$. Ordinary stopping time adds exactly $\tau(n)$ more steps. This proves the bound for all clocks.
+\end{proof}
+The estimate applies to one fixed progression only, and counts genuinely slow or nonconvergent trajectories at a specified horizon, not failures of an unanchored local search. It would turn a logarithmic statistical time bound with a power-saving exceptional count into a universal logarithmic time bound; a quadratic-logarithmic statistical horizon yields the corresponding universal quadratic-logarithmic bound. Neither statistical hypothesis is established here.
+
+\section{Time-sensitive odd cut theorem}
+Let $Y_j=2^{j-1}$, let $J_j\ge1$ be an accelerated meeting budget, and let nonnegative integer horizons $H_j$ satisfy $H_j\ge H_{j-1}+J_j$. In each odd block $(Y_j,2Y_j]$, give an origin the terminals $k\le Y_j$ odd for which $S^a(n)=S^b(k)$ with $a+b\le J_j$. Exempt origins with any terminal in an explicitly verified set $G_j$ of earlier odd integers of hitting time at most $H_{j-1}$. One can choose all such earlier integers by capped forward iteration; no knowledge of eventual convergence is required. Let $V_j$ be the remaining origins and $N_j(W)$ their combined terminal neighborhood for $W\subseteq V_j$. As in v0.10, use rational terminal capacity $\theta$ on nonexempt earlier terminals and define the exact deficiency
+\[
+ D_j=\max_{W\subseteq V_j}(|W|-\theta|N_j(W)|).
+\]
+Write $A_j=\#\{n\le 2^j:n\text{ odd},\ \tau(n)>H_j\}$.
+\begin{theorem}
+For $0\le\theta<2^p-1$,
+\[
+ A_j\le(1+\theta)A_{j-1}+D_j .
+\]
+If $D_j=O(Y_j^{q_0})$ for a fixed $q_0<p$, then $A_j=O(2^{jq})$ for any fixed $q$ strictly between $\max(q_0,\log_2(1+\theta))$ and $p$. If additionally $J_j=O(j)$ and $H_j=H_0+\sum_{i=1}^jJ_i$, every positive integer reaches 1 in $O((1+\log n)^2)$ ordinary, shortcut and accelerated (odd-part) steps.
+\end{theorem}
+\begin{proof}
+A meeting to a terminal with finite time $\tau(k)$ gives $\tau(n)\le J_j+\tau(k)$: if the terminal hits 1 before clock $b$, the meeting is at 1; otherwise its remaining time is $\tau(k)-b$. Thus a slow upper origin forces every terminal to be slow at the preceding horizon. The exempt origins are fast. By the finite max-flow/min-cut argument of v0.9--v0.10, choose weights supported on incidences with total origin mass at most 1, terminal load at most $\theta$ on remaining terminals, and total unassigned mass $D_j$. Summing the pointwise slow-origin indicator bound yields at most $\theta A_{j-1}+D_j$ slow upper origins. Earlier slow counts cannot increase with the horizon. This proves the recurrence. Divide by $2^{jq}$ and use the geometric series, since $(1+\theta)/2^q<1$. Finally $H_j=O(j^2)$, so apply the tail amplification theorem in the odd class modulo 2.
+\end{proof}
+In particular take $\theta=3/4$ and $q_0=17/20$. Since $1+\theta<2^{17/20}<2^{863/1000}$, the recurrence even gives $A_j=O(2^{17j/20})$ directly. The hypothesis
+\[
+ \boxed{D_j=O(Y_j^{17/20}),\qquad J_j=O(j)}
+\]
+with time-qualified exemptions would prove the stronger quadratic-logarithmic conjecture, not merely Collatz. The strict gap between exponents is provided by the new certificate. The old convergence-only cut criterion allowed arbitrary verified eventual hitting times; that is not enough for this theorem. No power-saving time-qualified deficiency estimate is proved here.
+
+\section{Unconditional negative and positive controls for logarithmic meetings}
+For odd $n$, let $d_S(n)$ be the distance in the undirected accelerated graph to a smaller positive odd integer (infinity if none).
+\begin{theorem}
+If $L\ge1$ and
+\[
+ n\equiv-1\bmod2^{L+1},\qquad n\equiv0\bmod3^L,
+\]
+then $d_S(n)>L$. These odd origins form a full residue class of period $2\cdot6^L$.
+\end{theorem}
+\begin{proof}
+The first $L$ accelerated steps all have valuation one, because at step $a<L$, $S^a(n)+1=3^a(n+1)/2^a$ is divisible by four. Any path to a smaller endpoint can be shortened to a forward prefix of length $a$ followed by a reversed forward prefix of length $b$, with $a+b\le L$. This follows from determinism as in v0.1. The forward prefix has affine form $An+B$ with $A=(3/2)^a$ and $B=A-1$. Each reversed accelerated step uses some exponent $j\ge1$ and updates $(A,B)$ to $(2^jA/3,(2^jB-1)/3)$. The invariant $A\ge B+1$ is preserved. After $h\le a$ reversed steps, induction gives $B\ge(3/2)^{a-h}-1\ge0$. After $h\ge a$ reversed steps, $A=2^{J-a}3^{a-h}$ with $J\ge h$ the sum of reverse exponents. Hence $An$ is integral by $3^L\mid n$. Each legal endpoint is integral, making $B$ integral; once nonnegative, the next update is at least $-1/3$ and therefore nonnegative by integrality. Thus every possible legal endpoint satisfies $An+B\ge n$. This covers arbitrarily large reverse valuations without enumerating them.
+\end{proof}
+The least positive representative $n_L$ satisfies $3^L\le n_L<2\cdot6^L$. Hence $d_S(n_L)>L>\log_6(n_L/2)$ on an unbounded sequence. The fixed-budget CRT obstruction thus survives acceleration; no uniform sublogarithmic meeting horizon can work.
+
+For a complementary upper estimate, define $P(Y)$ to be the number of odd origins in $(Y,2Y]$ with no odd half-scale terminal $k\le Y$ within total accelerated meeting budget $j=\log_2Y$, where $Y=2^j$, $j\ge2$.
+\begin{theorem}
+Let $\gamma=\log_3 2$ and $h_2(x)=-x\log_2x-(1-x)\log_2(1-x)$. Then
+\[
+ P(Y)=O(Y^{h_2(\gamma)}),\qquad h_2(\gamma)\approx0.949956 .
+\]
+The same upper estimate holds for the count having no forward accelerated half-scale hit within $j$ steps.
+\end{theorem}
+\begin{proof}
+If the first $j$ shortcut steps of $n$ contain $s$ odd inputs, the affine constant bound of v0.9 gives
+\[
+ T^j(n)\le 3^sn/2^j+(3/2)^s-1.
+\]
+If $4\cdot3^s\le Y$, then the right side is at most $3Y/4$, since $n\le2Y$. Its odd part is the accelerated iterate $S^s(n)$, reached within $j$ accelerated steps. Consequently every exception has $s>\lfloor(j-2)\gamma\rfloor$.
+The first $j$ shortcut parity bits are in bijection with residues modulo $2^j$: by induction lifting a residue by $2^j$ preserves its first $j$ bits and shifts its endpoint by the odd integer $3^s$, flipping the next bit. Each residue has exactly one representative in $(Y,2Y]$. Odd origins have first bit one. The number of possible exceptions is at most
+\[
+ \sum_{s>\lfloor(j-2)\gamma\rfloor}\binom{j-1}{s-1}.
+\]
+Above this threshold consecutive binomial coefficients have ratio bounded by a constant below one for large $j$, since $\gamma>1/2$. The first coefficient is $O(2^{j h_2(\gamma)})$ by the entropy bound for binomial coefficients and differentiability of $h_2$ near $\gamma$. This proves the estimate without any stochastic orbit assumption.
+\end{proof}
+The entropy exponent exceeds $p$. More fundamentally, these are local unanchored exceptions, not the time-qualified cut deficiency. Even an improved local exponent alone would not prove convergence because slow terminal loads also matter. These controls delineate the gap rather than close it.
+
+\section{Finite replay}
+The standard-library audit checks 12 time-qualified cut instances with 18,298 meeting-edge slow-indicator implications, 127 direct pairwise neighborhood comparisons and 277 exhaustive cut subsets. The half-scale audit checks 65,528 odd origins at dyadic scales $Y=16$ through $65,536$, comparing the exact parity count with the forward and two-sided exception counts. At $Y=65536$ and $J=16$ there are 32,768 odd origins, with 16,384 above the sufficient parity threshold, 1,713 forward exceptions and 813 two-sided exceptions. The CRT audit independently compares every smaller odd endpoint for the first three representatives of each class at $L=1,\ldots,6$, for 197,370 comparisons. All assertions passed. These are finite author-side checks, not independent verification of the proofs or asymptotic claims.
+
+Run \texttt{python3 certificate.py} (NumPy required, and the pinned v0.6 source in its repository location) and compare with \texttt{certificate-results.json}; run \texttt{python3 audit.py} and compare with \texttt{results.json}. No LaTeX compilation, Lean proof, independent review, novelty claim, or stronger external theorem rebuild is reported. The decisive remaining target is the time-qualified, scale-uniform cut bound above.
+\end{document}

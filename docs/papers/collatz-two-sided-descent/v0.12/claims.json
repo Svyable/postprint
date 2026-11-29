@@ -1,0 +1,36 @@
+{
+  "id": "PP-0008",
+  "version": "v0.12",
+  "date": "2026-11-29",
+  "status": "working note; exact improved certificate and author-checked restricted prose proofs; independent review pending",
+  "claims": [
+    {
+      "claim": "Exact inverse growth certificate exponent 863/1000 at M=3^12, J=36",
+      "status": "exact finite verification; 1062882 inequalities, positive minimum margin 3729806579"
+    },
+    {
+      "claim": "Uniform smooth-modulus predecessor growth at improved exponent",
+      "status": "prose consequence of v0.6 and v0.11 proofs"
+    },
+    {
+      "claim": "Power-saving time tail in a fixed smooth-modulus class implies uniform quantitative hitting-time bound",
+      "status": "prose proof; tail hypothesis open"
+    },
+    {
+      "claim": "Time-qualified fractional odd cut recurrence and O(Y^17/20) defect at logarithmic budgets suffice for universal O(log^2 n) stopping time",
+      "status": "prose proof; 12 finite cut checks; asymptotic hypothesis open"
+    },
+    {
+      "claim": "Accelerated CRT local obstruction on period 2*6^L",
+      "status": "prose proof; 197370 smaller-partner checks"
+    },
+    {
+      "claim": "Unanchored half-scale exception upper bound O(Y^h2(log_3 2))",
+      "status": "elementary parity proof and 65528 finite checks; exponent above target"
+    },
+    {
+      "claim": "Time-qualified uniform subcritical defect estimate and Collatz",
+      "status": "open"
+    }
+  ]
+}
