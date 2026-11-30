@@ -1,0 +1,34 @@
+{
+  "old_certificate_rows": 354294,
+  "old_slack": "1/200000",
+  "latest_geometric_ratio_upper": "99999/100000",
+  "groups": [
+    {
+      "R": 512,
+      "targets": 16,
+      "edges": 2928,
+      "leaf_occurrences": 2700,
+      "distinct_leaves": 763,
+      "overlap_leaves": 619,
+      "max_multiplicity": 7
+    },
+    {
+      "R": 1024,
+      "targets": 16,
+      "edges": 6168,
+      "leaf_occurrences": 5670,
+      "distinct_leaves": 1533,
+      "overlap_leaves": 1290,
+      "max_multiplicity": 7
+    },
+    {
+      "R": 2048,
+      "targets": 16,
+      "edges": 12060,
+      "leaf_occurrences": 11071,
+      "distinct_leaves": 3194,
+      "overlap_leaves": 2511,
+      "max_multiplicity": 7
+    }
+  ]
+}

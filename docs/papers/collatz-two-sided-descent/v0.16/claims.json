@@ -1,0 +1,28 @@
+{
+  "id": "PP-0008",
+  "version": "v0.16",
+  "date": "2026-11-30",
+  "status": "working note; author-checked restricted proofs using v0.15 certificate; independent review pending",
+  "claims": [
+    {
+      "claim": "Collective shallow stopped-leaf expansion at P=175301/200000, c=2^-110, K=2^83",
+      "status": "prose proof from v0.15; strict geometric reserve checked exactly"
+    },
+    {
+      "claim": "Simultaneous disjoint predecessor allocation by Hall's theorem",
+      "status": "prose proof"
+    },
+    {
+      "claim": "Weighted collective finite-scale time-tail and small-target distance lower bounds, including minimum travel-time delay",
+      "status": "prose proof; no upper bound established"
+    },
+    {
+      "claim": "48 small one-step stopped-tree tests, 21156 edges, old certificate 354294 strict rows, no failures",
+      "status": "exact author-side computation; does not rerun v0.15 two-step generator"
+    },
+    {
+      "claim": "Scale-uniform exceptional upper bound and universal Collatz",
+      "status": "open"
+    }
+  ]
+}

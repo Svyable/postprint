@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Collective inverse expansion and congestion-controlled time-tail amplification}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-30 \quad PP-0008 v0.16}
+\begin{document}
+\maketitle
+\begin{abstract}
+The strict two-step inverse certificate of v0.15 implies a collective predecessor-count theorem for arbitrary finite sets of odd unit targets. Weighted inverse probability flows have bounded aggregate congestion because each forward orbit identifies at most one target per depth. This avoids the erroneous assumption that target trees are disjoint, and avoids a logarithmic overlap loss. We obtain a simultaneous disjoint ancestor allocation by Hall's theorem, and finite-scale necessary inequalities for the true time tail and arbitrary small-target distance exceptions. The required upper estimate on those populations is still open; the lower expansion alone does not imply Collatz.
+\end{abstract}
+\section{Parameters and trust boundary}
+Let $S(n)=(3n+1)/2^{v_2(3n+1)}$ on positive odd integers, and let $U$ be the positive odd integers prime to three. We use the highest-exponent two-step certificate of v0.15:
+\[
+ p=1753/2000,\quad P=175301/200000,\quad
+ \lambda=50013/50000,\quad A=2^{36}/3,\quad B_0=2^{12}/3 .
+\]
+Here $P-p=1/200000$. The positive residue weights have $w_{\min}=10^6$, $w_{\max}=449812374$ and satisfy the exact certificate $\mathcal L_{p,36}^2 w\ge\lambda w$ in v0.15. The latter was checked there using guarded integer kernels and sampled arbitrary-precision comparisons; this supplement relies on that certificate and does not regenerate it. In particular its verification is not independent review.
+
+The new audit checks by exact integer powers that
+\[
+ \rho:=\frac{A^{2(P-p)}}{\lambda}\le\frac{99999}{100000}<1 .
+\]
+Indeed, on raising the inequality to the power 200000, the equivalent integer comparison is $2^{72}(50000\cdot100000)^{200000}\le9(50013\cdot99999)^{200000}$. The strict reserve, rather than mere nonnegativity of the certificate, is used below.
+\section{Collective inverse expansion}
+Let $R=X/A^2$ and suppose $W$ is any finite subset of $U\cap[1,R/B_0]$. For each target $t\in W$, choose a nonperiodic odd unit predecessor $r_t$ with $S(r_t)=t$ and $r_t\le B_0t$. Such a choice exists: among valuations 1 through 6 select a legal unit predecessor and its translate by six; at most one of the two predecessors is periodic. No assumption that $t$ reaches 1 is needed.
+
+Starting at $r_t$, retain all two-step inverse paths with both valuations at most 36 and both children odd units. Stop at the first macro vertex above $R$. The root is nonperiodic, so the macro tree has no repeated vertices, and its interior is finite. With $h(x)=w(x)x^{-p}$, where $w$ is evaluated periodically, the v0.15 certificate and the strict individual branch size inequality give $\sum h(y)\ge\lambda h(x)$ over macro children $y$. Split probability in proportion to $h(y)$. Let $\mu_t(y)$ be the resulting leaf mass, restricted to leaves stopped by macro depth
+\[
+ d_X=2667\lceil\log_2(7286X)\rceil .
+\]
+For each tree, the v0.15 mass bound $3643R\lambda^{-d}$ and $\lambda^{2667}\ge2$ imply $\sum_y\mu_t(y)\ge1/2$. Here we used $R\le X$, allowing a slightly larger common depth. All retained leaves satisfy $R<y\le A^2R=X$, and every intervening odd value, including $r_t,t$, is at most $X$. Each such leaf has a unique macro depth $d$ in the tree, and reaches $t$ after $2d+1$ accelerated steps.
+
+\begin{theorem}
+With $c=2^{-110}$ and $K=2^{83}$, for every real $X\ge K$ and every finite $W\subset U\cap[1,X/K]$, the union $\mathcal P_X(W)$ of the above shallow stopped leaves satisfies
+\[
+ |\mathcal P_X(W)|\ge cX^P\sum_{t\in W}t^{-P}.
+\]
+All its leaves lie in $(X/A^2,X]$ and reach at least one of the targets by accelerated time $2d_X+1$, with paths of odd values at most $X$.
+\end{theorem}
+\begin{proof}
+The hypothesis implies $B_0t\le R$ because $A^2 B_0=2^{84}/27<K$. Thus every chosen root is below the cutoff. The path-probability inequality from v0.15 gives
+\[
+ \mu_t(y)\le\lambda^{-d}\frac{w(y)}{w(r_t)}(r_t/y)^p .
+\]
+Each macro edge grows by strictly less than $A^2$, so $y\le A^{2d}r_t\le A^{2d}B_0t$. With $P\ge p$, multiplication by $t^{-P}$ gives
+\[
+ t^{-P}\mu_t(y)
+ \le (w_{\max}/w_{\min})B_0^P y^{-P}
+       \left(A^{2(P-p)}/\lambda\right)^d.
+\]
+For fixed $y,d$, the only possible target is $S^{2d+1}(y)$. Distinct target trees may share the leaf, but never at the same depth. Therefore
+\[
+ \sum_{t\in W}t^{-P}\mu_t(y)
+ \le \frac{w_{\max}}{w_{\min}}\frac{B_0^P}{1-\rho}y^{-P}
+ <2^{109}X^{-P}.
+\]
+For the last conservative estimate use $w_{\max}/w_{\min}<2^9$, $B_0^P<2^{11}$, $(1-\rho)^{-1}\le100000<2^{17}$, and $y^{-P}<(A^2)^P X^{-P}<2^{72}X^{-P}$. Summing over distinct leaves, the left side has total at least $\frac12\sum_{t\in W}t^{-P}$. The claimed count follows. The depth and size bounds hold by the stopped-tree construction.
+\end{proof}
+In particular if $W\subset[1,Y]$ and $X\ge KY$, the lower bound is $c|W|(X/Y)^P$. No antichain, disjoint components, independence, or distribution assumption on $W$ is required. The explicit constants are deliberately conservative and enormous; they do not imply useful coverage at small ratios $X/Y$.
+
+\begin{corollary}[Disjoint allocation]
+For the same parameters there is a simultaneous assignment to each $t\in W$ of at least $\lfloor c(X/t)^P\rfloor$ distinct shallow predecessors, with no predecessor assigned to two different targets.
+\end{corollary}
+\begin{proof}
+Use the bipartite incidence relation supplied by the shallow stopped trees. The theorem applies to every subset $W'\subseteq W$, giving a neighborhood of size at least $\sum_{t\in W'}\lfloor c(X/t)^P\rfloor$. Replace each target by that many identical copies and apply the finite Hall marriage theorem; every subset of copies has no more demand than the full set of its represented targets. This yields the asserted allocation. The conclusion is an existence theorem, not a practical construction at large scales.
+\end{proof}
+Note that this is expansion from earlier targets into later ancestors, not the reverse expansion from upper-block origins into verified earlier terminals that would be needed to bound the deficiency in v0.10--v0.12. Confusing the two directions would be an invalid convergence proof.
+
+\section{Time-tail and small-target consequences}
+Let $\tau(t)$ be the first accelerated hitting time of 1 (infinity if absent). Write
+\[
+ E_U(X,H)=|\{u\in U:u\le X,\ \tau(u)>H\}|.
+\]
+For all real $X\ge K$, all nonnegative horizons $H$, and every $Y\le X/K$, the collective theorem proves the unconditional inequality
+\[
+ \boxed{
+ E_U(X,H)\ge cX^P
+   \sum_{\substack{t\in U,\ t\le Y\\\tau(t)>H}} t^{-P}.}
+\]
+Every ancestor of a slow target is slow. Equivalently, an independently certified upper bound $E_U(X,H)\le M$ constrains the total weighted population of earlier slow targets by $c^{-1}X^{-P}M$. In particular, there are at most $c^{-1}(Y/X)^P M$ slow unit starts at or below $Y$. Unlike a single-target test, this controls all earlier slow starts simultaneously without losing a factor of $\log X$ to multiplicity.
+
+The time-tail lower bound can incorporate the travel time from leaf to root. For each eligible $t$ define
+\[
+ b_X(t)=1+2\max\!\left(0,\left\lfloor
+      \log_{A^2}\frac{X}{A^2 B_0t}\right\rfloor\right).
+\]
+The macro size bound and $y>R$ imply that every supplied leaf reaches $t$ at a time $2d+1\ge b_X(t)$. In fact $\tau(y)=2d+1+\tau(t)$, in extended-real arithmetic. If $t\ne1$, an earlier arrival at 1 would preclude reaching $t$ because $S(1)=1$. If $t=1$, the nonperiodic root prevents any earlier arrival. Hence the same collective bound holds for the larger eligible set $\{t\in U:t\le X/K,\ \tau(t)+b_X(t)>H\}$. This is an additional deterministic delay, not an assumed probabilistic orbit model.
+
+For any nonempty set $Z$ of positive odd integers, let $d_S(\cdot,Z)$ denote undirected accelerated distance, infinity when disconnected, and
+\[
+ G_Z(X,H)=|\{u\in U:u\le X,\ d_S(u,Z)>H\}|.
+\]
+The triangle inequality and the common path bound $D_X=2d_X+1$ give
+\[
+ G_Z(X,H)\ge cX^P
+    \sum_{\substack{t\in U,\ t\le X/K\\d_S(t,Z)>H+D_X}}t^{-P}.
+\]
+There is no anchor-verification assumption. For $Z$ equal to the odd integers at most $X^\beta$, this strengthens the finite-scale alternative of v0.13 to a collective weighted inequality. Neither inequality is an upper estimate for the exceptional populations. In particular, no power-saving time-tail or small-target estimate needed to close the Collatz proof is obtained.
+
+\section{Finite audit and actual overlap}
+The exact audit reuses the original v0.6 one-step certificate at exponent $17/20$, rather than rerunning the larger two-step generator. It checks all 354294 rows of that older certificate at relative slack $1/200000$, and independently checks the geometric reserve for the v0.15 parameters by integer powers. It then builds complete one-step stopped trees for 16 explicitly convergent targets at each of three cutoffs. The chosen roots are verified nonperiodic by their actual arrival at 1 and $r>1$. For each leaf it checks the actual target and depth, the distinctness of target labels at fixed depth, exact rational conservation, and a weighted aggregate probability envelope using the actual depth set. Rational weights are rounded downward approximations to $t^{-17/20}$, certified by integer powers. The envelope comparison uses exact twentieth powers, not floating-point tolerances. These tests exercise the congestion proof at macro length one; they are not a new exhaustive verification of the v0.15 certificate.
+\[
+\begin{array}{r|r|r|r|r}
+R&\text{leaf occurrences}&\text{distinct leaves}&
+\text{shared leaves}&\text{maximum multiplicity}\\\hline
+512&2700&763&619&7\\
+1024&5670&1533&1290&7\\
+2048&11071&3194&2511&7
+\end{array}
+\]
+Across 48 trees there were 21156 inverse edges, all checks passed. Multiplicity is substantial even for this small test. The proof bounds probability congestion, not the raw maximum multiplicity by a fixed constant.
+
+\section{Scope and next proof obligation}
+Run \texttt{python3 audit.py ../v0.6/growth_certificate.py} without optimization and compare stdout with \texttt{results.json}. The original v0.6 source is pinned by SHA-256; the tested audit and result Git blobs match the committed files. The sharper collective lower bounds do not improve the currently certified highest exponent, and no claim of improved practical constants, independent mathematical review, historical novelty, Lean proof, LaTeX compilation, or universal resolution is made. The high-priority open obligation is still a genuine upper estimate for time-qualified deficiency or the actual small-target exceptions, now subject to these collective lower constraints. External reports of positive lower density of fixed-target predecessors, such as \cite{mazur}, are distinct from the present internal certificate and have not been independently rebuilt or assumed here.
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
