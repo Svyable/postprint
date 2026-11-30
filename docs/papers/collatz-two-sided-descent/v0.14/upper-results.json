@@ -1,0 +1,18 @@
+{
+  "exponent_interval": [
+    "7/8",
+    "219/250"
+  ],
+  "certified_deficit": "1/2000",
+  "parent_rows": 1062882,
+  "lift_rows": 3188646,
+  "min_rejection_margin": 1500022610830,
+  "rejecting_lift_counts": [
+    354032,
+    354318,
+    354532
+  ],
+  "min_weight": 1000000,
+  "max_weight": 450382770,
+  "weight_sha256": "210e52c3da1f10d852d32615b67ac8977865ea0a229ee87b529caafc7ec77817"
+}

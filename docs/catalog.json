@@ -159,12 +159,12 @@
       "type": "research note",
       "status": "working note",
       "formal_status": "restricted prose theorems and exact finite replay; no independent review or Lean verification; Collatz open",
-      "version": "v0.13",
+      "version": "v0.14",
       "date": "2026-11-29",
       "subjects": [
         "Mathematics"
       ],
-      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census. v0.9 proves finite-round dyadic block closure, ray composition, a fractional cut criterion, and exact d(35655)=135. v0.10 controls the growing-budget cutoff via classical logarithmic-form estimates, compresses count tuples, and reduces cut deficiency to the accelerated odd graph. v0.11 localizes the 17/20 predecessor count to every fixed binary–ternary residue class and gives a sufficient quantitative hitting-time criterion. v0.12 improves the internally replayed inverse-growth exponent to 863/1000 and proves time-tail amplification, a quantitative cut criterion and accelerated CRT and entropy controls. v0.13 derives logarithmic-depth inverse growth from a strict relative margin and an anchor-free small-target amplification criterion.",
+      "abstract": "A rectangular forward/inverse depth obstruction holds on explicit Chinese remainder classes. It yields a logarithmic lower barrier for shortest graph descent; a universal logarithmic upper bound remains conjectural. v0.2 adds exact eventual periodic classification and a profinite obstruction. v0.3 adds a complete block search, exact frontier through depth 81, and a greedy-policy falsifier. v0.4 adds cutoff-free parity replacement, exact synchronized density and permanent charge-class obstructions. v0.5 adds unequal-clock inverse minima, count-gap certificates and inverse-count rigidity. v0.6 audits 17/20 component growth, proves a quadratic critical-weight obstruction, and introduces anchored root-load accounting. v0.7 gives optimal anchored reachability and a compressed total-clock CRT obstruction. v0.8 adds an exact endpoint index, directed arithmetic rays, a residue-only anchoring obstruction, and a million-start census. v0.9 proves finite-round dyadic block closure, ray composition, a fractional cut criterion, and exact d(35655)=135. v0.10 controls the growing-budget cutoff via classical logarithmic-form estimates, compresses count tuples, and reduces cut deficiency to the accelerated odd graph. v0.11 localizes the 17/20 predecessor count to every fixed binary–ternary residue class and gives a sufficient quantitative hitting-time criterion. v0.12 improves the internally replayed inverse-growth exponent to 863/1000 and proves time-tail amplification, a quantitative cut criterion and accelerated CRT and entropy controls. v0.13 derives logarithmic-depth inverse growth from a strict relative margin and an anchor-free small-target amplification criterion. v0.14 improves the exact certificate to 0.872 (effective counting exponent 0.87201), improves depth constants, certifies a full-valuation upper obstruction at level thirteen, and extends amplification to moving smooth-modulus classes.",
       "url": "papers/collatz-two-sided-descent/",
       "latex": "papers/collatz-two-sided-descent/paper.tex",
       "bibtex": "papers/collatz-two-sided-descent/citation.bib",
@@ -179,19 +179,30 @@
         "unresolved": 46
       },
       "supplement": {
-        "url": "papers/collatz-two-sided-descent/v0.13/",
-        "latex": "papers/collatz-two-sided-descent/v0.13/paper.tex",
-        "bibtex": "papers/collatz-two-sided-descent/v0.13/citation.bib",
-        "claims": "papers/collatz-two-sided-descent/v0.13/claims.json",
-        "code": "papers/collatz-two-sided-descent/v0.13/audit.py",
-        "results": "papers/collatz-two-sided-descent/v0.13/results.json",
+        "url": "papers/collatz-two-sided-descent/v0.14/",
+        "latex": "papers/collatz-two-sided-descent/v0.14/paper.tex",
+        "claims": "papers/collatz-two-sided-descent/v0.14/claims.json",
+        "code": "papers/collatz-two-sided-descent/v0.14/audit.py",
+        "results": "papers/collatz-two-sided-descent/v0.14/results.json",
+        "certificate": "papers/collatz-two-sided-descent/v0.14/certificate.py",
+        "certificate_results": "papers/collatz-two-sided-descent/v0.14/certificate-results.json",
+        "upper": "papers/collatz-two-sided-descent/v0.14/upper.py",
+        "upper_results": "papers/collatz-two-sided-descent/v0.14/upper-results.json",
+        "upper_tail": "papers/collatz-two-sided-descent/v0.14/upper_tail.py",
         "verification": {
-          "growth_exponent": "863/1000",
-          "strict_rows": 1062882,
-          "relative_surplus": "3/1000000",
-          "tree_checks": 24,
-          "tree_edges": 8520,
-          "small_set_distance_checks": 8192
+          "growth_exponent": "109/125",
+          "effective_exponent": "87201/100000",
+          "positive_rows_per_certificate": 3188646,
+          "positive_certificates": 2,
+          "upper_parent_checks": 1062882,
+          "upper_lift_checks": 3188646,
+          "upper_interval": [
+            "7/8",
+            "219/250"
+          ],
+          "depth_multiplier": 463,
+          "route_cases": 4836,
+          "injectivity_classes": 403
         }
       },
       "supplements": [
@@ -378,6 +389,22 @@
             "cut_subset_checks": 277,
             "halfscale_starts": 65528,
             "crt_smaller_partner_checks": 197370
+          }
+        },
+        {
+          "url": "papers/collatz-two-sided-descent/v0.13/",
+          "latex": "papers/collatz-two-sided-descent/v0.13/paper.tex",
+          "bibtex": "papers/collatz-two-sided-descent/v0.13/citation.bib",
+          "claims": "papers/collatz-two-sided-descent/v0.13/claims.json",
+          "code": "papers/collatz-two-sided-descent/v0.13/audit.py",
+          "results": "papers/collatz-two-sided-descent/v0.13/results.json",
+          "verification": {
+            "growth_exponent": "863/1000",
+            "strict_rows": 1062882,
+            "relative_surplus": "3/1000000",
+            "tree_checks": 24,
+            "tree_edges": 8520,
+            "small_set_distance_checks": 8192
           }
         }
       ]

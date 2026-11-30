@@ -1,0 +1,9 @@
+{
+  "tail_upper": "675574155/33554432",
+  "per_row_reserve": "250",
+  "certified_full_deficit": "1/4000",
+  "exponent_interval": [
+    "7/8",
+    "219/250"
+  ]
+}

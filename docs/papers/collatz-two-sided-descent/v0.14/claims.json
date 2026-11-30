@@ -1,0 +1,40 @@
+{
+  "id": "PP-0008",
+  "version": "v0.14",
+  "date": "2026-11-29",
+  "status": "working note; exact finite certificates and restricted prose proofs; independent review pending",
+  "claims": [
+    {
+      "claim": "Exact positive certificate p=109/125 at modulus 3^13 with relative slack 1/4000",
+      "status": "exact computation; 3188646 rows, zero failures"
+    },
+    {
+      "claim": "Exact positive certificate p=87/100 with relative slack 3/2000",
+      "status": "exact computation; 3188646 rows, zero failures"
+    },
+    {
+      "claim": "Effective predecessor exponent 87201/100000; logarithmic-depth multipliers 2773 and 463",
+      "status": "proved consequence of strict surplus and stopped-tree argument, constants checked exactly"
+    },
+    {
+      "claim": "No positive one-step weight for p in [7/8,219/250] at ternary levels <=13, even with all valuations",
+      "status": "exact upper witness, 1062882 parents / 3188646 lifts, geometric tail proof; no exclusion beyond interval"
+    },
+    {
+      "claim": "Iterates of the same pessimistic minimum operator cannot overcome the upper witness",
+      "status": "monotonicity and homogeneity proof"
+    },
+    {
+      "claim": "Uniform injective routing into varying smooth-modulus classes",
+      "status": "prose proof; 4836 routes, 403 class injectivity checks"
+    },
+    {
+      "claim": "Time-tail amplification with moving classes and endpoint scaling exponent",
+      "status": "proved implication; upper-tail hypothesis not established"
+    },
+    {
+      "claim": "Scale-uniform exceptional upper bound and universal Collatz",
+      "status": "open"
+    }
+  ]
+}

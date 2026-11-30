@@ -1,0 +1,20 @@
+{
+  "route_cases": 4836,
+  "injectivity_classes": 403,
+  "max_exponent": 1419,
+  "depth_constants": [
+    {
+      "exponent": "109/125",
+      "surplus": "1/4000",
+      "mass_bound_constant": 3400,
+      "depth_multiplier": 2773
+    },
+    {
+      "exponent": "87/100",
+      "surplus": "3/2000",
+      "mass_bound_constant": 3300,
+      "depth_multiplier": 463
+    }
+  ],
+  "automatic_exponent_increment": "1/100000"
+}

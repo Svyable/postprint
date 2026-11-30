@@ -1,0 +1,30 @@
+{
+  "modulus": 1594323,
+  "cutoff": 36,
+  "scale": 1000000000,
+  "iterations": 100,
+  "rows": [
+    {
+      "exponent": "109/125",
+      "certified_surplus": "1/4000",
+      "rows": 3188646,
+      "weights": 1062882,
+      "min_weight": 1000000,
+      "max_weight": 433020087,
+      "min_margin": 294791422623,
+      "relative_margin": "306028535013/1042156450000000",
+      "weight_sha256": "d3db25a3d162db05630e4ab7dbba73df0a0dc112b13c1bfd59d00d893dd9ebc4"
+    },
+    {
+      "exponent": "87/100",
+      "certified_surplus": "3/2000",
+      "rows": 3188646,
+      "weights": 1062882,
+      "min_weight": 1000000,
+      "max_weight": 422515846,
+      "min_margin": 1598365616058,
+      "relative_margin": "7220025457249/4521055500000000",
+      "weight_sha256": "90a96290c2797c8379ddf87961fa564a0ac99ae98ebbd3abca69acc6345bfd93"
+    }
+  ]
+}

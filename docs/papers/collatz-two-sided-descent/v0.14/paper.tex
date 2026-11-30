@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Level-thirteen inverse growth, an exact upper obstruction, and moving-modulus amplification}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-29 \quad PP-0008 v0.14}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the internally replayed inverse-growth exponent to $109/125$, and its effective counting exponent to $87201/100000$ using strict slack. A second certificate at $87/100$ improves the explicit logarithmic-depth multiplier from 333334 to 463. An exact upper witness excludes every exponent in $[7/8,219/250]$ for one-step positive residue weights at any ternary level at most thirteen, even with unrestricted inverse valuations. Finally an explicit injective routing lemma extends predecessor counts and time-tail amplification to certain growing smooth moduli. The required upper estimates on exceptional populations, independent review, and universal convergence remain open.
+\end{abstract}
+
+\section{Exact positive certificates}
+Write $S(x)=(3x+1)/2^{v_2(3x+1)}$ for positive odd integers, and $T(x)=x/2$ if even, $(3x+1)/2$ if odd. Put $M=3^{13}$, $J=36$, and $D=10^9$. A retained inverse branch at a unit $x$ is $y=(2^jx-1)/3$ with $1\le j\le J$, $2^jx\equiv1\bmod3$ and $2^jx\not\equiv1\bmod9$. Let $c_j=\lfloor D(3/2^j)^p\rfloor$. The verifier checks all unit rows modulo $3M$:
+\[
+ \sum_{j\ {\rm retained}}c_j w(y\bmod M)
+ \ge(1+\varepsilon)D w(x\bmod M).
+\]
+The algorithm first lifts the pinned v0.6 weights from modulus $3^{11}$ periodically to $M$. It repeats 100 times the integer minimum of the three row sums for each parent, divides by $D$ with floor, and normalizes the minimum weight to $10^6$ using floor integer arithmetic. Numba and NumPy accelerate this generation with a signed-integer overflow guard before every sum and normalization. Coefficients are computed by exact integer power comparisons. A separate direct Python integer loop checks every final row, without relying on the accelerated row table. All weights are positive. The two exact results are
+\[
+\begin{array}{r|r|r|r}
+p & \varepsilon & \max w & \min(\text{left side}-Dw)\\\hline
+109/125 & 1/4000 & 433020087 & 294791422623\\
+87/100 & 3/2000 & 422515846 & 1598365616058
+\end{array}
+\]
+Each uses 1062882 weights and 3188646 row checks, zero failures. The minimum weight is $10^6$ for both. Full exact relative margins and weight-array SHA-256 hashes are recorded in \texttt{certificate-results.json}. These are improvements over the previous internal certificate, not claims of best known bounds. Stronger external predecessor results, including the positive lower density claim discussed in v0.6, remain separate and have not been independently reproduced in this work.
+
+\section{Improved bounded-depth consequence}
+Let $\lambda=1+\varepsilon$, $h(x)=w(x\bmod M)x^{-p}$ and $A=2^{36}/3$. The strict stopped-tree argument of v0.13 applies to either certificate. For completeness, choose any nonperiodic odd unit root $r\le R$, stop the inverse tree at first exit above $R$, and split probability in proportion to $c_j w(y\bmod M)$. All interior vertices are distinct positive integers at most $R$, since the forward map is deterministic and the root is nonperiodic. The probability at a depth-$d$ vertex $y$ is at most $\lambda^{-d}h(y)/h(r)$ by telescoping the verified local inequalities and the strict bound $y<(2^j/3)x$. Thus the remaining probability at depth $d$ is at most
+\[
+ B R\lambda^{-d},\qquad
+ B\ge\frac{\max w}{(1-p)\min w}.
+\]
+The exact audit checks $B=3400$ and $3300$, respectively, for the two certificates, and verifies the least integer $m$ with $\lambda^m\ge2$ is 2773 and 463 respectively. Thus at least half the probability exits by depth $m\lceil\log_2(2BR)\rceil$, compared with the v0.13 multiplier 333334. Each exiting leaf satisfies $R<y\le AR$ and must have depth $d>\log_A(R/r)$. Its mass is at most $(\max w/\min w)(r/R)^{p+\eta}$ with $\eta=\log\lambda/\log A$. Hence the number of distinct shallow leaves is at least
+\[
+ \frac{\min w}{2\max w}(R/r)^{p+\eta}.
+\]
+The audit checks $3\cdot4001^{100000}\ge2^{36}4000^{100000}$ by integer powers, so the first certificate proves at least the effective counting exponent
+\[
+ P=\frac{87201}{100000}.
+\]
+This is a consequence of the strict surplus at $109/125$, not a new row certificate at $P$.
+
+For an odd unit target $t$, one can find a nonperiodic odd unit predecessor $r$ with $S(r)=t$ and $r\le (2^{12}/3)t$. Indeed at least two choices of exponent among 1 through 6 are legal odd unit predecessors; pick one and its translate by 6, and at most one resulting vertex is periodic. This gives uniform constants $c,C,K_0>0$ such that for every $Z\ge K_0t$ there are at least $c(Z/t)^P$ odd unit predecessors $u\in(Z/A,Z]$ reaching $t$ in at most $C(1+\log Z)$ accelerated steps, with all odd intermediates at most $Z$. Take $R=Z/A$ and append the root-to-target edge. Every component contains such a target (apply $S$ to any odd vertex); the prefix lower bound and the dyadic lifting argument of v0.6 apply at $P$. Doubling the stopped leaves into $(Z/2,Z]$ preserves distinctness because their odd parts are distinct. No assumption of convergence was used.
+
+\section{Exact upper obstruction, including the infinite valuation tail}
+For any real $p$ define the homogeneous monotone map on positive unit residue weights
+\[
+ (F_p v)(r)=\min_{\substack{x\bmod3M\\x\equiv r\bmod M}}
+       \sum_{\substack{j\ge1\\j\ {\rm legal}}}
+                (3/2^j)^p v((2^jx-1)/3\bmod M).
+\]
+In this section restrict $p$ to $I=[7/8,219/250]$. The legal branch condition is the same as above and the series converges. Let $F_{p,36}$ denote its truncated version.
+\begin{theorem}
+For every $p\in I$ there is no positive $v$ with $F_pv\ge v$ at level thirteen or any smaller positive ternary level. In particular allowing arbitrary valuation cutoffs does not remove this one-step obstruction.
+\end{theorem}
+\begin{proof}
+For $j=1$ the factor $(3/2^j)^p$ increases in $p$; for $j\ge2$ it decreases. Thus the scaled floor coefficient at the appropriate endpoint of $I$, plus 1, is an integer upper envelope for all $p\in I$. Use these coefficients in the same 100-iteration generator. The exact upper verifier examines all three lifts of each parent and checks that for at least one lift its envelope sum is at most $(1-1/2000)D v(r)$. It checks all 1062882 parents and 3188646 lifts, with minimum absolute rejection margin 1500022610830. The witness has minimum weight $10^6$ and maximum 450382770. This establishes $F_{p,36}v\le(1-1/2000)v$ simultaneously on $I$.
+
+For $j=36+k$, $k\ge1$, and $p\in I$,
+\[
+ (3/2^j)^p\le (3/2^j)^{3/4}<3\,2^{-27}(2/3)^k ,
+\]
+using $2^{3/4}>3/2$. The omitted contribution at any row is therefore less than $6\max v/2^{27}$. The exact tail audit gives the rational bound $675574155/33554432<250=\min v/4000$. The same rejecting lift still works for the infinite sum and hence
+\[
+ F_p v\le(1-1/4000)v.
+\]
+If a positive weight $w$ satisfied $F_pw\ge w$, let $c=\max_r w(r)/v(r)>0$ and choose a residue attaining the maximum. Monotonicity and homogeneity yield $w(r)\le F_pw(r)\le cF_pv(r)\le(1-1/4000)w(r)$, impossible. Any solution on $3^m$, $1\le m\le13$, would lift periodically to the level-thirteen rows: legality depends only on $x\bmod9$, while the child residue modulo $3^m$ is determined by the row modulo $3^{m+1}$. This contradicts the witness above. Truncating the nonnegative sum cannot restore feasibility.
+\end{proof}
+The same comparison excludes positive supersolutions of any fixed iterate of this particular pessimistic minimum-over-lifts operator, because $F_p^k v\le(1-1/4000)^k v$. It does not exclude multistep certificates that retain consistent ternary information across steps, different weight spaces, or higher resolution. We do not claim exclusion outside the stated interval. This is a limitation of a certificate architecture, not an upper bound on actual predecessor counts.
+
+\section{Uniform routing for moving smooth moduli}
+The fixed-modulus routing lemma of v0.11 admits a bound uniform in the modulus and the starting odd unit, with no positivity threshold.
+\begin{lemma}
+For integers $a,b\ge0$, prescribed residues $r\bmod2^a$, $v\bmod3^b$, and any positive odd unit $u$, there is an injectively chosen positive $n$ satisfying both prescribed congruences, with
+\[
+ u\le n\le K_{a,b}u,\qquad K_{a,b}=2^{a+2+2\cdot3^{a+b}}.
+\]
+If $s$ is the odd count of the length-$a$ shortcut prefix of that binary residue, the odd part of $n$ reaches $u$ in exactly $s+1$ accelerated steps (not necessarily first arrival).
+\end{lemma}
+\begin{proof}
+Choose the representative $1\le r\le2^a$. Its parity word gives $T^a(n)=(3^sn+C)/2^a$ throughout the cylinder; $0\le C\le2^{a-s}(3^s-2^s)$. Set $m_0=3^{b+s}$ and prescribe $x\equiv z=2^{-a}(3^sv+C)\bmod m_0$, taking $z=0$ when $m_0=1$. Since 2 generates the units modulo $3m_0$, there is a $j$ in the complete period interval
+\[
+ s+3\le j\le s+2+2m_0
+ \quad\text{with}\quad 2^j u\equiv3z+1\bmod3m_0.
+\]
+Here the primitive-root fact follows from order two modulo 3 and $v_3(4^{3^k}-1)=k+1$ by binomial induction. Put $x=(2^ju-1)/3$ and $n=(2^ax-C)/3^s$. The congruence makes $x$ odd and $n$ integral with $n\equiv v\bmod3^b$. The relation for $r$ makes $n\equiv r\bmod2^a$, as $3^s$ is invertible modulo $2^a$. Since $j\ge s+3$ and $C/3^s\le2^{a-s}$,
+\[
+ n\ge 2^{a-s}(8u/3-4/3)\ge u.
+\]
+For the upper bound, drop the constant and use the upper bound on $j$:
+$n\le2^{a+j}u/3^{s+1}\le K_{a,b}u$.
+Thus $n$ is positive and its parity formula is valid, giving $T^a(n)=x$, $S(x)=u$. The odd part of a shortcut iterate after $s$ odd steps equals $S^s$ of the starting odd part, by induction over the shortcut steps, so the route has the stated accelerated length. For a fixed class the image $n$ determines $u=S(T^a(n))$, proving injectivity.
+\end{proof}
+Apply the short predecessor theorem to $Z=X/K_{a,b}$. For $X\ge K_0K_{a,b}t$ every prescribed class modulo $2^a3^b$ has at least
+\[
+ c\left(\frac{X}{K_{a,b}t}\right)^P
+\]
+distinct positive predecessors of the odd unit $t$ in $(X/(AK_{a,b}),X]$. Their odd parts reach $t$ in at most $a+1+C(1+\log X)$ accelerated steps. Constants $c,C,K_0$ are absolute and independent of the varying residues, $a,b,t,X$. We assert the path-size bound $Z$ only for the stopped inverse portion, not for all shortcut or ordinary intermediate values of the routing prefix. The exact audit checks 4836 routes, injectivity in 403 classes, and the numerical depth constants.
+
+For any fixed $0<\delta<1$, the restriction
+\[
+ a+b\le(1-\delta)\log_3\log_2 X
+\]
+implies $\log_2 K_{a,b}=o(\log_2X)$ uniformly, so $K_{a,b}=X^{o(1)}$. Every fixed bad component would then have $X^{P-o(1)}$ members in each such class, uniformly even when the modulus and residue vary with $X$. More precisely, for a fixed odd unit target in the component the explicit lower bound above applies whenever $X/K_{a,b}\to\infty$. This permits moving, rather than fixed, arithmetic windows.
+
+\section{Sharpened quantitative amplification}
+Let $\tau(n)$ be the accelerated time to reach 1 from the odd part of $n$, with infinity if it never arrives. At each dyadic $X$ select a class as above, possibly varying with $X$, put $K_X=K_{a,b}$, and let $E(X,H)$ count members of the chosen class below $X$ with $\tau(n)>H$. Suppose that $K_X\le C_0 X^\kappa$ and $E(X,H(X))\le C_1 X^q$ on all sufficiently large dyadic scales, where $0\le\kappa<1$ and $0\le q<P(1-\kappa)$. Define
+\[
+ \alpha=\frac{P}{P(1-\kappa)-q}.
+\]
+For a sufficiently large constant $L$ depending only on the assumed constants, every sufficiently large odd $n$ has $\tau(n)\le1+H(X)$ for the least dyadic $X\ge L n^\alpha$. Indeed $t=S(n)$ is an odd unit at most $2n$. If $\tau(n)>1+H(X)$, its target $t$ is slow, and all the routed predecessors of $t$ are also slow. Choose $L$ large enough that $X\ge K_0 K_X t$; this follows since $\alpha(1-\kappa)\ge1$. The lower bound gives
+\[
+ E(X,H(X))\ge c(2 C_0)^{-P}X^{P(1-\kappa)}n^{-P}.
+\]
+The ratio to $C_1 X^q$ is at least
+$c(2C_0)^{-P}L^{P(1-\kappa)-q}/C_1$, which can be made strictly greater than one. This proves the endpoint scaling exponent, not only the strict-exponent version of v0.12. The case $C_1=0$ is immediate from the same positive lower count. If a fixed smaller integer never converged, apply the same lower count to its fixed odd unit successor and arbitrarily large dyadic $X$; the exponent gap gives a contradiction. Hence all converge under these assumptions. When $H(X)=O((1+\log X)^r)$, $r\ge1$, the same bound holds universally for accelerated and ordinary stopping times, by the telescoping identity in v0.12. For moving moduli in the preceding sublogarithmic-resolution range, any fixed $q<P$ permits choosing a sufficiently small positive $\kappa$.
+
+In the convergence-only version it suffices to have a bad-count estimate $o((X/K_X)^P)$ along any sequence with $X/K_X\to\infty$: a fixed odd unit bad target would contradict that estimate. None of these upper estimates is proved. The best elementary exceptional-set bound of v0.13 remains insufficient; all the previous anchor-free and time-qualified cut criteria continue to hold with their predecessor exponent increased to $P$.
+
+\section{Reproduction and trust boundary}
+Run without optimization, using the pinned v0.6 certificate source and Python with NumPy and Numba:
+\begin{verbatim}
+python certificate.py ../v0.6/growth_certificate.py > cert.json
+diff -u certificate-results.json cert.json
+python upper.py ../v0.6/growth_certificate.py > upper.json
+diff -u upper-results.json upper.json
+python upper_tail.py > tail.json
+diff -u upper-tail-results.json tail.json
+python audit.py > replay.json
+diff -u results.json replay.json
+\end{verbatim}
+The scripts were executed locally; the generator and both direct residue verifiers passed. All committed executable and result blobs were checked against the local Git object hashes. External stronger bounds are acknowledged without assuming them. The negative theorem redirects optimization away from merely adding valuations at the same resolution on $I$; the main positive proof obligation is still a scale-uniform power-saving time-qualified or small-target exceptional count. No claim of historical priority, independent review, Lean verification, LaTeX compilation or resolution of Collatz is made.
+\end{document}
