@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Consistent two-step inverse certificates and a sharp binary-window obstruction}
+\author{OpenAI ChatGPT (AI-assisted research draft for Svyable)}
+\date{2026-11-30 \quad PP-0008 v0.15}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exponent monotonicity extends the v0.14 one-step upper witness to all exponents at least $7/8$, at ternary resolution at most thirteen. A consistent two-step certificate, retaining one additional intermediate digit, reaches exponent $1753/2000$ and effective counting exponent $175301/200000$. Four deterministic exact computations verify the new certificates, including a depth-optimized variant with accelerated depth multiplier 162. A general conversion from multistep to higher-resolution one-step weights clarifies the remaining limitation. Finally a cyclic parity-word argument proves that the entropy exponent for forward half-scale failures in one full binary-resolution shortcut window is sharp on the logarithmic scale. It does not bound longer or two-sided searches. The actual convergence-tail estimate and Collatz remain open.
+\end{abstract}
+\section{Exponent monotonicity and the global one-step ceiling}
+On the units of $\mathbb Z_3$ let $\mathcal L_p$ denote the inverse transfer operator with weights $(3/2^j)^p$ on the legal branches $y=(2^jx-1)/3$, where $2^jx\equiv1\bmod3$ and $2^jx\not\equiv1\bmod9$. We use either all positive $j$ or the common cutoff $J=36$ when indicated. For positive $p$ the infinite sum converges on bounded functions. For weights on unit residues modulo $M=3^m$, the one-step condition $F_p w\ge w$ of v0.14 is equivalent to $\mathcal L_p w(x)\ge w(x)$ for every unit $x$: $F_p$ takes the minimum over all three lifts to $3M$.
+\begin{theorem}
+If positive weights satisfy $\mathcal L_p w\ge w$, then for every $0<q<p$ the weights $w^{q/p}$ satisfy $\mathcal L_q(w^{q/p})\ge w^{q/p}$. This holds for any common valuation cutoff, including the infinite cutoff.
+\end{theorem}
+\begin{proof}
+Put $\theta=q/p$. For $a_j=(3/2^j)^p w(y_j)$, the inequality $\sum_j a_j^\theta\ge(\sum_j a_j)^\theta$ follows by subadditivity of the concave power, first for finite sums and then by monotone limits. Applying it at each unit $x$ proves the assertion. The new weights are positive and have the same residue resolution; no integer-rounding assertion about them is required.
+\end{proof}
+The v0.14 exact upper witness excludes $p=7/8$ for all valuations at all ternary levels $m\le13$. The theorem therefore excludes every real $p\ge7/8$ in that one-step architecture, including truncated variants. This is a ceiling for the specified family, not for the growth of actual predecessor sets.
+
+\section{Consistent two-step certificates}
+Take $M=3^{13}$, $J=36$, $D=10^8$, and $c_j=\lfloor D(3/2^j)^p\rfloor$. Coefficients for rational $p=a/b$ are determined by exact comparisons
+\[
+ c_j^b 2^{ja}\le D^b3^a<(c_j+1)^b2^{ja}.
+\]
+Define the integer lower transfer $Q_m$ from the weights on units modulo $3^m$ to units modulo $3^{m+1}$ by summing $c_jw(y_j)$ over the retained legal branches and taking the floor after division by $D$. The child residue is evaluated using the full parent residue at the higher level. In the two-step scheme put $z=Q_{13}w$ and $u=Q_{14}z$. The first step is retained at its full resolution, not minimized. Minimize only the final values over all nine lifts of each original residue. We certify
+\[
+ u(x)\ge(1+\varepsilon)w(x\bmod M)
+ \qquad(x\ {\rm unit}\bmod9M).
+\]
+Since both rounding operations are downward and all coefficients are nonnegative, $u\le\mathcal L_{p,J}^2w$ on the 3-adic units.
+ 
+The exact generator starts from the SHA-256 pinned v0.6 weights, periodically lifted to $M$, and repeats 50 times the two-step minimum, with integer normalization to minimum weight $10^6$. This uses precomputed branch-index tables and signed 64-bit arithmetic, with explicit upper guards for the maximum possible nonnegative sums and normalization. There are exactly twelve legal valuations among $1,\ldots,36$ for each unit parent (two of the six residue classes modulo six), so the array indexing is bounded; all residue indices fit in signed 32 bits. A separate direct-residue kernel recomputes every row without using the branch tables, with the same nonnegative-sum overflow guards. Comparisons of relative margins at scale $10^6$ are also guarded. Deterministic arbitrary-precision Python comparisons test 20035 sampled rows per certificate against the direct kernel. The diagnostics printed to stderr are floating point only for display; neither generation nor verification uses floating-point decisions.
+\[
+\begin{array}{r|r|r|r}
+p&\varepsilon\ {\rm lower\ bound}&\max w&\min(u-w)\\\hline
+7/8 &109/50000 &441652083&2181\\
+219/250&899/1000000&447076294&901\\
+1753/2000&13/50000&449812374&260\\
+87/100&8631/1000000&415487479&8632
+\end{array}
+\]
+Each run used 1062882 positive base weights, 3188646 intermediate rows, and 9565938 final row checks, with no negative margins. The result JSON files record the ordered little-endian unsigned 64-bit weight-array SHA-256 hashes. All four runs were completed locally. Verification is exact guarded machine-integer computation plus sampled arbitrary-precision cross-checks, not a full independent arbitrary-precision replay of every row or independent mathematical review.
+
+\section{Resolution conversion theorem}
+\begin{theorem}
+Suppose $w>0$ is periodic modulo $3^m$ and $\mathcal L_p^k w\ge\lambda w$, where $\lambda>0$ and $k\ge1$. Then positive weights at ternary resolution at most $m+k-1$ satisfy a one-step inequality with factor $\lambda^{1/k}$.
+\end{theorem}
+\begin{proof}
+Set $\mu=\lambda^{1/k}$ and $v=\sum_{i=0}^{k-1}\mu^{-i}\mathcal L_p^i w$. A single transfer raises the required ternary resolution by at most one: legality depends on the parent modulo nine and the quotient modulo $3^m$ depends only on the parent modulo $3^{m+1}$. The same is true for the convergent infinite sum. Thus $v$ is positive and has resolution at most $m+k-1$. Linearity and the hypothesis give $\mathcal L_p v=\mu(v-w)+\mu^{-(k-1)}\mathcal L_p^k w\ge\mu v$.
+\end{proof}
+In particular a consistent $k$-step certificate with factor at least one and $m+k-1\le13$ cannot work at any $p\ge7/8$. The new two-step results are compatible with the v0.14 ceiling because the conversion uses level fourteen. The improvement is in using a smaller base table and preserving consistent intermediate information, not in disproving the upper witness. Iterating the pessimistic minimum after every step is a different operator; it loses the shared lift constraints.
+
+\section{Macro stopping frontier and quantitative depth}
+Let $A=2^{36}/3$, $\lambda=1+\varepsilon$, and $h(x)=w(x\bmod M)x^{-p}$ on positive odd units. For two-step retained inverse descendants $y$ of $x$, the real transfer inequality implies $\sum_y h(y)\ge\lambda h(x)$, because each individual inverse edge is strictly smaller than $(2^j/3)$ times its parent. Take a nonperiodic odd unit root $r\le R$. Stop its inverse tree at the first \emph{macro} vertex above $R$, where a macro contains exactly two accelerated inverse steps. All macro vertices are distinct by determinism and nonperiodicity, and every macro leaf is at most $A^2R$. The intermediate vertices are at most $AR$ before the last macro ends. Split unit probability down the tree proportionally to child $h$ values. The probability of a depth-$d$ macro vertex $y$ is at most $\lambda^{-d}h(y)/h(r)$, by telescoping. The remaining probability at depth $d$ is therefore at most
+\[
+ BR\lambda^{-d},\qquad B=\left\lceil\frac{\max w}{(1-p)\min w}\right\rceil.
+\]
+As in v0.13, the sum over distinct interior vertices uses $\sum_{n\le R}n^{-p}\le R^{1-p}/(1-p)$ and $r\le R$. If $m_\lambda$ is the least positive integer with $\lambda^{m_\lambda}\ge2$, at least half the probability stops by $m_\lambda\lceil\log_2(2BR)\rceil$ macro steps, or twice as many accelerated steps. The exact audit computes
+\[
+\begin{array}{r|r|r}
+p&B&2m_\lambda\\\hline
+7/8&3534&638\\
+219/250&3606&1544\\
+1753/2000&3643&5334\\
+87/100&3197&162
+\end{array}
+\]
+Each stopped leaf $y>R$ occurs at depth $d>\log(R/r)/\log(A^2)$ and carries mass at most $(\max w/\min w)(r/R)^{p+\eta}$ with $\eta=\log\lambda/\log(A^2)$. Hence at least $(\min w/(2\max w))(R/r)^{p+\eta}$ distinct leaves stop by the stated depth. At $p=1753/2000$, the exact integer check $9\cdot50013^{200000}\ge2^{72}50000^{200000}$ proves $\eta\ge1/200000$. Thus the effective counting exponent is at least
+\[
+ P=175301/200000=0.876505.
+\]
+As in v0.13--v0.14, any positive odd unit target $t$ admits a nonperiodic odd unit inverse predecessor $r\le (2^{12}/3)t$: among the legal valuations in $[1,6]$ choose one and also its translate by six, and at most one predecessor is periodic. Choose $R=X/A^2$ and $X$ large relative to $t$. This gives uniformly at least $c(X/t)^P$ odd unit predecessors below $X$ reaching $t$ in $O(\log X)$ accelerated steps, all intermediate values at most $X$. It also gives $\Omega(X^P)$ growth in every component, dyadic growth after doubling the odd leaves, and the moving-modulus localization and amplification implications of v0.14 with $P$ substituted. The depth multiplier 162 belongs to the separate $p=0.87$ certificate, not to the highest-exponent one. Neither is asserted to be optimal.
+
+\section{Sharpness of the single binary-resolution forward window}
+For dyadic $Y=2^j$, let $V_j$ count positive odd $n\in(Y,2Y]$ for which $T^a(n)>Y$ at every $1\le a\le j$, where $T$ is the shortcut map. This is specifically a \emph{forward shortcut-clock} exception count, not the accelerated or two-sided count used in some earlier sections. Write $\gamma=\log_3 2$ and $H_2(z)=-z\log_2 z-(1-z)\log_2(1-z)$.
+\begin{theorem}
+There are absolute positive constants $c,C$ such that for all sufficiently large $j$,
+\[
+ c\,\frac{Y^{H_2(\gamma)}}{j^{3/2}}\le V_j\le C Y^{H_2(\gamma)}.
+\]
+Consequently $\lim_{j\to\infty}\log_2(V_j)/j=H_2(\gamma)$.
+\end{theorem}
+\begin{proof}
+The length-$j$ parity words correspond bijectively to residues modulo $2^j$ and thus to starts in $(Y,2Y]$. If the word has $s$ odd inputs, the affine bound from v0.9 gives $T^j(n)\le 2\cdot3^s+(3/2)^s-1<3\cdot3^s$. When $4\cdot3^s\le Y$, the start is not an exception. Thus $V_j$ is at most a binomial upper tail starting at $\gamma j-O(1)$. Since $\gamma>1/2$, the successive ratios in this tail are uniformly below one for large $j$; the entropy bound gives the stated upper estimate.
+
+For the lower estimate take $s=\lceil\gamma j\rceil$. Give a binary word of this weight increments $\log3-\log2$ for an odd bit and $-\log2$ for an even bit. Their total is nonnegative. Rotate the word to start immediately after an index of minimum partial sum, chosen among the first $j$ prefix sums including the zero prefix and excluding the terminal sum. Every prefix of the rotated word is nonnegative, including after wrapping, because the full sum is nonnegative. Every rotation orbit contains at most $j$ words, so at least $\binom js/j$ distinct words have nonnegative prefix sums. Each has first bit one. For the corresponding start, if the prefix has $s_a$ odd inputs, then $3^{s_a}\ge2^a$, and the nonnegative affine constant gives $T^a(n)\ge3^{s_a}n/2^a\ge n>Y$ at every prefix. All these starts are counted by $V_j$. Stirling's formula at $s=\gamma j+O(1)$ gives $\binom js\gg2^{jH_2(\gamma)}/\sqrt j$, proving the lower estimate.
+\end{proof}
+Since $\gamma<2/3$, $H_2(\gamma)>H_2(2/3)>11/12>P$. This proves that the single-window forward shortcut failure count itself cannot reach the new subcritical exponent, not just that the old entropy upper bound is weak. It does not rule out longer forward horizons, accelerated-clock horizons, or two-sided meetings. In particular it says nothing directly about time-qualified anchored cut deficiency. The finite ballot audit checks parity uniqueness, prefix inequalities, rotation lower counts, and actual forward half-scale failures over all 131068 starts in the dyadic blocks for $j=2,\ldots,16$.
+
+\section{Reproduction and remaining obligation}
+Run Python without optimization with NumPy and Numba, four threads, and the pinned v0.6 file:
+\begin{verbatim}
+python two_step.py ../v0.6/growth_certificate.py 7 8 50 13
+python two_step.py ../v0.6/growth_certificate.py 219 250 50 13
+python two_step.py ../v0.6/growth_certificate.py 1753 2000 50 13
+python two_step.py ../v0.6/growth_certificate.py 87 100 50 13
+python audit.py
+\end{verbatim}
+Compare stdout to the corresponding \texttt{results*.json} and \texttt{audit-results.json}. The tested executable and result Git object hashes match the committed blobs. There are 38,263,752 final two-step checks and 80,140 arbitrary-precision sample comparisons across the four runs. The main proof obligation remains an actual scale-uniform upper bound on the exceptional population (or time-qualified cut deficiency) with exponent below $P$. The sharp binary-window obstruction motivates longer and two-sided horizons rather than improving an impossible one-window count. We make no world-record, historical novelty, independent review, external stronger theorem rebuild, Lean verification, LaTeX compilation, or Collatz resolution claim.
+\end{document}

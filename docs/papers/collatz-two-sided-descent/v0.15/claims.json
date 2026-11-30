@@ -1,0 +1,32 @@
+{
+  "id": "PP-0008",
+  "version": "v0.15",
+  "date": "2026-11-30",
+  "status": "working note; exact finite certificates and restricted prose proofs; independent review pending",
+  "claims": [
+    {
+      "claim": "One-step feasibility monotone downward in exponent; v0.14 obstruction extends to all p>=7/8 at level <=13",
+      "status": "prose proof from v0.14 upper witness"
+    },
+    {
+      "claim": "Four consistent two-step certificates at p=.875,.876,.8765,.87",
+      "status": "exact guarded integer computation; 9565938 final checks each, no negative margins; 20035 arbitrary-precision samples each"
+    },
+    {
+      "claim": "Consistent k-step weights convert to one-step weights at level m+k-1",
+      "status": "prose proof"
+    },
+    {
+      "claim": "Effective exponent 175301/200000 and depth-optimized multiplier 162 at p=.87",
+      "status": "prose consequence and exact constant audit"
+    },
+    {
+      "claim": "One full binary-resolution forward shortcut exception exponent is H2(log_3 2) on logarithmic scale",
+      "status": "prose proof by cyclic rotation; 131068 finite starts"
+    },
+    {
+      "claim": "Scale-uniform subcritical exceptional estimate and Collatz",
+      "status": "open"
+    }
+  ]
+}

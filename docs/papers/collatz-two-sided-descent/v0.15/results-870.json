@@ -1,0 +1,17 @@
+{
+  "exponent": "87/100",
+  "level": 13,
+  "cutoff": 36,
+  "scale": 100000000,
+  "iterations": 50,
+  "weights": 1062882,
+  "first_rows": 3188646,
+  "second_rows": 9565938,
+  "failures": 0,
+  "min_margin": 8632,
+  "relative_margin_lower": "8631/1000000",
+  "min_weight": 1000000,
+  "max_weight": 415487479,
+  "python_sample_checks": 20035,
+  "weight_sha256": "18e90ba35530e813fa83b99ffd9b6280e5ceb9cc3fb3a44ad2376201b6e7f7a7"
+}

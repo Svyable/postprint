@@ -1,0 +1,140 @@
+{
+  "depth": [
+    {
+      "exponent": "7/8",
+      "slack": "109/50000",
+      "mass_bound_constant": 3534,
+      "macro_depth_multiplier": 319,
+      "accelerated_depth_multiplier": 638
+    },
+    {
+      "exponent": "219/250",
+      "slack": "899/1000000",
+      "mass_bound_constant": 3606,
+      "macro_depth_multiplier": 772,
+      "accelerated_depth_multiplier": 1544
+    },
+    {
+      "exponent": "1753/2000",
+      "slack": "13/50000",
+      "mass_bound_constant": 3643,
+      "macro_depth_multiplier": 2667,
+      "accelerated_depth_multiplier": 5334
+    },
+    {
+      "exponent": "87/100",
+      "slack": "8631/1000000",
+      "mass_bound_constant": 3197,
+      "macro_depth_multiplier": 81,
+      "accelerated_depth_multiplier": 162
+    }
+  ],
+  "effective_exponent": "175301/200000",
+  "ballot": [
+    {
+      "j": 2,
+      "s": 2,
+      "words_at_count": 1,
+      "nonnegative_prefix_words": 1,
+      "forward_exceptions": 1
+    },
+    {
+      "j": 3,
+      "s": 2,
+      "words_at_count": 3,
+      "nonnegative_prefix_words": 1,
+      "forward_exceptions": 2
+    },
+    {
+      "j": 4,
+      "s": 3,
+      "words_at_count": 4,
+      "nonnegative_prefix_words": 2,
+      "forward_exceptions": 4
+    },
+    {
+      "j": 5,
+      "s": 4,
+      "words_at_count": 5,
+      "nonnegative_prefix_words": 3,
+      "forward_exceptions": 7
+    },
+    {
+      "j": 6,
+      "s": 4,
+      "words_at_count": 15,
+      "nonnegative_prefix_words": 3,
+      "forward_exceptions": 12
+    },
+    {
+      "j": 7,
+      "s": 5,
+      "words_at_count": 21,
+      "nonnegative_prefix_words": 7,
+      "forward_exceptions": 18
+    },
+    {
+      "j": 8,
+      "s": 6,
+      "words_at_count": 28,
+      "nonnegative_prefix_words": 12,
+      "forward_exceptions": 41
+    },
+    {
+      "j": 9,
+      "s": 6,
+      "words_at_count": 84,
+      "nonnegative_prefix_words": 12,
+      "forward_exceptions": 63
+    },
+    {
+      "j": 10,
+      "s": 7,
+      "words_at_count": 120,
+      "nonnegative_prefix_words": 30,
+      "forward_exceptions": 120
+    },
+    {
+      "j": 11,
+      "s": 7,
+      "words_at_count": 330,
+      "nonnegative_prefix_words": 30,
+      "forward_exceptions": 210
+    },
+    {
+      "j": 12,
+      "s": 8,
+      "words_at_count": 495,
+      "nonnegative_prefix_words": 85,
+      "forward_exceptions": 364
+    },
+    {
+      "j": 13,
+      "s": 9,
+      "words_at_count": 715,
+      "nonnegative_prefix_words": 173,
+      "forward_exceptions": 683
+    },
+    {
+      "j": 14,
+      "s": 9,
+      "words_at_count": 2002,
+      "nonnegative_prefix_words": 173,
+      "forward_exceptions": 1214
+    },
+    {
+      "j": 15,
+      "s": 10,
+      "words_at_count": 3003,
+      "nonnegative_prefix_words": 476,
+      "forward_exceptions": 2205
+    },
+    {
+      "j": 16,
+      "s": 11,
+      "words_at_count": 4368,
+      "nonnegative_prefix_words": 961,
+      "forward_exceptions": 4138
+    }
+  ]
+}
