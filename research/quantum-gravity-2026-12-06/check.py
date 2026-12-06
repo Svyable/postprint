@@ -94,5 +94,4 @@ def main():
     assert all(a>b for a,b in zip(vals,vals[1:]))
     print('All asserted checks passed.')
 
-
 if __name__=='__main__': main()
