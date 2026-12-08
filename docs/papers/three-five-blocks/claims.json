@@ -1,0 +1,28 @@
+{
+  "paper": "PP-0015",
+  "version": "v1.0",
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "Exactly two admissible square triples end at most at 52, and the least endpoint is 52.",
+      "evidence": "finite mathematical proof and exact computational replay",
+      "proof": "index.html#proof",
+      "formal_status": "uncompiled candidate"
+    },
+    {
+      "id": "C02",
+      "statement": "Any valid threshold in Erdős #930 for three intervals is at least six.",
+      "evidence": "consequence of C01",
+      "dependencies": [
+        "C01"
+      ],
+      "proof": "index.html#context"
+    },
+    {
+      "id": "C03",
+      "statement": "Priority and infinitude are unresolved.",
+      "evidence": "limited literature review",
+      "proof": "index.html#context"
+    }
+  ]
+}

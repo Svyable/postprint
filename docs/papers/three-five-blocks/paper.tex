@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Three disjoint blocks of five consecutive integers: the least endpoint}
+\author{Sven Hardy Benson\\\small Postprint PP-0015 --- research with AI assistance}
+\date{8 December 2026 --- v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two examples of square products of three disjoint blocks of five consecutive positive integers, and classify all such products whose largest endpoint is at most 52. In particular, the minimum possible largest endpoint is 52. The proof is a finite squarefree-kernel calculation, with an exhaustive integer-square-root replay. This is a finite result, not an infinitude theorem or a resolution of Erd\H{o}s Problem 930.
+\end{abstract}
+\section{Statement}
+Write $B(a)=\prod_{j=0}^{4}(a+j)$.
+\begin{theorem}
+Let $a,b,c$ be positive integers with $a+5\le b$, $b+5\le c$ and $c+4\le52$. Then $B(a)B(b)B(c)$ is a square if and only if
+\[
+(a,b,c)\in\{(4,13,48),(5,13,48)\}.
+\]
+Consequently the least possible largest endpoint of three disjoint positive five-element intervals with square product is 52.
+\end{theorem}
+\begin{proof}
+Direct multiplication gives
+\begin{align*}
+B(4)B(13)B(48)&=1247500800^2,\\
+B(5)B(13)B(48)&=1871251200^2.
+\end{align*}
+For completeness, let $K(a)$ be the squarefree part of $B(a)$. For squarefree $u,v$ let $u\odot v=uv/\gcd(u,v)^2$. By unique factorization, the product of three blocks is a square exactly when $K(a)\odot K(b)=K(c)$.
+
+Each prime greater than 26 and at most 52 divides only itself in $[1,52]$, with exponent one. Since the blocks are disjoint, no selected block may contain any of $29,31,37,41,43,47$. The remaining starts and kernels are:
+\begin{center}
+\begin{tabular}{rr|rr}
+\toprule
+$a$ & $K(a)$ & $a$ & $K(a)$\\ \midrule
+1&30&14&1785\\
+2&5&15&9690\\
+3&70&16&3230\\
+4&105&17&67830\\
+5&105&18&21945\\
+6&210&19&1009470\\
+7&385&20&8855\\
+8&165&21&1771\\
+9&4290&22&19734\\
+10&15015&23&299\\
+11&10010&24&91\\
+12&910&32&19635\\
+13&46410&48&442\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each pair $a<b$ in the table, compute $K(a)\odot K(b)$ and retain only table entries $c>b$ having that kernel. The resulting triples are
+\[
+(2,20,21),\ (4,13,48),\ (5,13,48),\ (8,10,24).
+\]
+The first and last violate disjointness. The middle two satisfy every hypothesis and both end at 52. The table and pair comparison are reproduced by the accompanying verifier. For an alternative exhaustive calculation, $(a,b,c)\mapsto(a,b-4,c-8)$ bijects admissible triples with increasing triples from 1 through 40. There are $\binom{40}{3}=9880$ such triples. Exact integer-square-root testing of every product gives the same two witnesses.
+\end{proof}
+\section{Context and limitations}
+Bennett and van Luijk~\cite{bvl} reported in their concluding remarks that they knew of no solutions with common block length five and at most three blocks. The exhibited triples address that existence question. Their 2012 remark does not establish current priority; subsequent work by Y{\i}ld{\i}z and G\"urel~\cite{yg} has not been reviewed in full. We make no priority or infinitude claim. For Erd\H{o}s Problem 930, this forces any valid threshold for three intervals to be at least six, but does not establish the existence of a threshold.
+
+\section{Reproducibility and attribution}
+Run \texttt{python3 verify.py} from the paper directory. The verifier uses standard-library exact integer arithmetic and two distinct algorithms. A companion Lean source is included as an uncompiled proof candidate; no kernel or Comparator certificate is claimed. The pinned original research record is \url{https://github.com/Svyable/formal-conjectures/tree/6345b2f727601cf338ed0db84b8168bf1e387af0/research/erdos930/three-five-blocks}. Project direction and attribution: Sven Hardy Benson (Svyable). ChatGPT assisted substantially in discovery, computation, writing and formalization. Independent expert review is pending. Released under the repository's MIT license. Canonical record: \url{https://svyable.github.io/postprint/papers/three-five-blocks/}.
+\begin{thebibliography}{9}
+\bibitem{bvl} M. A. Bennett and R. van Luijk, Squares from blocks of consecutive integers: a problem of Erd\H{o}s and Graham, \emph{Indagationes Mathematicae} 23 (2012), 123--127. \href{https://doi.org/10.1016/j.indag.2011.11.002}{doi:10.1016/j.indag.2011.11.002}.
+\bibitem{yg} M. Y{\i}ld{\i}z and F. G\"urel, On a Problem of Erd\H{o}s and Graham, \emph{Bulletin of the Brazilian Mathematical Society} 51 (2020), 397--415. \href{https://doi.org/10.1007/s00574-019-00158-9}{doi:10.1007/s00574-019-00158-9}.
+\end{thebibliography}
+\end{document}
