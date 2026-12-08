@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "PP-0013",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Canonical bounded-degree rational representation",
+      "status": "unconditional prose proof; established rational reconstruction framework",
+      "anchor": "#representation"
+    },
+    {
+      "id": "C02",
+      "title": "Exact witness multiplicity",
+      "status": "unconditional prose proof",
+      "anchor": "#fibers"
+    },
+    {
+      "id": "C03",
+      "title": "Exact smoothness counts via truncated Euler product",
+      "status": "unconditional prose proof; finite audit",
+      "anchor": "#counts"
+    },
+    {
+      "id": "C04",
+      "title": "Deterministic subexponential relation generation and DLP",
+      "status": "open",
+      "anchor": "#limits"
+    }
+  ]
+}

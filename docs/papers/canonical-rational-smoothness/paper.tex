@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\title{Canonical rational reconstruction and exact smoothness counts}
+\author{Postprint research reconstruction}
+\date{7 December 2026 --- PP-0013, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the established rational reconstruction framework to derive exact witness fibers and a modulus-independent count of field elements with smooth bounded-degree numerator and denominator. A truncated Euler product computes the count without field enumeration. This removes a population-level smoothness heuristic, not the deterministic relation-generation or DLP problem.
+\end{abstract}
+\section{Canonical reconstruction}
+Let $p$ be prime and $f\in\mathbb F_p[X]$ monic irreducible of degree $d\ge1$. Put $K=\mathbb F_p[X]/(f)$. Fix $a,b\ge0$, $a+b=d-1$. Each nonzero $x\in K$ has exactly one pair $(A_0,B_0)$ of nonzero polynomials with $\deg A_0\le a,\deg B_0\le b$, $\gcd(A_0,B_0)=1$, $B_0$ monic, and $A_0=xB_0\bmod f$.
+\begin{proof}
+The coefficient equation $A-xB=0\bmod f$ is linear in $d+1$ coefficients and has $d$ equations, hence a nonzero solution. Neither polynomial can vanish alone since $x$ is nonzero and the degree bounds are below $d$. Divide by their gcd (invertible modulo $f$) and normalize the denominator to monic. For two solutions, $f$ divides $A_1B_2-A_2B_1$ of degree at most $a+b<d$, so it vanishes as a polynomial. Coprimality and monicity imply equality.
+\end{proof}
+A matrix constructed from the residues of $1,X,\ldots,X^a$ and $-x,-xX,\ldots,-xX^b$ gives a nonzero kernel vector by ordinary Gaussian elimination; polynomial gcd and normalization finish reconstruction in polynomially many field operations. The lab uses small-field arithmetic and trial inversion only; standard Euclidean inversion gives polynomial bit complexity in $\log p$.
+\section{Exact fibers}
+Every nonzero solution pair is $(CA_0,CB_0)$, by the cross-product identity and coprimality. Conversely every nonzero $C$ of degree at most $t=\min(a-\deg A_0,b-\deg B_0)$ is valid. Hence the solution space, including zero, has dimension $t+1$, and exactly $p^{t+1}-1$ nonzero witnesses. This is independent of the chosen basis of the kernel.
+\section{Exact smoothness population}
+A polynomial is $k$-smooth here if every monic irreducible factor has degree at most $k$; nonzero constants are smooth for all $k\ge0$. Write $I_j$ for the number of monic irreducibles of degree $j$ over $\mathbb F_p$. The identity $p^n=\sum_{j\mid n}j I_j$ follows from the factorization of $X^{p^n}-X$ into precisely the distinct monic irreducibles whose degrees divide $n$. It determines $I_j$ recursively.
+Define the formal bivariate series
+\[
+G_k(u,v)=\prod_{j=1}^{k}
+\left(1+\frac{u^j}{1-u^j}+\frac{v^j}{1-v^j}\right)^{I_j}.
+\]
+Unique factorization and coprimality mean that each irreducible can appear in the monic numerator, in the monic denominator, or in neither, but never in both. The three possibilities give the factor in parentheses; the product counts monic coprime smooth pairs by their two degrees. The original numerator has an additional $p-1$ nonzero scalar choices. Therefore the exact number of nonzero field elements whose canonical pair is $k$-smooth on both sides is
+\[
+N_k=(p-1)\sum_{i=0}^a\sum_{j=0}^b [u^iv^j]G_k(u,v).
+\]
+The reconstruction bijection proves that this count is independent of $f$. The probability for a uniformly sampled nonzero field element is exactly $N_k/(p^d-1)$. This statement neither assumes independent numerator and denominator smoothness nor gives a deterministic way to find a smooth representative of an arbitrary target after multiplication by prescribed shifts.
+Truncate the series to degrees at most $(a,b)$ after every multiplication, and exponentiate each factor by repeated squaring using the integer $I_j$. Terms of degree above the truncation cannot contribute later. The number of field-degree classes is at most $d$; exponent bit lengths are $O(d\log p)$; naive multiplication of truncated arrays uses polynomially many integer operations in $d$ per step. Coefficients are nonnegative and bounded by the corresponding unrestricted counts of monic pairs, of bit length $O(d\log p)$. This gives polynomial bit complexity in $d,\log p$ using standard integer arithmetic, without enumerating field elements or irreducibles. The reference lab caps degrees and prime size; its trial primality test is not part of the asymptotic bound (the theorem assumes prime $p$).
+\section{Verification and limitations}
+Run \texttt{node audit.js}. The independent small-domain oracle enumerates every bounded pair and tests the residue equation directly, then tests gcd and monicity and enumerates small polynomial divisors to classify smoothness. Results and exact 64-degree counts are in results.json. These are algebraic counts, not runtime measurements. The field enumeration and trial factoring in the audit are intentionally tiny-domain methods, not efficient reconstruction or DLP algorithms.
+A known-log smooth factor base would give a linear combination of those logarithms for a smooth pair. Computing the base logarithms and deterministically finding enough useful relations or smooth shifts are separate problems. Neither is established here; elliptic-curve DLP is not addressed by the multiplicative-field theorem. No claimed subexponential DLP algorithm, independent peer review, priority or proof-assistant verification.
+\section{References}
+\href{https://www.cecm.sfu.ca/CAG/papers/fastRFR.pdf.old}{Fast Rational Function Reconstruction}, established reconstruction framework.
+\href{https://eprint.iacr.org/2021/1140}{Computing Discrete Logarithms}, context for index calculus and smoothness.
+Postprint PP-0012, \href{https://github.com/Svyable/postprint/tree/main/docs/papers/sparse-affine-collision-scores}{Event-driven exact collision scores for affine factor bases}. AI-assisted derivation and implementation; no priority claim.
+\end{document}

@@ -1,0 +1,58 @@
+{
+  "fields": 110,
+  "degree_splits": 356,
+  "target_reconstructions": 26380,
+  "explicit_pair_witnesses": 85594,
+  "fiber_checks": 26380,
+  "smooth_count_checks": 1156,
+  "mismatches": 0,
+  "scope": "All monic irreducible moduli over F2 (degree <=6), F3 (<=4), F5 (<=3); every split a+b=d-1, every nonzero residue; direct pair enumeration, canonical uniqueness, nullity and exact smooth counts.",
+  "examples": [
+    {
+      "p": 2,
+      "d": 64,
+      "a": 31,
+      "b": 32,
+      "k": 2,
+      "count": "54640",
+      "fraction": 2.962040335230398e-15
+    },
+    {
+      "p": 2,
+      "d": 64,
+      "a": 31,
+      "b": 32,
+      "k": 4,
+      "count": "331402043",
+      "fraction": 1.7965340749336728e-11
+    },
+    {
+      "p": 2,
+      "d": 64,
+      "a": 31,
+      "b": 32,
+      "k": 8,
+      "count": "1197393240781434",
+      "fraction": 0.00006491081764873447
+    },
+    {
+      "p": 2,
+      "d": 64,
+      "a": 31,
+      "b": 32,
+      "k": 16,
+      "count": "2064007832217996355",
+      "fraction": 0.1118900887858924
+    },
+    {
+      "p": 2,
+      "d": 64,
+      "a": 31,
+      "b": 32,
+      "k": 32,
+      "count": "18446744073709551615",
+      "fraction": 1
+    }
+  ],
+  "execution": "Same JavaScript function bodies executed during authoring; integer counts use BigInt. Example fractions are rounded for presentation. No timing benchmark or Lean build."
+}

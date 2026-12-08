@@ -3,6 +3,35 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0013",
+      "slug": "canonical-rational-smoothness",
+      "title": "Canonical rational reconstruction and exact smoothness counts",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional prose proofs; established reconstruction framework; finite audit; not Lean-verified",
+      "version": "v0.1",
+      "date": "2026-12-07",
+      "subjects": [
+        "Mathematics",
+        "Security"
+      ],
+      "abstract": "Polynomial-time canonical bounded-degree representations, exact witness fibers, and modulus-independent smoothness counts for extension fields.",
+      "url": "papers/canonical-rational-smoothness/",
+      "latex": "papers/canonical-rational-smoothness/paper.tex",
+      "bibtex": "papers/canonical-rational-smoothness/citation.bib",
+      "code": "papers/canonical-rational-smoothness/audit.js",
+      "results": "papers/canonical-rational-smoothness/results.json",
+      "claims": "papers/canonical-rational-smoothness/claims.json",
+      "related_papers": [
+        "PP-0012"
+      ],
+      "verification": {
+        "target_reconstructions": 26380,
+        "smooth_count_checks": 1156,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0012",
       "slug": "sparse-affine-collision-scores",
       "title": "Event-driven exact collision scores for affine factor bases",
@@ -25,7 +54,8 @@
       "certificate": "papers/sparse-affine-collision-scores/certificate.json",
       "related_papers": [
         "PP-0005",
-        "PP-0006"
+        "PP-0006",
+        "PP-0013"
       ],
       "verification": {
         "instances": 1314,
