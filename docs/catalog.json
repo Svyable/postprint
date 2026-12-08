@@ -3,6 +3,36 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0015",
+      "slug": "three-five-blocks",
+      "title": "Three disjoint blocks of five consecutive integers: the least endpoint",
+      "type": "research note",
+      "status": "preprint",
+      "formal_status": "exact finite proof and two arithmetic algorithms; Lean source uncompiled; independent review and originality pending",
+      "version": "v1.0",
+      "date": "2026-12-08",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "subjects": [
+        "Mathematics"
+      ],
+      "abstract": "Exact classification of square products of three disjoint five-element intervals ending at most at 52; two witnesses and the sharp least endpoint.",
+      "url": "papers/three-five-blocks/",
+      "latex": "papers/three-five-blocks/paper.tex",
+      "bibtex": "papers/three-five-blocks/citation.bib",
+      "code": "papers/three-five-blocks/verify.py",
+      "lean": "papers/three-five-blocks/ThreeFiveBlocks.lean",
+      "claims": "papers/three-five-blocks/claims.json",
+      "results": "papers/three-five-blocks/results.json",
+      "verification": {
+        "admissible_triples": 9880,
+        "square_triples": 2,
+        "mismatches": 0
+      },
+      "source_research": "https://github.com/Svyable/formal-conjectures/pull/13"
+    },
+    {
       "id": "PP-0014",
       "slug": "dlp-external-proof-and-transfer",
       "title": "Finite-field DLP proof audit and certified homomorphic transfer",
