@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Event-driven exact collision scores for affine factor bases}
+\author{Postprint research reconstruction}
+\date{7 December 2026 --- PP-0012, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the exact conditional-expectation construction of PP-0005 we give a support-sensitive minimization algorithm that need not enumerate all field translations. The score is constant outside an explicitly enumerable exceptional set. We prove a dense-state barrier for the explicit ratio histogram. The improvement is unconditional but does not establish subexponential discrete logarithms.
+\end{abstract}
+\section{Notation}
+Let $K$ have $q$ elements, $G=K^*$, $g=q-1$, and $U\subseteq K$ with $T=|U|\ge1$. Set $F_b=(U-b)\setminus\{0\}$. For a prefix of chosen translations, let $P:G\to\mathbb Z_{\ge0}$ be the convolution of their ordered ratio histograms, initially the identity point mass. Let $h=|\operatorname{supp}P|$ and $W=\sum_rP(r)$. With $\ell$ remaining factors after the next choice, define $A=T(q-T)$, $B=T(T-1)$, $L=A+gB$, $a=A^\ell$, $c=(L^\ell-A^\ell)/g$. Zeroth powers equal one. By PP-0005 the next scaled conditional score is
+\[
+s(b)=a\sum_{x,y\in F_b}P(y/x)+cW|F_b|^2.
+\]
+\section{Exceptional translations}
+\begin{theorem}
+For $b\in K$, write $k_b=T-\mathbf 1_{b\in U}$ and
+\[
+E(b)=\sum_{\substack{r\in\operatorname{supp}P\\r\ne1}}
+ P(r)\sum_{\substack{u,v\in U\\u\ne v}}
+ \mathbf1_{b=(v-ru)/(1-r)}.
+\]
+Then $s(b)=a(k_bP(1)+E(b))+cWk_b^2$. In particular, $s$ is constant outside $D=U\cup\operatorname{supp} E$, and $|D|\le\min(q,T+T(T-1)|\operatorname{supp}P\setminus\{1\}|)$.
+\end{theorem}
+\begin{proof}
+Diagonal pairs $x=y$ contribute exactly $k_bP(1)$. Each off-diagonal pair has the form $x=u-b,y=v-b$ with distinct $u,v\in U$. For a nonidentity ratio $r$ the equation $(v-b)=r(u-b)$ has the unique solution $b=(v-ru)/(1-r)$. Neither $u-b$ nor $v-b$ vanishes at that solution, since $u\ne v$ and $r\ne0$. Thus the off-diagonal contributions are exactly the displayed event sum, with multiplicities. Outside $D$ the event sum vanishes and $k_b=T$, so all such translations have identical score. The cardinality bound follows by counting the ordered triples.
+\end{proof}
+\section{Exact minimization and cost}
+Accumulate event weights in a dictionary indexed by $b$, including the elements of $U$. Evaluate the score for each dictionary key and, if $|D|<q$, for a single representative outside $D$. In a canonical field enumeration, the first absent element is found by checking at most $|D|+1$ labels. Choose the minimum score, breaking ties by least canonical label. This returns exactly the same minimizer as the full field scan. Update $P$ by convolution with the chosen factor's ratio histogram.
+For explicit $U$ and sparse $P$, the event accumulation uses $O(T^2h+T)$ field and integer arithmetic operations, counting inversion as one operation, and at most $O(\min(q,T+T^2h))$ dictionary keys. Building the chosen histogram costs $O(T^2+T)$ operations; its convolution costs $O(hT^2)$ operations with at most $\min(g,hT^2)$ output keys. For $h=0$ include the $T^2$ histogram-building cost. Deterministic ordered dictionaries add logarithmic comparison overhead; field inversions and integer arithmetic have polynomial bit cost in the field and counter lengths. Counts are bounded by products of squared factor sizes and the conditional scaling, and require $O(m\log q)$ bits for a total of $m$ factors. The field representation and canonical enumeration are assumed given; no group-wide inverse table is needed. The JavaScript lab uses maps, on-demand exponentiation for inversion and a small-field primality check, rather than establishing a bit-complexity bound for that language runtime.
+\section{Dense-state obstruction}
+\begin{theorem}
+Let $S$ be the product support of the selected factors. Then $\operatorname{supp}P=SS^{-1}$. If $|S|>g/2$, then $\operatorname{supp}P=G$.
+\end{theorem}
+\begin{proof}
+Each ratio of two products of selected tuples contributes a positive integer to $P$, and every term of the convolution arises this way. Thus the support is exactly $SS^{-1}$. For each $r\in G$, the sets $S$ and $rS$ intersect when both have size greater than $g/2$. An intersection element gives $r=x/y$ with $x,y\in S$.
+\end{proof}
+Consequently an explicit sparse histogram cannot remain sparse all the way to a dense product set. This is a limitation of the representation, not a lower bound for all algorithms. One may avoid storing the final full histogram if only its identity coefficient is needed; the result does not show that every intermediate step is dense. Event counts can also grow to the whole field. No subexponential worst-case bound follows.
+\section{Verification and provenance}
+Run \texttt{node audit.js}. The finite audit checks every score against direct pair enumeration across all nonempty subsets of six small fields, the greedy choice against a full scan, and prefix collision counts against an independently computed product histogram. The certificate replay verifies the deterministic trace and actual final collision count. A larger sparse example illustrates candidate counts, not a timing benchmark or a dense construction. See results.json and certificate.json.
+The source manuscript's Lemma ext-fb invokes H1 for conditional-expectation bit fixing, and its extension-field theorem also depends on other algorithmic assumptions. This note replaces one exhaustive translation scan in the explicit construction of PP-0005 but not those broader obligations. Source SHA-256 e4aa6cb829caa875b966958a066039deea77e33d7ab9c59288974c97abedbdec. AI-assisted derivation, no independent review, no proof-assistant run, no literature priority claim.
+\section{References}
+Postprint PP-0005, \href{https://github.com/Svyable/postprint/tree/main/docs/papers/deterministic-affine-factor-bases}{Exact conditional expectations for affine factor-base construction}.
+Postprint PP-0006, \href{https://github.com/Svyable/postprint/tree/main/docs/papers/contraction-complexity-boundary}{The complexity boundary of Boolean tensor contraction}.
+\end{document}

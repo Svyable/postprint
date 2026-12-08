@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "PP-0012",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Exceptional translation score identity",
+      "status": "unconditional prose proof",
+      "anchor": "#identity"
+    },
+    {
+      "id": "C02",
+      "title": "Support-sensitive exact minimization",
+      "status": "unconditional prose proof; executable comparison",
+      "anchor": "#algorithm"
+    },
+    {
+      "id": "C03",
+      "title": "Dense product support forces full ratio support",
+      "status": "unconditional prose proof",
+      "anchor": "#barrier"
+    },
+    {
+      "id": "C04",
+      "title": "Subexponential DLP",
+      "status": "open",
+      "anchor": "#limits"
+    }
+  ]
+}

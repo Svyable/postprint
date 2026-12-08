@@ -3,6 +3,37 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0012",
+      "slug": "sparse-affine-collision-scores",
+      "title": "Event-driven exact collision scores for affine factor bases",
+      "type": "research note",
+      "status": "working note",
+      "formal_status": "unconditional prose proofs; finite executable comparison; not Lean-verified",
+      "version": "v0.1",
+      "date": "2026-12-07",
+      "subjects": [
+        "Mathematics",
+        "Security"
+      ],
+      "abstract": "A support-sensitive deterministic minimization theorem that avoids exhaustive translation scans in the sparse regime, with an explicit dense-state barrier.",
+      "url": "papers/sparse-affine-collision-scores/",
+      "latex": "papers/sparse-affine-collision-scores/paper.tex",
+      "bibtex": "papers/sparse-affine-collision-scores/citation.bib",
+      "code": "papers/sparse-affine-collision-scores/audit.js",
+      "results": "papers/sparse-affine-collision-scores/results.json",
+      "claims": "papers/sparse-affine-collision-scores/claims.json",
+      "certificate": "papers/sparse-affine-collision-scores/certificate.json",
+      "related_papers": [
+        "PP-0005",
+        "PP-0006"
+      ],
+      "verification": {
+        "instances": 1314,
+        "score_checks": 19026,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0011",
       "slug": "sic-phase-boundary",
       "title": "Exact classical phase-mixture boundaries for SIC dephasing and a two-pulse quantum clock witness",
@@ -528,7 +559,8 @@
       "certificate": "papers/deterministic-affine-factor-bases/certificate.json",
       "related_papers": [
         "PP-0004",
-        "PP-0006"
+        "PP-0006",
+        "PP-0012"
       ],
       "verification": {
         "instances": 1314,
