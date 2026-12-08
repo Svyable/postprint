@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Taylor gaps and distinct fibers of entire functions}
+\author{Sven Hardy Benson}
+\date{8 December 2026; Postprint PP-0016, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quantitative bound on Taylor gaps from the number of distinct nonzero points in a finite fiber, an adjacent-gap density improvement, and an exact residue-class classification for monomial exponential factors.
+\end{abstract}
+\section{C01--C02: Gap and density bounds}
+Let \(f\) be transcendental entire with finite lower order \(d\). Assume that the fiber of \(w\) is finite, with \(s\) distinct nonzero points. Let \(a_0<a_1<\cdots\) be the nonzero Taylor indices of \(g=f-w\). Then \(d\) is a positive integer and every consecutive gap is at most \(d+s\). If \(s>0\), a gap greater than \(d\) must be followed by a gap at most \(s\), except at at most one central index. Consequently the lower density of the support is at least \(1/\max(M,(M+2m)/2)\), where \(M=\max(d,s)\) and \(m=\min(d,s)\). Subtracting \(w\) can change only the constant coefficient, so a gap \(G\) between positive indices of \(f\) forces at least \(\max(0,G-d)\) distinct nonzero preimages of every value; an infinite fiber trivially satisfies the bound.
+
+\section{Proof by a squarefree logarithmic derivative}
+Finite lower order and a finite fiber give \(g=P e^Q\) with \(P,Q\) polynomials and \(P\ne0\): divide out the finite zero divisor, take an entire logarithm, and apply Borel--Carathéodory and Cauchy estimates along the arbitrarily large growth-controlled circles. This factorization is included in the Lean proof linked below. Since \(f\) is transcendental, \(\deg Q\ge1\); the leading term of \(Q\) bounds \(\log M_f(r)\) above on the circle and below along a suitable ray, both on the scale \(r^{\deg Q}\). Thus \(\deg Q=d\). Write \(P=c z^\mu\prod_j(z-\alpha_j)^{\ell_j}\), with distinct nonzero \(\alpha_j\), and put \(D=\prod_j(z-\alpha_j)\). Then \(Dz g'=Bg\), where \(B=zDQ'+\mu D+z\sum_j\ell_jD/(z-\alpha_j)\). Hence \(\deg B=d+s=L\), \(B_0=\mu D_0\), and \(D_0\ne0\).
+
+For the Taylor coefficients \(c_n\) of \(g\) (zero for negative indices), this gives
+\[
+D_0(n-\mu)c_n=\sum_{j=1}^{L}\bigl(B_j-(n-j)D_j\bigr)c_{n-j}.
+\]
+A gap greater than \(L\) makes the right side vanish at its later index \(n>\mu\), a contradiction. For adjacent gaps straddling \(c_n\ne0\), if the preceding gap exceeds \(d\) and the following gap exceeds \(s\), the equation at \(n+s\) isolates \((B_s-nD_s)c_n\). Since \(D_s\ne0\), at most one index does this. Now pair gaps greater than \(M\) with a neighbor at most \(m\), taking the right neighbor if \(d\ge s\), and the left otherwise. These pairs are disjoint; their total lengths are at most \(M+2m\) each, and unpaired gaps are at most \(M\), up to bounded endpoint and exceptional contributions. The mean-gap bound yields the stated reciprocal density.
+
+\section{C03: Exact monomial-exponent tails}
+If \(Q=c+qz^d\), \(q\ne0\), then the Taylor tail of \(P e^Q\) eventually occupies exactly the residue classes mod \(d\) represented in \(P\). Indeed, for index \(r+kd\), \(0\le r<d\), the coefficient is eventually \(e^c q^k/k!\) times \(\sum_j p_{r+jd}q^{-j}(k)_j\). The falling factorials have distinct degrees. This polynomial vanishes identically exactly when the residue is absent from \(P\), and otherwise has finitely many integer zeros. In particular every sufficiently late coefficient is nonzero for \(d=1\); for general monomial exponent the density equals the number of occupied residues divided by \(d\).
+
+The single-gap bound is attained for \(f=e^{z^d}E_J(-z^d)\), where \(E_J(t)=\sum_{k=0}^J t^k/k!\). The \(J\) roots of \(E_J\) are simple and nonzero because \(E'_J=E_{J-1}\) for \(J\ge1\) and \(E_J-E_{J-1}=t^J/J!\). Thus the zero fiber has \(s=dJ\) distinct points. Differentiating \(e^tE_J(-t)\) gives \((-1)^J e^t t^J/J!\), so the first Taylor gap is \(d(J+1)=d+s\). This shows sharpness of the single-gap theorem for these parameters, not sharpness of the density bound when \(s>0\).
+\section{Scope and provenance}
+This note does not prove unrestricted Erdős \#517. The three-kernel receipt covers the classical finite-order and finite-lower-order statements, not the quantitative claims here. The separate unrestricted claim has not been independently assessed in this note. Historical priority and independent review of the quantitative claims are not established. This note was prepared with AI assistance; the precursor formalization discloses Claude Code and OpenAI assistance.
+\begin{itemize}
+\item Bloom, Erdős Problem 517. \url{https://www.erdosproblems.com/517}
+\item Sons (1970), Corollary 5. \url{https://doi.org/10.1112/plms/s3-21.3.525}
+\item Erdős--Macintyre (1954), Integral Functions with Gap Power Series. \url{https://www.renyi.hu/~p_erdos/1954-01.pdf}
+\item Three-kernel receipt for the separate classical variants. \url{https://github.com/Svyable/erdos-517/actions/runs/48079408924}
+\item Pinned quantitative research notes. \url{https://github.com/Svyable/erdos-517/tree/575ed9b42f01d5b01caed088b3823e78545607e9/research}
+\item Separate unrestricted proof claim, still awaiting human review at time of writing. \url{https://conjectures.io/results/aadf8628-bd7f-4665-b75b-91f841128c5c}
+\end{itemize}
+\end{document}

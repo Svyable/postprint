@@ -3,6 +3,28 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0016",
+      "slug": "erdos-517-taylor-gaps",
+      "title": "Taylor gaps and distinct fibers of entire functions",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "version": "v0.1",
+      "date": "2026-12-08",
+      "type": "research note",
+      "status": "working note",
+      "subjects": [
+        "Mathematics"
+      ],
+      "abstract": "A quantitative bound on Taylor gaps from the number of distinct nonzero points in a finite fiber, an adjacent-gap density improvement, and an exact residue-class classification for monomial exponential factors.",
+      "formal_status": "Quantitative bounds and residue classification proved in prose; only the separate classical qualitative variants passed Lean, NanoDa and con-ron; priority and independent review pending.",
+      "url": "papers/erdos-517-taylor-gaps/",
+      "latex": "papers/erdos-517-taylor-gaps/paper.tex",
+      "bibtex": "papers/erdos-517-taylor-gaps/citation.bib",
+      "claims": "papers/erdos-517-taylor-gaps/claims.json",
+      "source_research": "https://github.com/Svyable/erdos-517/tree/575ed9b42f01d5b01caed088b3823e78545607e9/research"
+    },
+    {
       "id": "PP-0015",
       "slug": "three-five-blocks",
       "title": "Three disjoint blocks of five consecutive integers: the least endpoint",
