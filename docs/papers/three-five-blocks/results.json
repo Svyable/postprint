@@ -1,0 +1,43 @@
+{
+  "bound": 52,
+  "block_length": 5,
+  "admissible_triples": 9880,
+  "square_triples": [
+    [
+      4,
+      13,
+      48,
+      "1247500800"
+    ],
+    [
+      5,
+      13,
+      48,
+      "1871251200"
+    ]
+  ],
+  "parity_candidates_before_disjointness": [
+    [
+      2,
+      20,
+      21
+    ],
+    [
+      4,
+      13,
+      48
+    ],
+    [
+      5,
+      13,
+      48
+    ],
+    [
+      8,
+      10,
+      24
+    ]
+  ],
+  "mismatches": 0,
+  "verification": "exact integer square-root and prime-parity replay in chat; independent review and Lean build pending"
+}
