@@ -3,6 +3,44 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0017",
+      "slug": "dominating-number-entire-functions",
+      "title": "The dominating number and universal growth comparisons for entire functions",
+      "type": "research paper",
+      "status": "preprint",
+      "formal_status": "three selected cardinal theorems: exact-snapshot readiness workflow passed; author reports Palomar registration; registry ID unverified; four-threshold extension separately Lean-audited",
+      "version": "v1.0",
+      "date": "2026-12-08",
+      "authors": [
+        "Sven Hardy Benson"
+      ],
+      "subjects": [
+        "Mathematics"
+      ],
+      "abstract": "The minimum universal growth-comparison family has size d; a single entire function defeats every smaller family and every positive power. Three-target exact-snapshot replay passed; the separate four-threshold theorem is Lean-audited.",
+      "url": "papers/dominating-number-entire-functions/",
+      "latex": "papers/dominating-number-entire-functions/paper.tex",
+      "bibtex": "papers/dominating-number-entire-functions/citation.bib",
+      "claims": "papers/dominating-number-entire-functions/claims.json",
+      "formalization": "https://github.com/Svyable/erdos-514-palomar/tree/0d58a3b0aab64b7a2d2e9361a62b24fe40f93e5b",
+      "verification": {
+        "selected_theorems": 3,
+        "exact_snapshot_workflow": "https://github.com/Svyable/erdos-514-palomar/actions/runs/48120968181",
+        "status": "success"
+      },
+      "classification": {
+        "arxiv": [
+          "math.CV",
+          "math.LO"
+        ],
+        "msc2020": [
+          "30D15",
+          "30D20",
+          "03E17"
+        ]
+      }
+    },
+    {
       "id": "PP-0016",
       "slug": "erdos-517-taylor-gaps",
       "title": "Taylor gaps and distinct fibers of entire functions",
