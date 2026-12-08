@@ -1,0 +1,38 @@
+{
+  "id": "PP-0016",
+  "version": "v0.1",
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "Each consecutive Taylor gap of f-w is at most d+s under the finite-fiber and finite-lower-order hypotheses.",
+      "evidence": "proved in prose",
+      "formal_status": "not Lean-checked",
+      "dependency": "Finite-lower-order factorization and squarefree logarithmic derivative",
+      "proof": "index.html#proof"
+    },
+    {
+      "id": "C02",
+      "statement": "Adjacent-gap exclusion improves the lower density to 1/max(M,(M+2m)/2).",
+      "evidence": "proved in prose",
+      "formal_status": "not Lean-checked",
+      "dependency": "C01 and the coefficient at lag s",
+      "proof": "index.html#proof"
+    },
+    {
+      "id": "C03",
+      "statement": "For a monomial exponential factor, the Taylor tail occupies precisely the residue classes present in the polynomial multiplier.",
+      "evidence": "proved in prose",
+      "formal_status": "not Lean-checked",
+      "dependency": "Falling-factorial coefficient formula",
+      "proof": "index.html#tail"
+    },
+    {
+      "id": "C04",
+      "statement": "Classical finite-order and finite-lower-order Fabry-gap variants",
+      "evidence": "Lean, NanoDa and con-ron accepted exact statements",
+      "formal_status": "independently kernel-replayed, not a claim of peer review",
+      "commit": "fba8fb2eb9181d55359a0c323e606efcfeb91008",
+      "receipt": "https://github.com/Svyable/erdos-517/actions/runs/48079408924"
+    }
+  ]
+}
