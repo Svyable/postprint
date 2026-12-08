@@ -1,0 +1,40 @@
+{
+  "paper": "PP-0017",
+  "version": "v1.0",
+  "source_commit": "0d58a3b0aab64b7a2d2e9361a62b24fe40f93e5b",
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "Minimum universal comparison cardinal equals the dominating number.",
+      "lean": "Erdos514.CardinalPublication.exact_cardinal_threshold",
+      "evidence": "exact-snapshot readiness workflow passed",
+      "proof": "https://github.com/Svyable/erdos-514-palomar/tree/0d58a3b0aab64b7a2d2e9361a62b24fe40f93e5b/CardinalSolution.lean",
+      "registry_status": "cardinal-only title reported registered by author; entry id and version unverified"
+    },
+    {
+      "id": "C02",
+      "statement": "One entire function defeats every member of any smaller comparison family on every escaping path.",
+      "lean": "Erdos514.CardinalPublication.small_menu_exact_liminf",
+      "evidence": "exact-snapshot readiness workflow passed",
+      "proof": "https://github.com/Svyable/erdos-514-palomar/tree/0d58a3b0aab64b7a2d2e9361a62b24fe40f93e5b/CardinalSolution.lean",
+      "registry_status": "cardinal-only title reported registered by author; entry id and version unverified"
+    },
+    {
+      "id": "C03",
+      "statement": "The same witness also defeats every positive power.",
+      "lean": "Erdos514.CardinalPublication.small_menu_and_all_powers",
+      "evidence": "exact-snapshot readiness workflow passed",
+      "proof": "https://github.com/Svyable/erdos-514-palomar/tree/0d58a3b0aab64b7a2d2e9361a62b24fe40f93e5b/CardinalSolution.lean",
+      "registry_status": "cardinal-only title reported registered by author; entry id and version unverified"
+    },
+    {
+      "id": "C04",
+      "statement": "Four sustained and intermittent growth-comparison thresholds are d, b, b, d respectively (see manuscript table).",
+      "lean": "Erdos514.TukeyThreshold.four_thresholds",
+      "evidence": "separate Lean and axiom audit",
+      "proof": "https://github.com/Svyable/erdos-514/actions/runs/47951397842",
+      "registry_status": "not selected in cardinal-only intake"
+    }
+  ],
+  "priority": "provisional; no independent human peer review"
+}
