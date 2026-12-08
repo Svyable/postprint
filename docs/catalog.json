@@ -3,6 +3,37 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0014",
+      "slug": "dlp-external-proof-and-transfer",
+      "title": "Finite-field DLP proof audit and certified homomorphic transfer",
+      "type": "research and external-source audit",
+      "status": "working note",
+      "formal_status": "external source inspected; unconditional elementary transfer proof; no independent Lean build",
+      "version": "v0.1",
+      "date": "2026-12-07",
+      "subjects": [
+        "Mathematics",
+        "Security"
+      ],
+      "abstract": "A pinned external-source audit and exact order-completeness and residual-subgroup theorems for transferring logarithms across homomorphisms.",
+      "url": "papers/dlp-external-proof-and-transfer/",
+      "latex": "papers/dlp-external-proof-and-transfer/paper.tex",
+      "bibtex": "papers/dlp-external-proof-and-transfer/citation.bib",
+      "code": "papers/dlp-external-proof-and-transfer/audit.js",
+      "results": "papers/dlp-external-proof-and-transfer/results.json",
+      "claims": "papers/dlp-external-proof-and-transfer/claims.json",
+      "referee": "papers/dlp-external-proof-and-transfer/review.md",
+      "related_papers": [
+        "PP-0006",
+        "PP-0013"
+      ],
+      "verification": {
+        "cases": 96792,
+        "exponent_congruence_checks": 7165694,
+        "mismatches": 0
+      }
+    },
+    {
       "id": "PP-0013",
       "slug": "canonical-rational-smoothness",
       "title": "Canonical rational reconstruction and exact smoothness counts",
@@ -23,7 +54,8 @@
       "results": "papers/canonical-rational-smoothness/results.json",
       "claims": "papers/canonical-rational-smoothness/claims.json",
       "related_papers": [
-        "PP-0012"
+        "PP-0012",
+        "PP-0014"
       ],
       "verification": {
         "target_reconstructions": 26380,
@@ -558,7 +590,8 @@
       "certificate": "papers/contraction-complexity-boundary/certificate.json",
       "related_papers": [
         "PP-0003",
-        "PP-0005"
+        "PP-0005",
+        "PP-0014"
       ],
       "verification": {
         "formulas": 1529,

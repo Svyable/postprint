@@ -1,0 +1,14 @@
+{
+  "cases": 96792,
+  "found": 14295,
+  "absent": 30066,
+  "residual": 52431,
+  "complete_order_certificates": 15007,
+  "partial_order_certificates": 58120,
+  "local_rejections": 23331,
+  "crt_rejections": 334,
+  "exponent_congruence_checks": 7165694,
+  "mismatches": 0,
+  "scope": "Every ordered P,Q and projection subset in Z/2×Z/3, Z/4×Z/6, Z/4×Z/4, Z/2×Z/3×Z/4, Z/3×Z/5×Z/7, Z/2×Z/2×Z/2; direct enumeration of all ambient exponent periods. Toy additive cyclic factors, not finite-field solver execution.",
+  "execution": "Same function bodies executed during authoring; exact small integer calculations. No external Lean build."
+}

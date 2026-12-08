@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "PP-0014",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "External finite-field capstone statement",
+      "status": "external source inspected; kernel build not independently reproduced",
+      "anchor": "#external"
+    },
+    {
+      "id": "C02",
+      "title": "Order completeness and residual coset theorem",
+      "status": "unconditional elementary prose proof",
+      "anchor": "#transfer"
+    },
+    {
+      "id": "C03",
+      "title": "Finite-field complexity transfer",
+      "status": "conditional on external solver and efficient supplied homomorphisms",
+      "anchor": "#limits"
+    },
+    {
+      "id": "C04",
+      "title": "General elliptic-curve DLP",
+      "status": "open in this reconstruction",
+      "anchor": "#limits"
+    }
+  ]
+}
