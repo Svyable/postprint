@@ -1,0 +1,24 @@
+{
+  "id": "PP-0018",
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Strict two-thirds density suffices",
+      "status": "unconditional prose proof; threshold already noted by external authors",
+      "anchor": "#theorem"
+    },
+    {
+      "id": "C02",
+      "title": "Sharp endpoint counterexample",
+      "status": "unconditional prose proof; finite audit",
+      "anchor": "#sharp"
+    },
+    {
+      "id": "C03",
+      "title": "General ECDLP runtime",
+      "status": "external conditional claims; open",
+      "anchor": "#frontier"
+    }
+  ]
+}

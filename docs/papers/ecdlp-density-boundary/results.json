@@ -1,0 +1,9 @@
+{
+  "cases": 20,
+  "pair_checks": 103320,
+  "shift_checks": 1890,
+  "homomorphism_candidates_rejected": 630,
+  "mismatches": 0,
+  "scope": "r=3,6,...,60; cyclic groups of order 3r; exact integer enumeration",
+  "execution": "Same function executed during authoring; no Lean build."
+}

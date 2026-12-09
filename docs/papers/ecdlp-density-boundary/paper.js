@@ -1,0 +1,1 @@
+"use strict";document.getElementById("run").addEventListener("click",()=>{try{document.getElementById("out").textContent=JSON.stringify(audit(),null,2)}catch(e){document.getElementById("out").textContent=e.message}});

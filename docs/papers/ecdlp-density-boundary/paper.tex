@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp two-thirds density boundary for additive label extension}
+\author{Postprint research note}
+\date{8 December 2026 --- PP-0018, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+The group-theoretic proof in Sulmone's conditional elliptic-curve preprint uses density $7/8$; the companion README notes that strictly above $2/3$ suffices. We prove this and exhibit an endpoint family making the threshold sharp for the abstract hypotheses, independent of counting engines.
+\end{abstract}
+\begin{theorem}
+Let $G,H$ be finite abelian groups, $D\subset G$ with $|D|>2|G|/3$, and $h:D\to H$, $f:G\to H$ satisfy $f(a+b)=h(a)+h(b)$ for $a,b\in D$. Then $h(a)=\delta(a)+c$ on $D$ and $f(x)=\delta(x)+2c$ on $G$ for a homomorphism $\delta:G\to H$ and constant $c\in H$.
+\end{theorem}
+\begin{proof}
+For every $t$, density above one half ensures that some $a,a+t\in D$. Set $\delta(t)=h(a+t)-h(a)$. For another such $a'$, the two representations of $a+a'+t$ show independence of $a$. For $s,t$ the complements of $D,D-s,D-s-t$ have total size less than $|G|$; choose $a$ in their three-set intersection. Telescoping gives $\delta(s+t)=\delta(s)+\delta(t)$. Fix $a_0\in D$ and take $t=a-a_0$ to see that $h(a)-\delta(a)$ is constant $c$. Since $D+D=G$, the formula for $f$ follows.
+\end{proof}
+If $P$ has order $r$, $H=\mathbb Z/r$, and $f(x+P)=f(x)+1$, then $\delta(P)=1$. The map $x\mapsto\delta(x)P$ retracts $G$ onto $\langle P\rangle$, making it a direct summand.
+\section{Sharp endpoint}
+Take any positive multiple $r$ of three, $G=\mathbb Z/(3r)$, $H=\mathbb Z/r$, $P=3$, and
+\[
+D=\{3j,3j+1:0\le j<r\},\qquad f(3j+i)=j\bmod r,\quad 0\le i<3,
+\]
+with $h=f|_D$. Here $|D|=2|G|/3$ and $D+D=G$. Adding two elements of $D$ never carries from the low base-three digit, so $f(a+b)=h(a)+h(b)$; reduction modulo $3r$ changes the quotient by a multiple of $r$. Also $f(x+P)=f(x)+1$. But every homomorphism to $\mathbb Z/r$ satisfies $\delta(P)=3\delta(1)\ne1$ since $3\mid r$. Therefore no retraction exists and $\langle P\rangle$ is not a direct summand. The case $r=3$ has nine elements. The strict threshold is sharp for the abstract hypotheses, not necessarily for specialized arithmetic instances.
+\section{Evidence and scope}
+Run \texttt{node audit.js}; the exact finite audit covers $r=3,6,\ldots,60$, all pairs in $D$, all shifts and all possible images of the generator. No independent Lean run or peer review.
+See frontier.md for the December 8 literature audit. The sufficient threshold is already noted by Sulmone's companion README; comprehensive priority search for the endpoint family remains outstanding. The conditional every-curve runtime is not proved here and no practical cryptographic consequence is claimed.
+\section{References}
+D. Sulmone, \href{https://hexagonmath.org/2612.00740v2}{Hexagon 2612.00740v2}, 8 December 2026; pinned release commit ddee2fff965845315dd6806e56e3038344e7eaff. 
+A. Saroha, \href{https://opencryptology.org/2026/3145}{ePrint 2026/3145}, December 2026.
+\end{document}

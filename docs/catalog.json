@@ -3,6 +3,39 @@
   "site": "Postprint",
   "entries": [
     {
+      "id": "PP-0018",
+      "slug": "ecdlp-density-boundary",
+      "title": "The sharp two-thirds density boundary for additive label extension",
+      "type": "research note and external-source audit",
+      "status": "working note",
+      "formal_status": "unconditional prose proof; external ECDLP runtime conditional; no independent Lean build",
+      "version": "v0.1",
+      "date": "2026-12-08",
+      "subjects": [
+        "Mathematics",
+        "Security"
+      ],
+      "abstract": "An unconditional endpoint counterexample and a December 8 audit of conditional elliptic-curve discrete logarithm claims.",
+      "url": "papers/ecdlp-density-boundary/",
+      "latex": "papers/ecdlp-density-boundary/paper.tex",
+      "bibtex": "papers/ecdlp-density-boundary/citation.bib",
+      "code": "papers/ecdlp-density-boundary/audit.js",
+      "results": "papers/ecdlp-density-boundary/results.json",
+      "claims": "papers/ecdlp-density-boundary/claims.json",
+      "referee": "papers/ecdlp-density-boundary/frontier.md",
+      "related_papers": [
+        "PP-0014"
+      ],
+      "verification": {
+        "cases": 20,
+        "pair_checks": 103320,
+        "shift_checks": 1890,
+        "homomorphism_candidates_rejected": 630,
+        "mismatches": 0,
+        "scope": "r=3,6,...,60; cyclic groups of order 3r; exact integer enumeration"
+      }
+    },
+    {
       "id": "PP-0017",
       "slug": "dominating-number-entire-functions",
       "title": "The dominating number and universal growth comparisons for entire functions",
@@ -115,7 +148,8 @@
       "referee": "papers/dlp-external-proof-and-transfer/review.md",
       "related_papers": [
         "PP-0006",
-        "PP-0013"
+        "PP-0013",
+        "PP-0018"
       ],
       "verification": {
         "cases": 96792,

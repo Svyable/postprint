@@ -1,0 +1,9 @@
+# Frontier audit — 8 December 2026
+
+- [Sulmone v2](https://hexagonmath.org/2612.00740v2), posted December 8: deterministic every-prime-field-curve result depends on OpenAI Appendix D and ePrint 2026/3020; randomized result separately conditional. Metadata reports 17 registered Section 7 statements, not runtime theorems. [Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000062&version=1) requires JavaScript; record contents not independently retrieved.
+- [Pinned paper source](https://github.com/sulmone/ai-research/blob/ddee2fff965845315dd6806e56e3038344e7eaff/ecdlp-every-curve/paper/paper.tex), Section 12: wire tests use a substituted schoolbook multiplier; resource bounds, Lemma 7.4(b,c), termination loop and costs remain paper-only; inherits LZR stages I–II and Theorem 4.3. [Pinned Lean README](https://github.com/sulmone/ai-research/blob/ddee2fff965845315dd6806e56e3038344e7eaff/ecdlp-every-curve/code/lean/README.md) already notes density >2/3 suffices, not formalized at that threshold.
+- [Finite-field claim](https://hexagonmath.org/2612.00587v1), December 6: reports unconditional time and space theorem and clean-room build; see PP-0014. No independent Postprint kernel rebuild.
+- [Saroha ePrint 2026/3145](https://opencryptology.org/2026/3145), December 1 submission, December 4 upload: abstract reports severe finite-size limitations in original LZR parameter choices and a separate conditional extension to every prime-field curve. Abstract-level review only.
+- [LZR](https://eprint.iacr.org/2026/3020): conditional original result.
+
+Next gate: independently rebuild counting-engine closure, verify machine semantics and applicability, audit arithmetic resource and precision bounds, termination and runtime, and keep finite-size usefulness separate from asymptotic claims. No priority, practical attack, or Eponym claim. The endpoint counterexample is derived here; comprehensive priority search outstanding.
