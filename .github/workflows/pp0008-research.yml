@@ -59,11 +59,15 @@ jobs:
           from pathlib import Path
           log = Path('/tmp/pp0008-axioms.txt').read_text()
           names = ['odd_transport_step', 'odd_transport', 'local_coalescence',
-                   'arbitrary_climb_bridge', 'arbitrary_climb_smaller_meeting', 'cylinder_1757']
+                   'arbitrary_climb_bridge', 'arbitrary_climb_smaller_meeting', 'cylinder_1757',
+                   'term_step', 'term_run', 'term_of_run', 'term_of_meeting',
+                   'even_smaller_meeting', 'inverse_smaller_meeting', 'cylinder_suffix',
+                   'cylinder_smaller_meeting', 'known_bridge_smaller_meeting',
+                   'remaining_frontier_implies_collatz']
           for name in names:
               match = re.search(r"'" + re.escape('PP0008.' + name) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log)
               assert match, f'Missing axiom audit: {name}'
               axioms = set(filter(None, (match.group(2) or '').replace(' ', '').split(',')))
               assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
-          print('All six declarations audited; no nonstandard axioms.')
+          print('All sixteen declarations audited; no nonstandard axioms.')
           PY
