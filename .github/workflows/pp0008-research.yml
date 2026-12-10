@@ -36,6 +36,7 @@ jobs:
                   subprocess.run([sys.executable, '-c', code], check=True)
           p = Path('research/collatz-growing-synchronous-bridge-check.py')
           subprocess.run([sys.executable, str(p)], check=True)
+          subprocess.run([sys.executable, 'research/collatz-signed-bridge-atlas-check.py'], check=True)
           PY
       - name: Install pinned Lean 4.19.0
         run: |
