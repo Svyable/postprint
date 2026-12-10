@@ -71,3 +71,23 @@ jobs:
               assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
           print('All sixteen declarations audited; no nonstandard axioms.')
           PY
+      - name: Build affine coalescence geometry and audit chart axioms
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.19.0 lean research/lean/PP0008Geometry.lean 2>&1 | tee /tmp/pp0008-geometry-axioms.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' /tmp/pp0008-geometry-axioms.txt; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('/tmp/pp0008-geometry-axioms.txt').read_text()
+          names = ['chart_sound', 'atlas_reduction', 'atlas10_valid', 'atlas10_reduction']
+          names += [f'c{i:02d}_valid' for i in range(36)]
+          for name in names:
+              match = re.search(r"'" + re.escape('PP0008Geometry.' + name) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log)
+              assert match, f'Missing axiom audit: {name}'
+              axioms = set(filter(None, (match.group(2) or '').replace(' ', '').split(',')))
+              assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
+          print('All forty geometry declarations audited.')
+          PY
