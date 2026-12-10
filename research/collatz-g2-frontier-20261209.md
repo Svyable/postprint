@@ -12,7 +12,7 @@ The December 9 Principia announcement reports a remaining profile (2;1,4). Its e
 Let T(n)=n/2 for even n and (3n+1)/2 for odd n. Let n=2^r u-1 with r>=1 and u positive odd, so r=v2(n+1). Then T^j(n)=3^j 2^(r-j)u-1 for 0<=j<=r; the first r inputs are odd and the endpoint is even. Define g=v2(3^r u-1), the number of subsequent pure halving steps. Consider g=2, equivalently 3^r u=5 mod 8. The next odd endpoint is y=(3^r u-1)/4.
 
 **Lemma A (two-sided closure for short climbs).** For n>1 and g=2, r<=4 implies a meeting with a smaller positive start in at most seven total shortcut-map steps.
-- For r<=3, y<n: 3^r<4*2^r and 4n-(3^r u-1)=(4*2^r-3^r)u-3>0 on the admissible inputs (the sole equality candidate r=3,u=1 is not admissible). Forward depth r+2<=5.
+- For r<=3, y<n: 3^r<4*2^r and 4n-(3^r u-1)=(4*2^r-3^r)u-3>0 since the coefficient is respectively 5, 7, or 5 and u>=1. Forward depth r+2<=5.
 - Since y is odd and y=2 mod 3, z=(2y-1)/3=(3^(r-1)u-1)/2 is a positive odd integer and T(z)=y. At r=4, n-z=(5u-1)/2>0, while y-n=(17u+3)/4>0. Thus forward depth six plus inverse depth one suffices. At r>=5 this particular predecessor exceeds n, since z-n=((3^(r-1)-2^(r+1))*u+1)/2>0.
 
 Consequently the smallest positive nonterminating start, if one exists, cannot have our g=2 with r<=4. This uses the PP-0008 two-sided meeting criterion and strong induction; it does not exclude the whole g=2 class.
