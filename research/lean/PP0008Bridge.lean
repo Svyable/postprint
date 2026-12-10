@@ -22,7 +22,7 @@ def OddPrefix : Nat → Nat → Prop
 theorem run_add (a b n : Nat) :
     run (a + b) n = run b (run a n) := by
   induction a generalizing n with
-  | zero => rfl
+  | zero => simp only [Nat.zero_add, run]
   | succ a ih =>
     simpa only [Nat.succ_add, run] using ih (T n)
 
