@@ -9,7 +9,7 @@ T is the shortcut map. For n=2^r u-1, r>=1, u positive odd, put w=3^(r-1)u. The 
 
     T^r(n)=3w-1; T^(r-1)(m)=w-1.
 
-Exclude n=1, which does not have g=1 in this parametrization. To bridge, find equal-length parity words P,Q with corresponding iterates from 3w-1,w-1 meeting. If w is in a fixed residue modulo 2^k, both k-step words are fixed, and each affine iterate has form (A*x+B)/2^k, where A=3^(number of odd steps), B is an integer. For word bit i (zero-based), update (A,B) to (3A,3B+2^i) on odd, unchanged on even. The exact universal certificate equations are
+Assume n>1 so that m is positive; n=1 itself has g=1 and is already terminating. To bridge, find equal-length parity words P,Q with corresponding iterates from 3w-1,w-1 meeting. If w is in a fixed residue modulo 2^k, both k-step words are fixed, and each affine iterate has form (A*x+B)/2^k, where A=3^(number of odd steps), B is an integer. For word bit i (zero-based), update (A,B) to (3A,3B+2^i) on odd, unchanged on even. The exact universal certificate equations are
 
     3 A_P=A_Q, B_P-A_P=B_Q-A_Q.
 
