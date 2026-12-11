@@ -92,3 +92,5 @@ jobs:
               assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
           print('All forty geometry declarations audited.')
           PY
+      - name: Build residual81 reduction and check expanded specification
+        run: bash research/lean/check-residual81.sh
