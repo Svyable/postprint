@@ -1,0 +1,96 @@
+name: PP-0008 research verification
+on:
+  push:
+    branches:
+      - research/collatz-g2-frontier-20261209
+  pull_request:
+    paths:
+      - 'research/**'
+      - '.github/workflows/pp0008-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-and-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Replay exact Python checks
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, sys
+          for name in ('collatz-arbitrary-climb-coalescence-20261209.md',
+                       'collatz-one-halving-bridges-20261209.md'):
+              p = Path('research') / name
+              blocks = re.findall(r'```python\n(.*?)```', p.read_text(), re.S)
+              assert blocks, p
+              for code in blocks:
+                  print(p, flush=True)
+                  subprocess.run([sys.executable, '-c', code], check=True)
+          p = Path('research/collatz-growing-synchronous-bridge-check.py')
+          subprocess.run([sys.executable, str(p)], check=True)
+          subprocess.run([sys.executable, 'research/collatz-signed-bridge-atlas-check.py'], check=True)
+          PY
+      - name: Install pinned Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.19.0
+      - name: Build candidate proofs and audit axioms
+        run: |
+          set -euo pipefail
+          LEAN="$HOME/.elan/bin/elan"
+          "$LEAN" run leanprover/lean4:v4.19.0 lean --version
+          "$LEAN" run leanprover/lean4:v4.19.0 lean research/lean/PP0008Bridge.lean 2>&1 | tee /tmp/pp0008-axioms.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' /tmp/pp0008-axioms.txt; then
+            echo 'Proof placeholder detected'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('/tmp/pp0008-axioms.txt').read_text()
+          names = ['odd_transport_step', 'odd_transport', 'local_coalescence',
+                   'arbitrary_climb_bridge', 'arbitrary_climb_smaller_meeting', 'cylinder_1757',
+                   'term_step', 'term_run', 'term_of_run', 'term_of_meeting',
+                   'even_smaller_meeting', 'inverse_smaller_meeting', 'cylinder_suffix',
+                   'cylinder_smaller_meeting', 'known_bridge_smaller_meeting',
+                   'remaining_frontier_implies_collatz']
+          for name in names:
+              match = re.search(r"'" + re.escape('PP0008.' + name) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log)
+              assert match, f'Missing axiom audit: {name}'
+              axioms = set(filter(None, (match.group(2) or '').replace(' ', '').split(',')))
+              assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
+          print('All sixteen declarations audited; no nonstandard axioms.')
+          PY
+      - name: Build affine coalescence geometry and audit chart axioms
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.19.0 lean research/lean/PP0008Geometry.lean 2>&1 | tee /tmp/pp0008-geometry-axioms.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' /tmp/pp0008-geometry-axioms.txt; then
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('/tmp/pp0008-geometry-axioms.txt').read_text()
+          names = ['chart_sound', 'atlas_reduction', 'atlas10_valid', 'atlas10_reduction']
+          names += [f'c{i:02d}_valid' for i in range(36)]
+          for name in names:
+              match = re.search(r"'" + re.escape('PP0008Geometry.' + name) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log)
+              assert match, f'Missing axiom audit: {name}'
+              axioms = set(filter(None, (match.group(2) or '').replace(' ', '').split(',')))
+              assert axioms <= {'propext', 'Quot.sound', 'Classical.choice'}, (name, axioms)
+          print('All forty geometry declarations audited.')
+          PY
+      - name: Build residual81 reduction and check expanded specification
+        run: bash research/lean/check-residual81.sh
