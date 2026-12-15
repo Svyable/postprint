@@ -1,0 +1,5 @@
+R176: mass beta (times 16 pi^2) = -8, 88; supertrace beta (times 16 pi^2) = 688; Gaussian quartic = 43
+R176: off-diagonal covariance: u^T X u = 7; supertrace beta (times 16 pi^2) = 2352
+R177/R178, three-package model: {"I":0.261624071882274,"D":0.2636392165047874,"cR":0.3958333333333333,"lowerR":0.34909042851480226,"rows":[[12.120000000000001,2.230084767380405,0.36460523065095274],[24,13.67640718290572,10.320953452988011],[120,415.5922791113704,358.28663874957005],[1200,43139.96224054232,37963.25741110619]],"slope":0.0026021350610525985,"lowerSlope":0.0014235021186733323,"quadrature":0.0026021350610526146}
+R177/R178: 448 deterministic balanced spectra passed all inequalities, orthogonality identities and quadrature checks.
+All assertions passed. Same-author checks, not proof of a physical quantum-gravity phase.
