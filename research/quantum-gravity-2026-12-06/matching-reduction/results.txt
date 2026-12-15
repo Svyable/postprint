@@ -1,0 +1,7 @@
+R179: S=1/6; S'/a=0; S''/a^2=-1/2 (exact).
+R181/R182: 1 atoms, total weight 1/1, optimal two-point error (h=1/2) 16/135.
+R181/R182: 2 atoms, total weight 13/21, optimal two-point error (h=1/2) 863/10773.
+R181/R182: 3 atoms, total weight 59/44, optimal two-point error (h=1/2) 7010189/46895310.
+R181/R182: 2 atoms, total weight 0/1, optimal two-point error (h=1/2) 0/1.
+60 exact rational finite-difference/moment/polynomial tests; 4 optimal two-point checks; 8 arbitrary-root checks. All passed.
+No numerical graviton simulation, full propagator fit, or independent review claimed.
